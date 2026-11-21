@@ -26,7 +26,7 @@ usage). Brand the admin as "WhiteSpace Studio".
 - the teacher sees and edits only courses that list them; the TA cannot publish
 - access tests in `tests/cms` cover admin, teacher, TA and learner on every collection
 
-## WS2 — media on R2 and the course page
+## WS2 — media on R2 and the course page ✅
 
 The course page holds the lesson, its threads, materials, transcript and the learner's notes in one place (design: `design/screens/Course.dc.html`).
 

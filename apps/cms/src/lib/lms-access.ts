@@ -174,3 +174,22 @@ export const tenantStaffOrEnrolledField: FieldAccess = async (args) => {
   const course = idOf((args.doc as { course?: Rel } | undefined)?.course)
   return course !== undefined && (await enrolledCourseIds(args.req)).has(course)
 }
+
+/** Lesson files: admins; teachers and TAs of the academy; learners enrolled in the file's course. */
+export const staffOrEnrolledInCourse: Access = async ({ req }) => {
+  const u = req.user as StaffUser
+  if (isAdminUser(u)) return true
+  if (isAcademyStaff(u)) return { tenant: { in: tenantIdsOf(u) } }
+  if (asLearner(req.user)) return { course: { in: [...(await enrolledCourseIds(req as never))] } }
+  return false
+}
+
+/** True when this user may change a row of this course: admins, and the course's teachers. */
+export async function teachesCourse(req: Parameters<Access>[0]['req'], courseId: string | undefined): Promise<boolean> {
+  const u = req.user as StaffUser
+  if (isAdminUser(u)) return true
+  const id = userIdOf(u)
+  if (!isInstructor(u) || !id || !courseId) return false
+  const found = await req.payload.findByID({ collection: 'courses', id: courseId, depth: 0, overrideAccess: true, req })
+  return tenantIdsOf(u).includes(idOf((found as { tenant?: Rel }).tenant) ?? '') && teacherIdsOf((found as { teachers?: unknown }).teachers).includes(id)
+}

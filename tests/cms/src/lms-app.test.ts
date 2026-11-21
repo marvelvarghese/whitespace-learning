@@ -4,7 +4,7 @@ import { videoEmbed } from '@cms/lms/video'
 
 describe('videoEmbed', () => {
   it('embeds YouTube through its privacy-enhanced domain', () => {
-    const embed = { kind: 'iframe', src: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ' }
+    const embed = { kind: 'iframe', provider: 'youtube', src: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?enablejsapi=1&rel=0' }
     expect(videoEmbed('https://www.youtube.com/watch?v=dQw4w9WgXcQ')).toEqual(embed)
     expect(videoEmbed('https://youtu.be/dQw4w9WgXcQ')).toEqual(embed)
     expect(videoEmbed('https://www.youtube.com/embed/dQw4w9WgXcQ')).toEqual(embed)
@@ -12,7 +12,7 @@ describe('videoEmbed', () => {
   })
 
   it('embeds Vimeo', () => {
-    expect(videoEmbed('https://vimeo.com/76979871')).toEqual({ kind: 'iframe', src: 'https://player.vimeo.com/video/76979871' })
+    expect(videoEmbed('https://vimeo.com/76979871')).toEqual({ kind: 'iframe', provider: 'vimeo', src: 'https://player.vimeo.com/video/76979871?api=1' })
   })
 
   it('plays a direct file, and links anything else', () => {
