@@ -1,0 +1,13 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "The CMS post-deploy smoke check passes again now that / is the landing page and the catalogue lives at /courses."
+  affects:
+    - "apps/cms/component.yaml"
+    - "work/tasks/"
+    - "work/epics/whitespacelearning-lms/"
+  doneWhen:
+    - "the smoke command checks /courses for data-page=courses and / for data-page=landing"
+    - "the main CI run is green with stage and prod cms Verify deploy passing"
+  deps: [WS-7]
+  gates: []
