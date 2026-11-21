@@ -9,6 +9,7 @@ import { buildConfig } from 'payload'
 import { Categories } from './collections/Categories'
 import { Courses } from './collections/lms/Courses'
 import { Learners } from './collections/lms/Learners'
+import { LessonFiles } from './collections/lms/LessonFiles'
 import { Lessons } from './collections/lms/Lessons'
 import { Quizzes } from './collections/lms/Quizzes'
 import { Certificates, Enrolments, LessonProgress, QuizAttempts } from './collections/lms/records'
@@ -83,6 +84,7 @@ export default buildConfig({
     Tenants,
     Courses,
     Lessons,
+    LessonFiles,
     Quizzes,
     Learners,
     Enrolments,

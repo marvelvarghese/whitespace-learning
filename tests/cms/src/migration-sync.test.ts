@@ -20,6 +20,7 @@ const CONVERTED: Record<string, string> = {
   '20261028_213731_cms_whitespace_learning_identity.ts': '320_cms_whitespace_learning_identity',
   '20261029_093130_cms_media.ts': '330_cms_media',
   '20261121_144842_ws1_staff_roles.ts': '340_cms_staff_roles',
+  '20261121_150246_ws2_lesson_files.ts': '350_cms_lesson_files',
 }
 
 describe('Payload migrations ↔ db-migrate', () => {

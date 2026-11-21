@@ -246,5 +246,14 @@ export const manifest: MigrationManifest = {
       description:
         "CMS staff roles (whitespacelearning-lms WS1) — the teaching-assistant role on users, and the courses ↔ users relationship table behind courses.teachers (and its versions twin); generated from apps/cms/payload-migrations",
     },
+    {
+      id: "350_cms_lesson_files",
+      context: "cms",
+      path: "350_cms_lesson_files/up.sql",
+      checksum:
+        "23e2e3525bbd75920fd3cb84fd0a073bf4e7145a864656186ca68c23273a93dd",
+      description:
+        "CMS course files and lesson video sources (whitespacelearning-lms WS2) — the private lesson_files collection (bytes on R2, signed links), lessons.video_source and video_file_id, lessons_rels for materials, lessons_transcript, and the lock table's lesson_files column; generated from apps/cms/payload-migrations",
+    },
   ],
 };

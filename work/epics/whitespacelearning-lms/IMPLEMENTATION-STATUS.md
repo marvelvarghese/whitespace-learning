@@ -6,8 +6,8 @@ the code departed from `design.md`.
 | Milestone | State | PR |
 |---|---|---|
 | WS0 — the spec | ✅ shipped | [#8](https://github.com/marvelvarghese/whitespace-learning/pull/8) |
-| WS1 — staff roles | ✅ shipped | WS-2 (this PR) |
-| WS2 — media on R2 and the course page | | |
+| WS1 — staff roles | ✅ shipped | [#9](https://github.com/marvelvarghese/whitespace-learning/pull/9) |
+| WS2 — media on R2 and the course page | ✅ shipped | WS-3 (this PR) |
 | WS3 — threads | | |
 | WS4 — notes | | |
 | WS5 — courses and the desk | | |
@@ -21,3 +21,11 @@ the code departed from `design.md`.
 - **Teacher role value:** the teacher role keeps the baseline's `instructor` value (labelled "Teacher"), so existing accounts and JWTs keep working. The new role is `ta`.
 - **Who may edit:** `courses.teachers` (has-many) now decides who may edit a course and its lessons and quizzes. `courses.instructor` stays, as "Lead teacher" shown to learners.
 - **Moved to later milestones:** the studio Dashboard view and the "Studio" branding move to WS6 (one header everywhere). TA thread moderation lands with threads in WS3. WS1 gives TAs read access to their academies' courses and lesson bodies, and no write access.
+
+**WS2:**
+- **Uploads go through the CMS Worker.** A 2 GB file uploads in 16 MiB parts through `/api/lesson-files/<id>/upload/*` to R2 multipart; the design said straight to R2. Presigning straight-to-R2 uploads needs an R2 S3 access key, and the workspace only brokers an R2 API token. One part at a time stays inside a Worker's memory and request limits.
+- **Signed links come from the server.** Files are private by having no public URL. The course page signs `/api/lesson-files/<id>/raw?exp&sig` links (HMAC with the Payload secret, 15 minutes) when it renders, rather than the browser fetching `/link`. `/link` still exists for other callers.
+- **Google Drive can't be seeked.** Drive's preview player has no API, so Drive lessons show their transcript times without the ▶ jump.
+- **What the right column holds.** It carries only the docked player for now. Notes arrive in WS4 and threads (with their timeline markers) in WS3.
+- **Tabs.** The course page tabs are Lesson · Materials · Transcript. Threads joins them in WS3.
+- **Visual check.** Checked locally in the browser against the sample academy: seeking on a YouTube lesson, docking when it scrolls out of view while playing, and returning on scroll-up. The studio uploader needs the R2 binding, so it is covered by endpoint tests with a fake bucket rather than run locally.

@@ -75,6 +75,7 @@ export interface Config {
     tenants: Tenant;
     courses: Course;
     lessons: Lesson;
+    'lesson-files': LessonFile;
     quizzes: Quiz;
     learners: Learner;
     enrolments: Enrolment;
@@ -96,6 +97,7 @@ export interface Config {
     tenants: TenantsSelect<false> | TenantsSelect<true>;
     courses: CoursesSelect<false> | CoursesSelect<true>;
     lessons: LessonsSelect<false> | LessonsSelect<true>;
+    'lesson-files': LessonFilesSelect<false> | LessonFilesSelect<true>;
     quizzes: QuizzesSelect<false> | QuizzesSelect<true>;
     learners: LearnersSelect<false> | LearnersSelect<true>;
     enrolments: EnrolmentsSelect<false> | EnrolmentsSelect<true>;
@@ -338,7 +340,29 @@ export interface Lesson {
    */
   slug: string;
   minutes?: number | null;
+  /**
+   * Uploaded videos stay private. A Drive file must be shared as “Anyone with the link”.
+   */
+  videoSource?: ('upload' | 'youtube' | 'vimeo' | 'gdrive' | 'link') | null;
+  /**
+   * A course file of kind Video, from this course.
+   */
+  videoFile?: (string | null) | LessonFile;
   videoUrl?: string | null;
+  /**
+   * Slides, worksheets and other course files learners can open from the lesson.
+   */
+  attachments?: (string | LessonFile)[] | null;
+  /**
+   * Lines with the time they start (m:ss). Learners click a time to jump the video there.
+   */
+  transcript?:
+    | {
+        at: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   content?: {
     root: {
       type: string;
@@ -354,6 +378,33 @@ export interface Lesson {
     };
     [k: string]: unknown;
   } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Private videos and files for a course. Learners reach them only through the course, with a link that expires.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lesson-files".
+ */
+export interface LessonFile {
+  id: string;
+  course: string | Course;
+  /**
+   * Set from the course's academy.
+   */
+  tenant?: (string | null) | Tenant;
+  title: string;
+  kind: 'video' | 'document';
+  status?: ('empty' | 'uploading' | 'ready') | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  /**
+   * Bytes.
+   */
+  size?: number | null;
+  objectKey?: string | null;
+  uploadId?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -561,6 +612,10 @@ export interface PayloadLockedDocument {
         value: string | Lesson;
       } | null)
     | ({
+        relationTo: 'lesson-files';
+        value: string | LessonFile;
+      } | null)
+    | ({
         relationTo: 'quizzes';
         value: string | Quiz;
       } | null)
@@ -745,8 +800,36 @@ export interface LessonsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   minutes?: T;
+  videoSource?: T;
+  videoFile?: T;
   videoUrl?: T;
+  attachments?: T;
+  transcript?:
+    | T
+    | {
+        at?: T;
+        text?: T;
+        id?: T;
+      };
   content?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lesson-files_select".
+ */
+export interface LessonFilesSelect<T extends boolean = true> {
+  course?: T;
+  tenant?: T;
+  title?: T;
+  kind?: T;
+  status?: T;
+  filename?: T;
+  mimeType?: T;
+  size?: T;
+  objectKey?: T;
+  uploadId?: T;
   updatedAt?: T;
   createdAt?: T;
 }
