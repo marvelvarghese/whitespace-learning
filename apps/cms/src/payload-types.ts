@@ -170,7 +170,7 @@ export interface User {
   /**
    * Empty means pending: signed in with Whitespace Learning, but not let into the admin yet.
    */
-  role?: ('admin' | 'editor' | 'instructor') | null;
+  role?: ('admin' | 'editor' | 'instructor' | 'ta') | null;
   tenants?: (string | Tenant)[] | null;
   /**
    * Set on first Whitespace Learning sign-in.
@@ -308,6 +308,13 @@ export interface Course {
   summary?: string | null;
   level?: ('beginner' | 'intermediate' | 'advanced') | null;
   coverUrl?: string | null;
+  /**
+   * Teachers who can edit this course. Only admins change this list.
+   */
+  teachers?: (string | User)[] | null;
+  /**
+   * Shown to learners as the course’s teacher.
+   */
   instructor?: (string | null) | User;
   updatedAt: string;
   createdAt: string;
@@ -721,6 +728,7 @@ export interface CoursesSelect<T extends boolean = true> {
   summary?: T;
   level?: T;
   coverUrl?: T;
+  teachers?: T;
   instructor?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -237,5 +237,14 @@ export const manifest: MigrationManifest = {
       description:
         "CMS media (the whitespace-learning-payload-cms layer's PC4, ported by whitespace-learning-lms LMS6) — the media upload collection with alt text and an optional academy (tenants), its unique filename, and the lock table's media column; files themselves live in R2; generated from apps/cms/payload-migrations",
     },
+    {
+      id: "340_cms_staff_roles",
+      context: "cms",
+      path: "340_cms_staff_roles/up.sql",
+      checksum:
+        "d5aafb513629dafa6ea8b108887a487cea3d1f732918d473874bd31452800c3a",
+      description:
+        "CMS staff roles (whitespacelearning-lms WS1) — the teaching-assistant role on users, and the courses ↔ users relationship table behind courses.teachers (and its versions twin); generated from apps/cms/payload-migrations",
+    },
   ],
 };

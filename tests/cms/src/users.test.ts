@@ -29,7 +29,7 @@ describe('users', () => {
   it('a role is optional with no default: no role means pending', () => {
     expect(field('role').required).toBeUndefined()
     expect(field('role').defaultValue).toBeUndefined()
-    expect((field('role').options as Array<{ value: string }>).map((o) => o.value)).toEqual(['admin', 'editor', 'instructor'])
+    expect((field('role').options as Array<{ value: string }>).map((o) => o.value)).toEqual(['admin', 'editor', 'instructor', 'ta'])
   })
 
   it('links to Whitespace Learning by a unique, read-only whitespaceLearningUserId that no request can set', () => {

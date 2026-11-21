@@ -9,10 +9,10 @@ const selfOrAdmin: Access = ({ req: { user } }) => {
   return learner ? { id: { equals: learner.id } } : false
 }
 
-/** Read: admins, the learner, and instructors for learners enrolled in their academies. */
+/** Read: admins, the learner, and teachers and TAs for learners enrolled in their academies. */
 export const learnerReaders: Access = async ({ req }) => {
   const user = req.user as StaffUser
-  if (roleOf(user) === 'instructor') {
+  if (roleOf(user) === 'instructor' || roleOf(user) === 'ta') {
     const tenants = tenantIdsOf(user)
     if (tenants.length === 0) return false
     const { docs } = await req.payload.find({

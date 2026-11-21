@@ -1,10 +1,12 @@
 import type { Access, FieldAccess, PayloadRequest } from 'payload'
 
 // Staff roles. `editor` manages the site's pages and posts; `instructor`
-// manages the courses of the academies (tenants) assigned to them; `admin`
-// manages everything, including accounts and academies. An account with no
-// role is pending: signed in with Whitespace Learning, not yet let in.
-export type Role = 'admin' | 'editor' | 'instructor'
+// (shown as "Teacher") edits the courses that list them as a teacher, inside
+// the academies (tenants) assigned to them; `ta` (teaching assistant) reads
+// their academies' courses and moderates threads, but never edits or
+// publishes a course; `admin` manages everything, including accounts and
+// academies. An account with no role is pending: signed in, not yet let in.
+export type Role = 'admin' | 'editor' | 'instructor' | 'ta'
 export type StaffUser = { id?: string; collection?: string; role?: Role | null; tenants?: unknown } | null | undefined
 
 const isUsersRow = (user: StaffUser): boolean => Boolean(user && (user.collection === undefined || user.collection === 'users'))

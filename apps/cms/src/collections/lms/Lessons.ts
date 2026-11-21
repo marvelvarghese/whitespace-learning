@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { canCreateInTenant, enforceTenantScope, publishedOrTenantStaff, tenantFromCourse, tenantStaff, tenantStaffOrEnrolledField } from '../../lib/lms-access'
+import { canCreateInTenant, enforceTenantScope, publishedOrTenantStaff, enforceCourseTeacher, parentCourseTeacher, tenantFromCourse, tenantStaffOrEnrolledField } from '../../lib/lms-access'
 import { slugField } from '../../lib/slug'
 
 // A lesson is listed wherever its course is published; its body and video are
@@ -12,11 +12,11 @@ export const Lessons: CollectionConfig = {
   access: {
     read: publishedOrTenantStaff({ 'course._status': { equals: 'published' } }),
     create: canCreateInTenant,
-    update: tenantStaff,
-    delete: tenantStaff,
+    update: parentCourseTeacher,
+    delete: parentCourseTeacher,
   },
   indexes: [{ fields: ['course', 'slug'], unique: true }],
-  hooks: { beforeValidate: [tenantFromCourse], beforeChange: [enforceTenantScope] },
+  hooks: { beforeValidate: [tenantFromCourse], beforeChange: [enforceTenantScope, enforceCourseTeacher] },
   fields: [
     { name: 'course', type: 'relationship', relationTo: 'courses', required: true, index: true },
     {
