@@ -23,6 +23,7 @@ export default async function LearnLayout({ children }: { children: ReactNode })
               {learner ? (
                 <>
                   <a href="/me">My learning</a>
+                  <a href="/notes">Notes</a>
                   <span className="who">{learner.name ?? learner.email}</span>
                   <form action={signOut}>
                     <button className="linklike" type="submit">Sign out</button>

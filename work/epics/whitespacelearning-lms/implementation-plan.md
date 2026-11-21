@@ -67,7 +67,7 @@ view in the studio.
 - Open is the default view; closed threads stay searchable under Closed
 - a non-enrolled user cannot read or post
 
-## WS4 — notes
+## WS4 — notes ✅
 
 Private sticky notes (`notes` collection). A note quotes where it came from: a video moment, a thread, a file page, a lesson or quiz, or a whole course. Notes are taken on the course page ("+ Note at 6:12", "Save to my notes" on a thread). The Notes page (`/notes`) shows them all, filtered by course, pinned or tag, and grouped by course, lesson or source (design: `design/screens/Notes.dc.html`).
 

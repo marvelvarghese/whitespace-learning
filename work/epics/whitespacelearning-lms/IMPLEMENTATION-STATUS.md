@@ -8,8 +8,8 @@ the code departed from `design.md`.
 | WS0 — the spec | ✅ shipped | [#8](https://github.com/marvelvarghese/whitespace-learning/pull/8) |
 | WS1 — staff roles | ✅ shipped | [#9](https://github.com/marvelvarghese/whitespace-learning/pull/9) |
 | WS2 — media on R2 and the course page | ✅ shipped | [#10](https://github.com/marvelvarghese/whitespace-learning/pull/10) |
-| WS3 — threads | ✅ shipped | WS-4 (this PR) |
-| WS4 — notes | | |
+| WS3 — threads | ✅ shipped | [#11](https://github.com/marvelvarghese/whitespace-learning/pull/11) |
+| WS4 — notes | ✅ shipped | WS-5 (this PR) |
 | WS5 — courses and the desk | | |
 | WS6 — public site and sign-in | | |
 
@@ -36,3 +36,9 @@ the code departed from `design.md`.
 - **Thread follows.** Notifications for followed threads aren't built yet. The desk's "new in your course threads" (WS5) reads recent activity instead.
 - **Answer order.** "Top" sorting is shown as the order within a thread: verified first, then most helpful. The list itself is newest activity first.
 - **Visual check.** Checked locally: a learner asked, replied, closed, and found the thread under Closed. The markers show once the player reports its duration.
+
+**WS4:**
+- **Through the REST API.** Notes use Payload's own REST API (`/api/notes`) with owner-only access and a hook that pins the learner and academy. They don't go through a separate service, and nobody else, admins included, can read a note through the API.
+- **Where notes are taken.** From the course page: "+ Note at m:ss" quotes the video moment, "Save to my notes" on a thread quotes the thread, and a free note can be written on /notes. Quoting a file page from inside a PDF isn't built; a note can carry `file`, but no screen sets it yet.
+- **Narrow screens.** The notes column shows on wide screens (≥1100px) beside the lesson. On narrow screens, notes are reached from /notes.
+- **Visual check.** Checked locally: a note taken at 1:05 shows in the right column with ▶ 1:05, and on /notes grouped under its course with its source.

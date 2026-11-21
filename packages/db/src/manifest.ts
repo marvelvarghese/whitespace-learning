@@ -264,5 +264,14 @@ export const manifest: MigrationManifest = {
       description:
         "CMS course threads (whitespacelearning-lms WS3) — threads anchored to a course, lesson or video moment with open/closed/hidden status, thread_replies with helpful scores and teacher-verified answers, thread_votes (one per voter and post), and the lock table's columns; generated from apps/cms/payload-migrations",
     },
+    {
+      id: "370_cms_notes",
+      context: "cms",
+      path: "370_cms_notes/up.sql",
+      checksum:
+        "50b34c9b3a379901350e536081ad01057e005399e2561cf682a8b25c3e748a08",
+      description:
+        "CMS private notes (whitespacelearning-lms WS4) — a learner's sticky notes with colour, pin, tags and the source they quote (a video moment, a thread, a course file, a lesson or a course), and the lock table's notes column; generated from apps/cms/payload-migrations",
+    },
   ],
 };

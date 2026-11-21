@@ -204,6 +204,24 @@ export function ThreadsPanel({ courseId, lessonId, now, seekable, onSeek, onMark
                         {closed ? 'Reopen' : 'Close thread'}
                       </button>
                     ) : null}
+                    <button
+                      className="btn secondary"
+                      type="button"
+                      onClick={() =>
+                        act(async () => {
+                          const res = await fetch('/api/notes', {
+                            method: 'POST',
+                            credentials: 'include',
+                            headers: { 'content-type': 'application/json' },
+                            body: JSON.stringify({ course: courseId, lesson: t.lesson ?? lessonId, thread: t.id, source: 'thread', text: t.title, quote: t.title.slice(0, 300), colour: 'sky' }),
+                          })
+                          if (!res.ok) throw new Error('Could not save it to your notes.')
+                          window.dispatchEvent(new Event('ws:notes'))
+                        })
+                      }
+                    >
+                      Save to my notes
+                    </button>
                     {t.canModerate && t.status !== 'hidden' ? (
                       <button className="btn secondary" type="button" onClick={() => act(() => api(`/api/lms/threads/${t.id}/status`, { method: 'POST', json: { status: 'hidden' } }))}>
                         Hide
