@@ -15,20 +15,20 @@ spec:
     - name: "LC1 — live session and join"
       exitCriteria:
         - "a teacher schedules a live session in a course module; an enrolled learner joins it from the course and a non-enrolled one is refused"
-      tasks: []
+      tasks: [LC-1]
     - name: "LC2 — the class room"
       exitCriteria:
         - "the /live room matches the design: video grid, screen share, chat, raise hand, leave"
-      tasks: []
+      tasks: [LC-2]
     - name: "LC3 — recordings and attendance"
       exitCriteria:
         - "after a recorded class ends, its recording plays as a lesson from R2 and attendance shows on the session"
-      tasks: []
+      tasks: [LC-3]
     - name: "LC4 — polls and reminders"
       exitCriteria:
         - "a teacher runs a poll in class; learners get a reminder and see the live banner on their home"
-      tasks: []
+      tasks: [LC-4]
     - name: "LC5 — self-hosted media server"
       exitCriteria:
         - "stage and prod point at our own LiveKit on a VM with TURN on 443, and a class runs end to end on it"
-      tasks: []
+      tasks: [LC-5]

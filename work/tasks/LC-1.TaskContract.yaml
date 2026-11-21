@@ -1,0 +1,16 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "A teacher schedules a live session in a course; enrolled learners join it through a provider seam; others are refused."
+  affects:
+    - "apps/cms/src/"
+    - "apps/cms/payload-migrations/"
+    - "packages/db/src/"
+    - "infra/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-live-classes/"
+  doneWhen:
+    - "a teacher schedules a session; an enrolled learner gets a join token; a non-enrolled learner gets 403"
+    - "the provider seam is tested against a fake provider"
+  deps: [WS-3]
+  gates: []

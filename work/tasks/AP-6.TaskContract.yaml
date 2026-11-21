@@ -1,0 +1,17 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Each academy connects its own Razorpay account; its keys are stored encrypted and its sales settle to it."
+  affects:
+    - "apps/cms/src/collections/"
+    - "apps/cms/src/lms/"
+    - "apps/cms/src/app/"
+    - "apps/cms/payload-migrations/"
+    - "packages/db/src/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-access-payments/"
+  doneWhen:
+    - "an academy admin connects a Razorpay test account in Dashboard › Payments and its keys are never returned by any API"
+    - "a sale in that academy settles to its account; one in another academy does not"
+  deps: [AP-2]
+  gates: []

@@ -11,7 +11,7 @@ spec:
     - name: "AP0 — the spec"
       exitCriteria:
         - "this doc set is on main and synced; declared in WS-1"
-      tasks: []
+      tasks: [AP-5]
     - name: "AP1 — access modes, locks and grants"
       exitCriteria:
         - "an admin sets a course to invite only or hidden; learners request access and an admin approves on the dashboard"
@@ -30,3 +30,8 @@ spec:
       exitCriteria:
         - "an academy connects Stripe and a learner abroad pays by card"
       tasks: [AP-4]
+    - name: "AP5 — each academy's own payment account"
+      exitCriteria:
+        - "an admin connects their academy's own Razorpay account in Dashboard › Payments; its keys are stored encrypted and never shown again"
+        - "a sale in that academy settles to that account; another academy's sale does not"
+      tasks: [AP-6]

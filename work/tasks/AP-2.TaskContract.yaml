@@ -1,7 +1,7 @@
 apiVersion: orun.io/v1
 kind: TaskContract
 spec:
-  goal: "Paid courses through the academy's own Razorpay account, enrolled only by a verified webhook."
+  goal: "Paid courses through one platform Razorpay account (workspace secrets RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET), enrolled only by a verified webhook."
   affects:
     - "apps/cms/src/collections/"
     - "apps/cms/src/admin/"

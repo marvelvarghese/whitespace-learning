@@ -1,0 +1,16 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Our own LiveKit media server, with TURN on 443, replaces LiveKit Cloud."
+  affects:
+    - "apps/cms/src/"
+    - "apps/cms/payload-migrations/"
+    - "packages/db/src/"
+    - "infra/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-live-classes/"
+  doneWhen:
+    - "stage and prod run a class end to end on our server"
+    - "a learner behind a TCP-443-only firewall joins through TURN"
+  deps: [LC-4]
+  gates: []

@@ -1,0 +1,15 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "The live class room: video grid, screen share, chat, raise hand and leave, on LiveKit Cloud."
+  affects:
+    - "apps/cms/src/"
+    - "apps/cms/payload-migrations/"
+    - "packages/db/src/"
+    - "infra/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-live-classes/"
+  doneWhen:
+    - "a host and two learners on stage see and hear each other, share a screen and chat"
+  deps: [LC-1]
+  gates: []
