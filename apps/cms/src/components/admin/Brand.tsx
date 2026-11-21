@@ -1,22 +1,15 @@
-// The product's mark in the admin (whitespace-learning-console design §5): the
-// name from .rebrand/values.json ("Whitespace Learning") beside a simple glyph, drawn in
-// the admin's own text colour so it follows the light and dark themes.
+import { Mark, Wordmark } from '../brand/Wordmark'
 
-function Glyph({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none">
-      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-      <path d="M8 6.5v11h8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+// The studio's mark (whitespacelearning-lms WS6): the same WhiteSpaceLearning
+// wordmark as the learner app, labelled Studio, in the admin's text colour so
+// it follows the light and dark themes.
 
 /** The sign-in and loading screens' logo. */
 export function Logo() {
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, color: 'var(--theme-text)', fontSize: 22, fontWeight: 600 }}>
-      <Glyph size={30} />
-      Whitespace Learning
+    <span style={{ color: 'var(--theme-text)' }}>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@500&display=swap" />
+      <Wordmark size={24} suffix="Studio" />
     </span>
   )
 }
@@ -24,8 +17,8 @@ export function Logo() {
 /** The nav's icon. */
 export function Icon() {
   return (
-    <span style={{ color: 'var(--theme-text)', display: 'inline-flex' }} title="Whitespace Learning">
-      <Glyph size={24} />
+    <span style={{ color: 'var(--theme-text)', display: 'inline-flex' }} title="WhiteSpaceLearning Studio">
+      <Mark size={24} />
     </span>
   )
 }

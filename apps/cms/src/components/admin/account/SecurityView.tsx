@@ -19,7 +19,7 @@ export async function SecurityView(props: AdminViewServerProps) {
       <div data-testid="whitespace-learning-security">
         <AccountHeading
           title="Security activity"
-          description="Sign-ins, codes and sessions on your Whitespace Learning account. Codes and tokens are never shown."
+          description="Sign-ins, codes and sessions on your WhiteSpaceLearning account. Codes and tokens are never shown."
         />
         {result.ok === false ? (
           <LoadError code={result.code} />

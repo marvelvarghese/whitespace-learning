@@ -23,7 +23,7 @@ export async function WhitespaceLearningLogin({ initPageResult, searchParams }: 
         redirect={target}
         error={first(searchParams?.error)}
         signedOut={first(searchParams?.signedOut) === '1'}
-        productName="Whitespace Learning"
+        productName="WhiteSpaceLearning"
       />
     </>
   )

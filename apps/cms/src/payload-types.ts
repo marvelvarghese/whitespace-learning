@@ -178,12 +178,12 @@ export interface User {
   id: string;
   name?: string | null;
   /**
-   * Empty means pending: signed in with Whitespace Learning, but not let into the admin yet.
+   * Empty means pending: signed in with WhiteSpaceLearning, but not let into the admin yet.
    */
   role?: ('admin' | 'editor' | 'instructor' | 'ta') | null;
   tenants?: (string | Tenant)[] | null;
   /**
-   * Set on first Whitespace Learning sign-in.
+   * Set on first WhiteSpaceLearning sign-in.
    */
   whitespaceLearningUserId?: string | null;
   updatedAt: string;
@@ -217,9 +217,17 @@ export interface Tenant {
    */
   slug: string;
   description?: string | null;
+  /**
+   * An https image shown on this academy’s sign-in page.
+   */
+  logoUrl?: string | null;
+  /**
+   * A hex colour such as #2F6F73, for this academy’s sign-in page.
+   */
+  accent?: string | null;
   enrolment: 'open' | 'closed';
   /**
-   * Whitespace Learning organization id, for the operator. Optional.
+   * WhiteSpaceLearning organization id, for the operator. Optional.
    */
   whitespaceLearningOrgId?: string | null;
   updatedAt: string;
@@ -874,6 +882,8 @@ export interface TenantsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  logoUrl?: T;
+  accent?: T;
   enrolment?: T;
   whitespaceLearningOrgId?: T;
   updatedAt?: T;

@@ -273,5 +273,14 @@ export const manifest: MigrationManifest = {
       description:
         "CMS private notes (whitespacelearning-lms WS4) — a learner's sticky notes with colour, pin, tags and the source they quote (a video moment, a thread, a course file, a lesson or a course), and the lock table's notes column; generated from apps/cms/payload-migrations",
     },
+    {
+      id: "380_cms_academy_branding",
+      context: "cms",
+      path: "380_cms_academy_branding/up.sql",
+      checksum:
+        "9e157fd288af6c983c0e3783d3acd9e3e72831527e689e3c1a0b1fb9fb720bc4",
+      description:
+        "CMS academy branding (whitespacelearning-lms WS6) — an academy's logo URL and accent colour, shown on its sign-in and sign-up pages; generated from apps/cms/payload-migrations",
+    },
   ],
 };

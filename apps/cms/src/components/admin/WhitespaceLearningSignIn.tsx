@@ -22,12 +22,12 @@ async function call<T>(url: string, body?: unknown): Promise<{ ok: boolean; data
     if (response.ok) return { ok: true, data: json.data }
     return { ok: false, message: json.error?.message ?? `The request failed (${response.status}).` }
   } catch {
-    return { ok: false, message: 'Whitespace Learning could not be reached. Check your connection and try again.' }
+    return { ok: false, message: 'WhiteSpaceLearning could not be reached. Check your connection and try again.' }
   }
 }
 
-// Sign in with a Whitespace Learning account (design §1). The browser talks to api-edge
-// directly, as the Whitespace Learning console did: api-edge rate-limits sign-in per client
+// Sign in with a WhiteSpaceLearning account (design §1). The browser talks to api-edge
+// directly, as the WhiteSpaceLearning console did: api-edge rate-limits sign-in per client
 // IP. The token that comes back is posted once to /auth/whitespace-learning/session, which
 // keeps it in an httpOnly cookie; this page does not store it.
 export function WhitespaceLearningSignIn({
@@ -107,7 +107,7 @@ export function WhitespaceLearningSignIn({
   return (
     <div style={{ width: '100%', maxWidth: 380 }}>
       <h1 style={{ marginBottom: '0.25rem' }}>Sign in to {productName}</h1>
-      <p style={{ color: 'var(--theme-elevation-600)', marginTop: 0 }}>Use your Whitespace Learning account. There is no separate CMS password.</p>
+      <p style={{ color: 'var(--theme-elevation-600)', marginTop: 0 }}>Use your WhiteSpaceLearning account. There is no separate CMS password.</p>
       {signedOut && !message && <p role="status">You are signed out.</p>}
       {message && (
         <p role="alert" style={{ color: 'var(--theme-error-500)' }}>

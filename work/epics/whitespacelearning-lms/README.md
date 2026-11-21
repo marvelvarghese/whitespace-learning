@@ -8,14 +8,14 @@ It is for three seats. **Admins** run an academy: people, roles, categories, app
 
 | Field | Value |
 |-------|-------|
-| Status | Draft |
+| Status | ✅ Shipped |
 | Cluster | **WS** (WS0–WS6) |
 | Owner(s) | `apps/cms` (Payload collections, admin views, learner routes) · `packages/db` (migrations for non-Payload records) · `infra/terraform` (R2 bucket and CORS) |
 | Builds on | `multi-tenant-saas-2 baseline-v2` (Multi-tenant LMS): Payload CMS on Workers, Tenants/Courses/Lessons/Quizzes/Learners, enrolments, progress, certificates, media on R2, the twelve-Worker fleet for identity, membership, notifications and billing |
 | Changes | Adds staff roles, R2 uploads, anchored threads, learner home, landing and sign-in. The baseline's Workers, billing and deploy pipeline are untouched. |
 | Decisions locked | (1) Baseline is the Payload LMS (`multi-tenant-saas-2`), not cirrus or lumen. (2) Video and files live on Cloudflare R2, never Supabase Storage. (3) Payload's admin at `/admin` is the one staff surface, branded "WhiteSpaceLearning Studio". (4) Live classes are out of this epic: LC epic, LiveKit, later. (5) No assignments or grades: learning is collaborative, through threads. Quizzes and certificates from the baseline stay. |
 | Gate | WS1 is mostly invisible (roles and access rules). WS2 is the first change a teacher sees. |
-| Shipped as | |
+| Shipped as | PRs #8–#14 on marvelvarghese/whitespace-learning, live on stage and prod (`whitespace-learning-cms-{stage,prod}.cookpool.workers.dev`). |
 
 ## Read order
 

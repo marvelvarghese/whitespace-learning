@@ -1,21 +1,21 @@
 /* The learner app. One stylesheet, no framework: tokens, a few components,
    dark mode and print (certificates). */
 :root {
-  --bg: #f7f7f5;
+  --bg: #faf9f5;
   --surface: #ffffff;
-  --text: #1c1c1a;
-  --muted: #5d5d58;
-  --line: #e2e1dc;
-  --accent: #2f5bd3;
-  --accent-text: #ffffff;
-  --accent-soft: #e8eefc;
+  --text: #2b2a27;
+  --muted: #6b6a66;
+  --line: #e4e2da;
+  --accent: #141413;
+  --accent-text: #faf9f5;
+  --accent-soft: #f0eee6;
   --ok: #1f7a4d;
   --ok-soft: #e3f4ea;
   --warn: #9a5b00;
   --warn-soft: #fdf1dc;
   --radius: 10px;
   --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 16px rgb(0 0 0 / 4%);
-  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -25,9 +25,9 @@
     --text: #ececea;
     --muted: #a5a59f;
     --line: #34342f;
-    --accent: #8aa8ff;
-    --accent-text: #0d1430;
-    --accent-soft: #1f2a4d;
+    --accent: #faf9f5;
+    --accent-text: #141413;
+    --accent-soft: #2a2a27;
     --ok: #6fd3a0;
     --ok-soft: #15301f;
     --warn: #f0b860;
@@ -280,3 +280,49 @@ a.pill { display: inline-flex; align-items: center; text-decoration: none; }
 .desk-notes { display: flex; flex-direction: column; gap: 18px; }
 a.thread-title { text-decoration: none; }
 @media (max-width: 860px) { .desk-grid { grid-template-columns: 1fr; } }
+
+
+/* ---- One header, the landing and sign-in (whitespacelearning-lms WS6) ---- */
+.btn { border-radius: 999px; }
+.btn.big { height: 48px; padding: 0 24px; display: inline-flex; align-items: center; }
+.ws-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.ws-header-inner { box-sizing: border-box; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+.ws-brand { color: var(--text); text-decoration: none; }
+.ws-nav { display: flex; gap: 4px; flex: 1; }
+.ws-nav a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: var(--muted); }
+.ws-nav a:hover { background: var(--accent-soft); color: var(--text); }
+.ws-search input { width: 240px; height: 40px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-size: 14px; }
+.ws-account { position: relative; }
+.ws-account summary { list-style: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ws-account summary::-webkit-details-marker { display: none; }
+.ws-account-menu { position: absolute; right: 0; top: 44px; z-index: 11; min-width: 200px; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.ws-auth { display: flex; gap: 12px; align-items: center; }
+.ws-auth .btn { height: 40px; display: inline-flex; align-items: center; }
+.landing { display: flex; flex-direction: column; gap: 96px; padding: 48px 0 32px; }
+.hero { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
+.hero-copy { flex: 1 1 420px; display: flex; flex-direction: column; gap: 24px; }
+.landing .kicker { font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #8a6420; }
+.hero h1 { margin: 0; font: 400 64px/1.04 Lora, Georgia, serif; letter-spacing: -0.02em; }
+.hero .lede { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 470px; margin: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-board { flex: 1 1 420px; position: relative; min-height: 400px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 36px; box-sizing: border-box; }
+.chalk { display: block; font: 500 34px Caveat, cursive; color: var(--text); }
+.chalk.teal { font-size: 26px; color: #2f6f73; }
+.mini-thread { position: absolute; width: 210px; padding: 12px 14px 12px 30px; background: var(--surface) repeating-linear-gradient(to bottom, transparent 0 23px, var(--line) 23px 24px); background-position: 0 32px; border: 1px solid var(--line); border-radius: 12px; font: 15px/1.5 Lora, serif; }
+.mini-thread .time, .mini-thread .ok { display: block; font: 500 10px 'IBM Plex Mono', monospace; color: #8a6420; }
+.mini-thread .ok { color: #1f5357; font-family: inherit; font-size: 11px; }
+.mini-thread.one { right: 32px; top: 40px; }
+.mini-thread.two { right: 40px; bottom: 40px; width: 190px; }
+.sticky.mini { position: absolute; left: 44px; bottom: 44px; width: 160px; transform: rotate(-2.5deg); background: #d9efe4; font: 500 21px/1.15 Caveat, cursive; }
+.how h2 { margin: 0 0 40px; font: 400 32px Lora, serif; }
+.how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; border-top: 1px solid var(--line); padding-top: 32px; }
+.how-grid > div { display: flex; flex-direction: column; gap: 10px; }
+.how-t { font: 400 21px Lora, serif; }
+.auth { display: flex; justify-content: center; padding: 48px 0; }
+.auth-card { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+.auth-card .btn, .auth-card button[type='submit'] { background: var(--accent); color: var(--accent-text); }
+.auth-brand { display: flex; align-items: center; gap: 12px; font: 500 18px Lora, serif; }
+.auth-brand img { border-radius: 10px; object-fit: cover; }
+.auth-tabs { align-self: flex-start; }
+.auth-title { margin: 0; font: 400 30px Lora, serif; }
+@media (max-width: 760px) { .ws-search { display: none; } .hero h1 { font-size: 44px; } .ws-header-inner { padding: 0 16px; } }

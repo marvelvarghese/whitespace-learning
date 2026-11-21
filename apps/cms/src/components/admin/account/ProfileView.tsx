@@ -7,7 +7,7 @@ import { whitespaceLearningTransport } from '@/lib/whitespace-learning/transport
 
 import { AccountHeading, card, LoadError, requireStaff, row, StatusLine } from './AccountPage'
 
-// Payload's account view, replaced (design §4): the person's Whitespace Learning profile.
+// Payload's account view, replaced (design §4): the person's WhiteSpaceLearning profile.
 // Payload puts this view in its default template and keeps pending accounts
 // out of it, as for any admin page; the gutter is the view's own.
 export async function ProfileView(props: AdminViewServerProps) {
@@ -17,7 +17,7 @@ export async function ProfileView(props: AdminViewServerProps) {
   return (
     <Gutter>
       <div data-testid="whitespace-learning-profile">
-        <AccountHeading title="Profile" description="Your Whitespace Learning account. It is how you sign in to the CMS." />
+        <AccountHeading title="Profile" description="Your WhiteSpaceLearning account. It is how you sign in to the CMS." />
         <StatusLine props={props} />
         {result.ok === false ? (
           <LoadError code={result.code} />
@@ -29,7 +29,7 @@ export async function ProfileView(props: AdminViewServerProps) {
                 <dd data-testid="profile-email">{result.value.email}</dd>
                 <dt>CMS role</dt>
                 <dd>{role ?? 'none'}</dd>
-                <dt>Whitespace Learning user ID</dt>
+                <dt>WhiteSpaceLearning user ID</dt>
                 <dd>
                   <code>{result.value.id}</code>
                 </dd>
@@ -40,7 +40,7 @@ export async function ProfileView(props: AdminViewServerProps) {
                 Display name
               </label>
               <p style={{ color: 'var(--theme-elevation-500)', marginTop: 0 }}>
-                Shown in the CMS and in email Whitespace Learning sends you. Leave it empty to use your email.
+                Shown in the CMS and in email WhiteSpaceLearning sends you. Leave it empty to use your email.
               </p>
               <input
                 id="displayName"

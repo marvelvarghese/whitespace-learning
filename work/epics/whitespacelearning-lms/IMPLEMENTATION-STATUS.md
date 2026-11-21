@@ -10,8 +10,8 @@ the code departed from `design.md`.
 | WS2 — media on R2 and the course page | ✅ shipped | [#10](https://github.com/marvelvarghese/whitespace-learning/pull/10) |
 | WS3 — threads | ✅ shipped | [#11](https://github.com/marvelvarghese/whitespace-learning/pull/11) |
 | WS4 — notes | ✅ shipped | [#12](https://github.com/marvelvarghese/whitespace-learning/pull/12) |
-| WS5 — courses and the desk | ✅ shipped | WS-6 (this PR) |
-| WS6 — public site and sign-in | | |
+| WS5 — courses and the desk | ✅ shipped | [#13](https://github.com/marvelvarghese/whitespace-learning/pull/13) |
+| WS6 — public site and sign-in | ✅ shipped | WS-7 (this PR) |
 
 ## Departures from the design
 
@@ -49,3 +49,11 @@ the code departed from `design.md`.
 - **"New in threads".** This counts other people's threads in the course updated in the last 7 days.
 - **The desk board.** "On the board today" shows the next lesson of the most recently enrolled course that still has one.
 - **Visual check.** Checked locally with the sample academy: the catalogue with enrolled-first and Start, and the desk with the board, continue list, threads and notes.
+
+**WS6:**
+- **One wordmark.** `components/brand/Wordmark.tsx` serves the learner header and the studio's Logo and Icon. Fonts load from Google Fonts.
+- **Staff sign-in.** The "Teacher or admin" tab sends staff to `/admin`, which signs them in with their WhiteSpaceLearning account (the baseline's staff SSO). Staff don't enter a password on the learner page.
+- **Academy branding.** `?academy=<slug>` brands sign-in and sign-up with the academy's name, an https logo and a hex accent (new `tenants.logoUrl` and `tenants.accent`, migration 380).
+- **The product's name.** It is WhiteSpaceLearning in user-facing text. The repository and deploy names stay `whitespace-learning`.
+- **The studio.** Its dashboard and course editor stay Payload's own screens with the new brand. Payments and access requests are in the AP epic.
+- **Visual check.** Checked locally: the header (signed in and signed out), the landing page, and a branded sign-in with the academy's accent.
