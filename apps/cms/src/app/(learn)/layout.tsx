@@ -2,10 +2,13 @@ import { cookies } from 'next/headers'
 import type { ReactNode } from 'react'
 
 import { FONTS_HREF, Wordmark } from '../../components/brand/Wordmark'
+import { AccountMenu } from '../../components/learn/AccountMenu'
 import { SearchBox } from '../../components/learn/SearchBox'
+import { ConfirmProvider } from '../../components/ui/Dialog'
 import { ThemeSwitch, type Theme } from '../../components/learn/ThemeSwitch'
 import { learnerSession } from '../../lms/session'
 import { signOut } from './actions'
+import '../../components/ui/ui.css'
 import './learn.css'
 
 // Every page depends on who is signed in: nothing here is prerendered.
@@ -52,17 +55,7 @@ export default async function LearnLayout({ children }: { children: ReactNode })
               <SearchBox />
               <ThemeSwitch initial={theme} />
               {learner ? (
-                <details className="ws-account">
-                  <summary aria-label={`Account, ${learner.name ?? learner.email}`}>{initial}</summary>
-                  <div className="ws-account-menu">
-                    <span className="muted small">{learner.name ?? learner.email}</span>
-                    <a href="/me">Your desk</a>
-                    <a href="/notes">Your notes</a>
-                    <form action={signOut}>
-                      <button className="linkish" type="submit">Sign out</button>
-                    </form>
-                  </div>
-                </details>
+                <AccountMenu name={learner.name ?? undefined} email={learner.email ?? undefined} initial={initial} theme={theme} signOut={signOut} />
               ) : (
                 <span className="ws-auth">
                   <a href="/login">Sign in</a>
@@ -72,7 +65,9 @@ export default async function LearnLayout({ children }: { children: ReactNode })
             </div>
           </div>
         </header>
-        <main id="main" className="wrap">{children}</main>
+        <ConfirmProvider>
+          <main id="main" className="wrap">{children}</main>
+        </ConfirmProvider>
         <footer className="foot">
           <div className="wrap">© WhiteSpaceLearning · Teachers and admins: <a href="/admin">open the studio</a>.</div>
         </footer>

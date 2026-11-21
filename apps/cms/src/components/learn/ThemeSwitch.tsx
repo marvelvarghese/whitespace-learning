@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // Light, dark or system (whitespacelearning-lms WS-9). The choice is a cookie
 // the layout reads on the server, so the first paint is already right; System
@@ -32,15 +32,30 @@ function Icon({ theme }: { theme: Theme }) {
   )
 }
 
-export function ThemeSwitch({ initial }: { initial: Theme }) {
+/** Apply and remember a theme; every switch on the page hears about it. */
+export function applyTheme(next: Theme) {
+  document.cookie = `ws-theme=${next}; path=/; max-age=31536000; samesite=lax`
+  if (next === 'system') document.documentElement.removeAttribute('data-theme')
+  else document.documentElement.setAttribute('data-theme', next)
+  window.dispatchEvent(new CustomEvent<Theme>('ws:theme', { detail: next }))
+}
+
+/** The current theme, kept in step with any other switch on the page. */
+export function useTheme(initial: Theme): [Theme, (t: Theme) => void] {
   const [theme, setTheme] = useState<Theme>(initial)
-  const change = () => {
-    const next = NEXT[theme]
-    setTheme(next)
-    document.cookie = `ws-theme=${next}; path=/; max-age=31536000; samesite=lax`
-    if (next === 'system') document.documentElement.removeAttribute('data-theme')
-    else document.documentElement.setAttribute('data-theme', next)
-  }
+  useEffect(() => {
+    const on = (e: Event): void => setTheme((e as CustomEvent<Theme>).detail)
+    window.addEventListener('ws:theme', on)
+    return () => window.removeEventListener('ws:theme', on)
+  }, [])
+  return [theme, applyTheme]
+}
+
+export const THEME_ICON = Icon
+
+export function ThemeSwitch({ initial }: { initial: Theme }) {
+  const [theme, set] = useTheme(initial)
+  const change = () => set(NEXT[theme])
   return (
     <button type="button" className="icon-btn" onClick={change} aria-label={`${LABEL[theme]} (change)`} title={`${LABEL[theme]} — click to change`}>
       <Icon theme={theme} />

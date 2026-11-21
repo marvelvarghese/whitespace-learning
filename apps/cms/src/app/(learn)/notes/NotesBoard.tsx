@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { Breadcrumbs } from '../../../components/learn/Breadcrumbs'
 
+import { Dialog, useConfirm } from '../../../components/ui/Dialog'
 import { NOTE_BG, organise, parseTags, tagCounts, whereFrom, type GroupBy, type NoteRow } from '../../../lms/notes-view'
 
 // The Notes page's board: filter by course, pinned or tag; group by course,
@@ -16,6 +17,10 @@ export function NotesBoard({ initial }: { initial: NoteRow[] }) {
   const [by, setBy] = useState<GroupBy>('course')
   const [draft, setDraft] = useState('')
   const [error, setError] = useState<string | undefined>()
+  const [tagging, setTagging] = useState<NoteRow | undefined>()
+  const [tagDraft, setTagDraft] = useState<string[]>([])
+  const [tagInput, setTagInput] = useState('')
+  const confirm = useConfirm()
 
   const courses = useMemo(() => {
     const m = new Map<string, { title: string; count: number }>()
@@ -131,13 +136,20 @@ export function NotesBoard({ initial }: { initial: NoteRow[] }) {
                       type="button"
                       className="linkish"
                       onClick={() => {
-                        const raw = window.prompt('Tags for this note (e.g. #exam #todo)', (n.tags ?? []).map((t) => `#${t}`).join(' '))
-                        if (raw !== null) void patch(n.id, { tags: parseTags(raw) })
+                        setTagging(n)
+                        setTagDraft(n.tags ?? [])
+                        setTagInput('')
                       }}
                     >
                       Tags
                     </button>
-                    <button type="button" className="linkish" onClick={() => void remove(n.id)}>
+                    <button
+                      type="button"
+                      className="linkish"
+                      onClick={async () => {
+                        if (await confirm({ title: 'Delete this note?', description: `“${n.text.slice(0, 80)}${n.text.length > 80 ? '…' : ''}” will be gone for good.`, confirm: 'Delete note', danger: true })) void remove(n.id)
+                      }}
+                    >
                       Delete
                     </button>
                   </span>
@@ -147,6 +159,59 @@ export function NotesBoard({ initial }: { initial: NoteRow[] }) {
           </section>
         ))}
       </div>
+      <Dialog
+        open={!!tagging}
+        onClose={() => setTagging(undefined)}
+        title="Tags for this note"
+        description="Tags group your notes on the left, like #exam or #todo."
+        actions={
+          <>
+            <button type="button" className="ui-btn secondary" onClick={() => setTagging(undefined)}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="ui-btn"
+              onClick={() => {
+                const all = parseTags([...tagDraft, tagInput].join(' '))
+                if (tagging) void patch(tagging.id, { tags: all })
+                setTagging(undefined)
+              }}
+            >
+              Save tags
+            </button>
+          </>
+        }
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          {tagDraft.map((t) => (
+            <span key={t} className="ui-chip">
+              #{t}
+              <button type="button" aria-label={`Remove #${t}`} onClick={() => setTagDraft(tagDraft.filter((x) => x !== t))}>
+                ×
+              </button>
+            </span>
+          ))}
+          {tagDraft.length === 0 ? <span className="ui-hint">No tags yet.</span> : null}
+        </div>
+        <label className="ui-label">
+          Add a tag
+          <input
+            className="ui-field"
+            value={tagInput}
+            placeholder="#exam"
+            onChange={(e) => setTagInput(e.target.value)}
+            onKeyDown={(e) => {
+              if ((e.key === 'Enter' || e.key === ' ' || e.key === ',') && tagInput.trim()) {
+                e.preventDefault()
+                setTagDraft(parseTags([...tagDraft, tagInput].join(' ')))
+                setTagInput('')
+              }
+            }}
+          />
+          <span className="ui-hint">Press Enter to add. Up to 8 tags.</span>
+        </label>
+      </Dialog>
     </div>
   )
 }

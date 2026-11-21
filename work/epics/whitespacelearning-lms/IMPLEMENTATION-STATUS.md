@@ -63,3 +63,8 @@ the code departed from `design.md`.
   - **Search.** The header search suggests published courses and lessons by title through public `/api/lms/search`, which never returns hidden courses. "/" focuses it, arrow keys move through the suggestions, and Enter opens /courses.
   - **Theme.** Light, Dark or System, saved in a `ws-theme` cookie that the layout reads on the server, so the page never flashes the wrong theme.
   - **Breadcrumbs.** One `Breadcrumbs` component on the course, lesson, quiz, academy, notes and courses pages.
+- **Design system (WS-10).** `apps/cms/src/components/ui/` holds the shared parts, and its README is the reference for new UI:
+  - **Styles:** `ui.css` (tokens, buttons, fields, chips, avatar, popover, menu, dialog).
+  - **Components:** `Popover`, the `Menu` parts, `Dialog`, and `useConfirm` (with `ConfirmProvider` in the layout).
+  - **Where they're used:** the profile menu, with the theme in it, is a Menu. Note tags and delete, and hiding a thread or reply, use Dialog. The learner app has no `window.prompt` or `window.confirm` left.
+  - **Not migrated yet:** the studio's own `ConfirmSubmit` stays on Payload's admin styles.
