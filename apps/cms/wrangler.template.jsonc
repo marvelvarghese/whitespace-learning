@@ -1,0 +1,54 @@
+// Rendered to wrangler.jsonc by tooling/wire/render.mjs (BF6 deploy-time wiring).
+// Resource IDs are NEVER committed: @@wiring(<component>/<env>:<key>)@@ tokens are
+// resolved from the published wiring at deploy time (wire-live) or from the
+// committed wiring.fixture.json for offline dry-runs (wire-fixture).
+//
+// An OpenNext build on cloudflare-worker-turbo: `main` and `assets` are the
+// adapter's outputs, so the composition's `wrangler deploy` ships both.
+{
+  "name": "whitespace-learning-cms",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-08-15",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  "vars": { "ENVIRONMENT": "local" },
+  "env": {
+    "dev": {
+      "vars": {
+        "ENVIRONMENT": "dev",
+        "WHITESPACE_LEARNING_API_PUBLIC_URL": "https://whitespace-learning-api-edge-dev.cookpool.workers.dev"
+      }
+    },
+    "stage": {
+      "vars": {
+        "ENVIRONMENT": "stage",
+        "WHITESPACE_LEARNING_API_PUBLIC_URL": "https://whitespace-learning-api-edge-stage.cookpool.workers.dev"
+      },
+      "hyperdrive": [
+        { "binding": "HYPERDRIVE_CMS", "id": "@@wiring(cloudflare-hyperdrive-cms/stage:hyperdrive_id)@@" }
+      ],
+      // Whitespace Learning staff sign-in (whitespace-learning-console design §1): sessions
+      // are checked with api-edge over this binding, never over the internet.
+      "services": [{ "binding": "WHITESPACE_LEARNING_API", "service": "whitespace-learning-api-edge-stage" }],
+      "r2_buckets": [
+        { "binding": "R2_MEDIA", "bucket_name": "@@wiring(cloudflare-r2-cms/stage:bucket_name)@@" }
+      ]
+    },
+    "prod": {
+      "vars": {
+        "ENVIRONMENT": "prod",
+        "WHITESPACE_LEARNING_API_PUBLIC_URL": "https://whitespace-learning-api-edge-prod.cookpool.workers.dev"
+      },
+      "hyperdrive": [
+        { "binding": "HYPERDRIVE_CMS", "id": "@@wiring(cloudflare-hyperdrive-cms/prod:hyperdrive_id)@@" }
+      ],
+      // Whitespace Learning staff sign-in (whitespace-learning-console design §1): sessions
+      // are checked with api-edge over this binding, never over the internet.
+      "services": [{ "binding": "WHITESPACE_LEARNING_API", "service": "whitespace-learning-api-edge-prod" }],
+      "r2_buckets": [
+        { "binding": "R2_MEDIA", "bucket_name": "@@wiring(cloudflare-r2-cms/prod:bucket_name)@@" }
+      ]
+    }
+  }
+}
