@@ -145,7 +145,7 @@ spec:
     # panel renders, and the learner catalogue renders (its marker, not a
     # course title: an admin may unpublish the sample). Retried with backoff
     # by the composition.
-    smokeCommand: "curl -fsS --max-time 30 \"${CMS_URL:?}/health\" | grep -q '\"db\":\"ok\"' && test \"$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \"${CMS_URL}/admin\")\" = 200 && curl -fsS --max-time 30 \"${CMS_URL}/\" | grep -q 'data-page=\"catalogue\"'"
+    smokeCommand: "curl -fsS --max-time 30 \"${CMS_URL:?}/health\" | grep -q '\"db\":\"ok\"' && test \"$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \"${CMS_URL}/admin\")\" = 200 && curl -fsS --max-time 30 \"${CMS_URL}/\" | grep -q 'data-page=\"landing\"' && curl -fsS --max-time 30 \"${CMS_URL}/courses\" | grep -q 'data-page=\"courses\"'"
   labels:
     team: platform
     layer: runtime

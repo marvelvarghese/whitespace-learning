@@ -11,7 +11,7 @@ the code departed from `design.md`.
 | WS3 — threads | ✅ shipped | [#11](https://github.com/marvelvarghese/whitespace-learning/pull/11) |
 | WS4 — notes | ✅ shipped | [#12](https://github.com/marvelvarghese/whitespace-learning/pull/12) |
 | WS5 — courses and the desk | ✅ shipped | [#13](https://github.com/marvelvarghese/whitespace-learning/pull/13) |
-| WS6 — public site and sign-in | ✅ shipped | WS-7 (this PR) |
+| WS6 — public site and sign-in | ✅ shipped | [#14](https://github.com/marvelvarghese/whitespace-learning/pull/14), WS-8 (smoke fix) |
 
 ## Departures from the design
 
@@ -57,3 +57,4 @@ the code departed from `design.md`.
 - **The product's name.** It is WhiteSpaceLearning in user-facing text. The repository and deploy names stay `whitespace-learning`.
 - **The studio.** Its dashboard and course editor stay Payload's own screens with the new brand. Payments and access requests are in the AP epic.
 - **Visual check.** Checked locally: the header (signed in and signed out), the landing page, and a branded sign-in with the academy's accent.
+- **Smoke check fix (WS-8).** After #14, the CMS smoke check still looked for the catalogue at `/`. It now checks the landing page at `/` and the catalogue at `/courses`.
