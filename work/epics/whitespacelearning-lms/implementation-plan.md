@@ -77,7 +77,7 @@ Private sticky notes (`notes` collection). A note quotes where it came from: a v
 - clicking a note's quote opens the course page at that moment
 - filters (course, pinned, tag) and group-by (course, lesson, source) work for a sample learner
 
-## WS5 — courses and the desk
+## WS5 — courses and the desk ✅
 
 The Courses page (`/courses`) lists every course in the academy: All / Enrolled / Not enrolled, a subject filter, and enrolled courses first with progress, next lesson and new thread activity. Free courses have Enrol. Paid, invite-only and locked courses come in the `whitespacelearning-access-payments` (AP) epic.
 
