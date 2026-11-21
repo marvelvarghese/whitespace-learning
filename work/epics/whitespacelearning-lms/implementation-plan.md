@@ -50,7 +50,7 @@ signed URLs only after an enrolment check.
 - the URL-only lessons from the sample academy still play
 - clicking any ▶ time seeks and pauses the video; scrolling a playing video out of view docks it beside the notes
 
-## WS3 — threads
+## WS3 — threads ✅
 
 The `threads`, `replies`, `votes` and `thread-follows` collections with
 anchors: video time, lesson, file page, quiz question or the whole course.

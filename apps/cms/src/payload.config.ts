@@ -14,6 +14,7 @@ import { Lessons } from './collections/lms/Lessons'
 import { Quizzes } from './collections/lms/Quizzes'
 import { Certificates, Enrolments, LessonProgress, QuizAttempts } from './collections/lms/records'
 import { Tenants } from './collections/lms/Tenants'
+import { ThreadReplies, Threads, ThreadVotes } from './collections/lms/Threads'
 import { Media, MEDIA_UPLOAD_OPTIONS } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
@@ -86,6 +87,9 @@ export default buildConfig({
     Lessons,
     LessonFiles,
     Quizzes,
+    Threads,
+    ThreadReplies,
+    ThreadVotes,
     Learners,
     Enrolments,
     LessonProgress,

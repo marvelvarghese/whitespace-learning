@@ -7,8 +7,8 @@ the code departed from `design.md`.
 |---|---|---|
 | WS0 — the spec | ✅ shipped | [#8](https://github.com/marvelvarghese/whitespace-learning/pull/8) |
 | WS1 — staff roles | ✅ shipped | [#9](https://github.com/marvelvarghese/whitespace-learning/pull/9) |
-| WS2 — media on R2 and the course page | ✅ shipped | WS-3 (this PR) |
-| WS3 — threads | | |
+| WS2 — media on R2 and the course page | ✅ shipped | [#10](https://github.com/marvelvarghese/whitespace-learning/pull/10) |
+| WS3 — threads | ✅ shipped | WS-4 (this PR) |
 | WS4 — notes | | |
 | WS5 — courses and the desk | | |
 | WS6 — public site and sign-in | | |
@@ -29,3 +29,10 @@ the code departed from `design.md`.
 - **What the right column holds.** It carries only the docked player for now. Notes arrive in WS4 and threads (with their timeline markers) in WS3.
 - **Tabs.** The course page tabs are Lesson · Materials · Transcript. Threads joins them in WS3.
 - **Visual check.** Checked locally in the browser against the sample academy: seeking on a YouTube lesson, docking when it scrolls out of view while playing, and returning on scroll-up. The studio uploader needs the R2 binding, so it is covered by endpoint tests with a fake bucket rather than run locally.
+
+**WS3:**
+- **Anchors.** A thread anchors to a course, a lesson, or a moment (seconds) in a lesson's video. Anchors to a file page or a quiz question are left for later.
+- **Posting.** Learners and staff post through `/api/lms/threads*`, and the collections refuse direct writes. Teachers and TAs can still moderate (status, hide) in the studio.
+- **Thread follows.** Notifications for followed threads aren't built yet. The desk's "new in your course threads" (WS5) reads recent activity instead.
+- **Answer order.** "Top" sorting is shown as the order within a thread: verified first, then most helpful. The list itself is newest activity first.
+- **Visual check.** Checked locally: a learner asked, replied, closed, and found the thread under Closed. The markers show once the player reports its duration.

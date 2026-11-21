@@ -1,4 +1,4 @@
-import { APIError, createLocalReq, type Payload, type PayloadRequest } from 'payload'
+import { createLocalReq, type Payload, type PayloadRequest } from 'payload'
 
 import { isCourseComplete, newSerial, scoreQuiz, SERIAL_PATTERN } from './rules'
 
@@ -17,11 +17,8 @@ type Id = string
 type Rel = Id | { id: Id } | null | undefined
 const idOf = (rel: Rel): Id | undefined => (!rel ? undefined : typeof rel === 'string' ? rel : rel.id)
 
-export class LmsError extends APIError {
-  constructor(message: string, status: number) {
-    super(message, status, undefined, true)
-  }
-}
+export { LmsError } from './errors'
+import { LmsError } from './errors'
 
 const now = () => new Date().toISOString()
 

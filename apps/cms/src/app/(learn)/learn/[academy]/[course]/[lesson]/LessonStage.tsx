@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import type { Material, PlayerSource, TranscriptLine } from '../../../../../../lms/lesson-media'
+import { ThreadsPanel } from './ThreadsPanel'
 
 // The middle and right columns of the course page (whitespacelearning-lms WS2).
 // The middle column scrolls as one: video, title, tabs. The tabs stick to its
@@ -11,6 +12,8 @@ import type { Material, PlayerSource, TranscriptLine } from '../../../../../../l
 // covers what the learner reads, and it comes back when they scroll up.
 
 type Props = {
+  courseId: string
+  lessonId: string
   title: string
   kicker: string
   source: PlayerSource
@@ -24,8 +27,10 @@ type Props = {
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 const human = (n?: number) => (!n ? '' : n >= 1 << 30 ? `${(n / (1 << 30)).toFixed(1)} GB` : n >= 1 << 20 ? `${(n / (1 << 20)).toFixed(1)} MB` : `${Math.ceil(n / 1024)} KB`)
 
-export function LessonStage({ title, kicker, source, seekable, transcript, materials, body, actions }: Props) {
-  const [tab, setTab] = useState<'lesson' | 'materials' | 'transcript'>(transcript.length ? 'transcript' : 'lesson')
+export function LessonStage({ courseId, lessonId, title, kicker, source, seekable, transcript, materials, body, actions }: Props) {
+  const [tab, setTab] = useState<'threads' | 'lesson' | 'materials' | 'transcript'>('threads')
+  const [duration, setDuration] = useState(0)
+  const [markers, setMarkers] = useState<Array<{ at: number; title: string }>>([])
   const [playing, setPlaying] = useState(false)
   const [outOfView, setOutOfView] = useState(false)
   const [now, setNow] = useState(0)
@@ -65,15 +70,18 @@ export function LessonStage({ title, kicker, source, seekable, transcript, mater
           return
         }
       }
-      const d = data as { event?: string; info?: { playerState?: number; currentTime?: number }; data?: { seconds?: number } }
+      const d = data as { event?: string; method?: string; value?: number; info?: { playerState?: number; currentTime?: number; duration?: number }; data?: { seconds?: number; duration?: number } }
       if (source.provider === 'youtube' && d.event === 'infoDelivery' && d.info) {
         if (typeof d.info.playerState === 'number') setPlaying(d.info.playerState === 1)
         if (typeof d.info.currentTime === 'number') setNow(d.info.currentTime)
+        if (typeof d.info.duration === 'number' && d.info.duration > 0) setDuration(d.info.duration)
       }
       if (source.provider === 'vimeo') {
         if (d.event === 'play') setPlaying(true)
         if (d.event === 'pause' || d.event === 'ended') setPlaying(false)
         if (d.event === 'timeupdate' && typeof d.data?.seconds === 'number') setNow(d.data.seconds)
+        if (d.event === 'timeupdate' && typeof d.data?.duration === 'number') setDuration(d.data.duration)
+        if (d.method === 'getDuration' && typeof d.value === 'number') setDuration(d.value)
       }
     }
     window.addEventListener('message', onMessage)
@@ -84,7 +92,10 @@ export function LessonStage({ title, kicker, source, seekable, transcript, mater
   const onFrameLoad = () => {
     if (source.kind !== 'iframe') return
     if (source.provider === 'youtube') post({ event: 'listening', id: 'ws', channel: 'widget' })
-    if (source.provider === 'vimeo') for (const ev of ['play', 'pause', 'ended', 'timeupdate']) post({ method: 'addEventListener', value: ev })
+    if (source.provider === 'vimeo') {
+      for (const ev of ['play', 'pause', 'ended', 'timeupdate']) post({ method: 'addEventListener', value: ev })
+      post({ method: 'getDuration' })
+    }
   }
 
   const seek = useCallback(
@@ -116,6 +127,7 @@ export function LessonStage({ title, kicker, source, seekable, transcript, mater
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onTimeUpdate={(e) => setNow(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
       />
     ) : source.kind === 'iframe' ? (
       <iframe ref={frame} className="player-media" src={source.src} title={`Video: ${title}`} allow="encrypted-media; picture-in-picture; fullscreen; autoplay" onLoad={onFrameLoad} />
@@ -135,6 +147,7 @@ export function LessonStage({ title, kicker, source, seekable, transcript, mater
     )
 
   const tabs: Array<[typeof tab, string]> = [
+    ['threads', 'Threads'],
     ['lesson', 'Lesson'],
     ['materials', `Materials · ${materials.length}`],
     ['transcript', 'Transcript'],
@@ -160,6 +173,22 @@ export function LessonStage({ title, kicker, source, seekable, transcript, mater
             </div>
           </div>
         ) : null}
+        {seekable && duration > 0 && markers.length ? (
+          <div className="markers" aria-label="Threads on this video">
+            <span className="markers-line" style={{ width: `${Math.min(100, (now / duration) * 100)}%` }} />
+            {markers.map((m) => (
+              <button
+                key={`${m.at}-${m.title}`}
+                type="button"
+                className="marker"
+                style={{ left: `${Math.min(100, (m.at / duration) * 100)}%` }}
+                title={`${fmt(m.at)} · ${m.title}`}
+                aria-label={`Jump to ${fmt(m.at)}: ${m.title}`}
+                onClick={() => seek(m.at)}
+              />
+            ))}
+          </div>
+        ) : null}
         <div className="lesson-head">
           <div>
             <span className="kicker">{kicker}</span>
@@ -176,6 +205,7 @@ export function LessonStage({ title, kicker, source, seekable, transcript, mater
             ))}
           </div>
         </div>
+        {tab === 'threads' ? <ThreadsPanel courseId={courseId} lessonId={lessonId} now={now} seekable={seekable} onSeek={seek} onMarkers={setMarkers} /> : null}
         {tab === 'lesson' ? <div className="prose">{body}</div> : null}
         {tab === 'materials' ? (
           materials.length ? (

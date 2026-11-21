@@ -2,6 +2,7 @@ import type { Endpoint, PayloadRequest } from 'payload'
 
 import { asLearner, type LearnerUser } from '../lib/lms-access'
 import { completeLesson, enrol, LmsError, myLearning, submitQuiz, verifyCertificate } from './services'
+import { createThread, hideReply, listThreads, replyTo, setThreadStatus, toggleVote, verifyReply } from './threads'
 
 // /api/lms/*: the learner-facing services (design §3). Each answers JSON; a
 // learner session (Payload's `learners` auth: the payload-token cookie or an
@@ -45,7 +46,55 @@ async function body(req: PayloadRequest): Promise<Record<string, unknown>> {
 
 const param = (req: PayloadRequest, name: string) => String((req.routeParams as Record<string, unknown> | undefined)?.[name] ?? '')
 
+/** Threads are for learners and staff alike: the service checks who may do what. */
+function asMemberEndpoint(fn: (req: PayloadRequest) => Promise<unknown>): Endpoint['handler'] {
+  return async (req) => {
+    if (!req.user) return json({ error: 'Sign in first.' }, 401)
+    if (req.method === 'POST' && !(req.headers.get('content-type') ?? '').includes('application/json')) {
+      return json({ error: 'Send JSON (content-type: application/json).' }, 415)
+    }
+    try {
+      return json(await fn(req))
+    } catch (err) {
+      return failure(req, err)
+    }
+  }
+}
+const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined)
+
+const threadEndpoints: Endpoint[] = [
+  {
+    path: '/lms/courses/:id/threads',
+    method: 'get',
+    handler: asMemberEndpoint(async (req) => {
+      const q = new URL(req.url ?? 'http://x').searchParams
+      return { threads: await listThreads(req.payload, req.user, param(req, 'id'), { lesson: q.get('lesson') ?? undefined, status: q.get('status') ?? undefined }) }
+    }),
+  },
+  {
+    path: '/lms/threads',
+    method: 'post',
+    handler: asMemberEndpoint(async (req) => {
+      const b = await body(req)
+      return createThread(req.payload, req.user, { courseId: str(b.courseId) ?? '', lessonId: str(b.lessonId), at: typeof b.at === 'number' ? b.at : undefined, title: str(b.title), body: str(b.body) })
+    }),
+  },
+  { path: '/lms/threads/:id/replies', method: 'post', handler: asMemberEndpoint(async (req) => replyTo(req.payload, req.user, param(req, 'id'), str((await body(req)).body))) },
+  { path: '/lms/threads/:id/status', method: 'post', handler: asMemberEndpoint(async (req) => setThreadStatus(req.payload, req.user, param(req, 'id'), String((await body(req)).status ?? ''))) },
+  {
+    path: '/lms/votes',
+    method: 'post',
+    handler: asMemberEndpoint(async (req) => {
+      const b = await body(req)
+      return toggleVote(req.payload, req.user, { threadId: str(b.threadId), replyId: str(b.replyId) })
+    }),
+  },
+  { path: '/lms/replies/:id/verify', method: 'post', handler: asMemberEndpoint(async (req) => verifyReply(req.payload, req.user, param(req, 'id'), (await body(req)).verified !== false)) },
+  { path: '/lms/replies/:id/hide', method: 'post', handler: asMemberEndpoint(async (req) => hideReply(req.payload, req.user, param(req, 'id'), (await body(req)).hidden !== false)) },
+]
+
 export const lmsEndpoints: Endpoint[] = [
+  ...threadEndpoints,
   {
     path: '/lms/enrol',
     method: 'post',
