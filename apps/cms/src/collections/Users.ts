@@ -23,6 +23,7 @@ const endWhitespaceLearningSession: CollectionAfterLogoutHook = async ({ req }) 
 // when that email signs in.
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: { singular: 'Staff member', plural: 'Staff' },
   auth: {
     // enableFields keeps the auth columns (email, sessions, ...) so the
     // schema stays as migration 200 made it; only the password flows go.
@@ -47,13 +48,14 @@ export const Users: CollectionConfig = {
       options: [
         { label: 'Admin', value: 'admin' },
         { label: 'Editor (site pages and posts)', value: 'editor' },
-        { label: 'Instructor (courses in their academies)', value: 'instructor' },
+        { label: 'Teacher (edits the courses that list them)', value: 'instructor' },
+        { label: 'Teaching assistant (reads courses, moderates threads, cannot publish)', value: 'ta' },
       ],
       admin: { description: 'Empty means pending: signed in with Whitespace Learning, but not let into the admin yet.' },
       access: { create: isAdminField, update: isAdminField },
     },
     {
-      // The academies an instructor manages. Only admins assign them.
+      // The academies a teacher or TA works in. Only admins assign them.
       name: 'tenants',
       label: 'Academies',
       type: 'relationship',
@@ -61,7 +63,7 @@ export const Users: CollectionConfig = {
       hasMany: true,
       saveToJWT: true,
       access: { create: isAdminField, update: isAdminField },
-      admin: { condition: (data) => data?.role === 'instructor' },
+      admin: { condition: (data) => data?.role === 'instructor' || data?.role === 'ta' },
     },
     {
       name: 'whitespaceLearningUserId',

@@ -5,7 +5,7 @@ request, and each PR's merge syncs the work to Orunbase. A milestone is
 marked ✅ here when its "done when" list is true, and recorded in
 `IMPLEMENTATION-STATUS.md`.
 
-## WS0 — the spec
+## WS0 — the spec ✅
 
 This doc set and the AP and LC epics' declarations, merged to `main`. The merge
 registers both epics.
@@ -14,7 +14,7 @@ registers both epics.
 - both epic directories are on `main`
 - `task_get whitespacelearning-lms` shows WS0–WS6, and the AP and LC epics are registered in backlog, and `task_get WS-1` reads done
 
-## WS1 — staff roles
+## WS1 — staff roles ✅
 
 Add `staff-roles` to `users` and `teachers` to `courses`, and rewrite the
 Payload access functions so a teacher only reaches their own courses and a TA

@@ -4,8 +4,10 @@ spec:
   goal: "Staff roles: an admin invites teachers and TAs; teachers reach only their assigned courses and TAs moderate threads without publishing."
   affects:
     - "apps/cms/src/collections/"
-    - "apps/cms/src/access/"
-    - "apps/cms/src/admin/"
+    - "apps/cms/src/lib/"
+    - "apps/cms/src/payload-types.ts"
+    - "apps/cms/payload-migrations/"
+    - "packages/db/src/"
     - "tests/cms/"
     - "work/epics/whitespacelearning-lms/"
   doneWhen:
