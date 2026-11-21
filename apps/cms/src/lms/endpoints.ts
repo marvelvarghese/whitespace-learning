@@ -1,6 +1,7 @@
 import type { Endpoint, PayloadRequest } from 'payload'
 
 import { asLearner, type LearnerUser } from '../lib/lms-access'
+import { requestAccess } from './access'
 import { completeLesson, enrol, LmsError, myLearning, submitQuiz, verifyCertificate } from './services'
 import { createThread, hideReply, listThreads, replyTo, setThreadStatus, toggleVote, verifyReply } from './threads'
 
@@ -95,6 +96,11 @@ const threadEndpoints: Endpoint[] = [
 
 export const lmsEndpoints: Endpoint[] = [
   ...threadEndpoints,
+  {
+    path: '/lms/courses/:id/request-access',
+    method: 'post',
+    handler: asLearnerEndpoint(async (req, learner) => requestAccess(req.payload, learner, param(req, 'id'), String((await body(req)).message ?? '') || undefined)),
+  },
   {
     path: '/lms/enrol',
     method: 'post',

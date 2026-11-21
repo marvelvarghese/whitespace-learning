@@ -57,5 +57,17 @@ export const Learners: CollectionConfig = {
     delete: isAdmin,
     unlock: isAdmin,
   },
-  fields: [{ name: 'name', type: 'text', required: true, maxLength: 120 }],
+  fields: [
+    { name: 'name', type: 'text', required: true, maxLength: 120 },
+    {
+      // A group such as "2026 · A", for giving a whole class access at once (AP1).
+      name: 'cohort',
+      label: 'Group',
+      type: 'text',
+      index: true,
+      maxLength: 80,
+      access: { update: ({ req: { user } }) => (user as { collection?: string; role?: string } | null)?.role === 'admin' },
+      admin: { description: 'A class or group, e.g. "2026 · A". Admins set it; course access can be given to a whole group.' },
+    },
+  ],
 }

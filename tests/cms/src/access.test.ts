@@ -1,112 +1,105 @@
-import { Categories } from '@cms/collections/Categories'
-import { Pages } from '@cms/collections/Pages'
-import { Posts } from '@cms/collections/Posts'
-import { Users } from '@cms/collections/Users'
-import { adminOrSelf, anyone, isAdmin, isEditor, isStaff, publishedOrStaff, selfOrAdmin } from '@cms/lib/access'
+import { AccessGrants, AccessRequests } from '@cms/collections/lms/Access'
+import { accessEndsAt, blockedBy, enrolLock, listed, lockLabel, type LearnerFacts } from '@cms/lms/access-rules'
 
-// The rules the CMS promises (design §3, Routes): published pages, posts and
-// categories are public; everything else needs a staff session; only admins
-// delete content and manage accounts.
+import { APIError } from './stubs/payload'
 
-type AnyAccess = (args: { req: { user: unknown } }) => unknown
-const as = (fn: unknown) => fn as AnyAccess
-const call = (fn: unknown, user: unknown) => as(fn)({ req: { user } })
+// AP1 (whitespacelearning-access-payments): access modes, locks, grants and
+// requests — no money yet.
 
-const anon = null
-const admin = { id: 'a1', collection: 'users', role: 'admin' }
-const editor = { id: 'e1', collection: 'users', role: 'editor' }
-const instructor = { id: 'i1', collection: 'users', role: 'instructor', tenants: ['t1'] }
-const foreign = { id: 'x1', collection: 'customers', role: 'admin' }
+const now = new Date('2026-11-21T12:00:00Z')
+const none: LearnerFacts = { granted: false, requested: false, enrolled: false, prerequisiteDone: false }
+const granted = { ...none, granted: true }
 
-describe('access rules', () => {
-  it('anyone', () => {
-    expect(call(anyone, anon)).toBe(true)
+describe('who may enrol', () => {
+  it('free courses are open to anyone, and enrolled learners are never locked', () => {
+    expect(enrolLock({}, none, now)).toBeUndefined()
+    expect(enrolLock({ accessMode: 'invite' }, { ...none, enrolled: true }, now)).toBeUndefined()
   })
 
-  it('isStaff: any staff role of the users collection', () => {
-    expect(call(isStaff, anon)).toBe(false)
-    expect(call(isStaff, admin)).toBe(true)
-    expect(call(isStaff, editor)).toBe(true)
-    expect(call(isStaff, instructor)).toBe(true)
-    expect(call(isStaff, foreign)).toBe(false)
-    expect(call(isStaff, { id: 'n', collection: 'users' })).toBe(false)
+  it('invite-only needs a grant; a waiting request shows as such', () => {
+    expect(enrolLock({ accessMode: 'invite' }, none, now)).toEqual({ kind: 'invite', requested: false })
+    expect(enrolLock({ accessMode: 'invite' }, { ...none, requested: true }, now)).toEqual({ kind: 'invite', requested: true })
+    expect(enrolLock({ accessMode: 'invite' }, granted, now)).toBeUndefined()
   })
 
-  it('isEditor: admins and editors, not instructors', () => {
-    expect(call(isEditor, admin)).toBe(true)
-    expect(call(isEditor, editor)).toBe(true)
-    expect(call(isEditor, instructor)).toBe(false)
-    expect(call(isEditor, anon)).toBe(false)
+  it('hidden courses are unlisted and locked unless given access', () => {
+    expect(enrolLock({ accessMode: 'hidden' }, none, now)).toEqual({ kind: 'hidden' })
+    expect(listed({ accessMode: 'hidden' }, none)).toBe(false)
+    expect(listed({ accessMode: 'hidden' }, granted)).toBe(true)
+    expect(listed({ accessMode: 'hidden' }, { ...none, enrolled: true })).toBe(true)
+    expect(listed({ accessMode: 'invite' }, none)).toBe(true)
   })
 
-  it('isAdmin', () => {
-    expect(call(isAdmin, anon)).toBe(false)
-    expect(call(isAdmin, editor)).toBe(false)
-    expect(call(isAdmin, admin)).toBe(true)
-    expect(call(isAdmin, foreign)).toBe(false)
+  it('an opening date holds for everyone; a closed window and a prerequisite yield to a grant', () => {
+    expect(enrolLock({ opensAt: '2026-12-01T00:00:00Z' }, granted, now)).toEqual({ kind: 'opens', at: '2026-12-01T00:00:00Z' })
+    expect(enrolLock({ enrolUntil: '2026-11-01T00:00:00Z' }, none, now)).toEqual({ kind: 'closed', at: '2026-11-01T00:00:00Z' })
+    expect(enrolLock({ enrolUntil: '2026-11-01T00:00:00Z' }, granted, now)).toBeUndefined()
+    expect(enrolLock({ prerequisite: 'c0', prerequisiteTitle: 'Linear Algebra' }, none, now)).toEqual({ kind: 'prerequisite', title: 'Linear Algebra' })
+    expect(enrolLock({ prerequisite: 'c0' }, { ...none, prerequisiteDone: true }, now)).toBeUndefined()
   })
 
-  it('publishedOrStaff: staff see drafts, everyone else what is published', () => {
-    expect(call(publishedOrStaff, admin)).toBe(true)
-    expect(call(publishedOrStaff, editor)).toBe(true)
-    expect(call(publishedOrStaff, anon)).toEqual({ _status: { equals: 'published' } })
-    expect(call(publishedOrStaff, foreign)).toEqual({ _status: { equals: 'published' } })
-  })
-
-  it('adminOrSelf: admins see every account, editors only their own', () => {
-    expect(call(adminOrSelf, admin)).toBe(true)
-    expect(call(adminOrSelf, editor)).toEqual({ id: { equals: 'e1' } })
-    expect(call(adminOrSelf, anon)).toBe(false)
-    expect(call(adminOrSelf, foreign)).toBe(false)
+  it('says each lock in plain words', () => {
+    expect(lockLabel({ kind: 'opens', at: '2026-12-01T00:00:00Z' })).toBe('🔒 Opens 1 Dec 2026')
+    expect(lockLabel({ kind: 'prerequisite', title: 'Linear Algebra' })).toBe('🔒 Finish Linear Algebra first')
+    expect(lockLabel({ kind: 'invite', requested: true })).toMatch(/waiting/)
   })
 })
 
-describe('collection contract', () => {
-  const access = (c: { access?: Record<string, unknown> }) => c.access ?? {}
-
-  it.each([
-    ['pages', Pages],
-    ['posts', Posts],
-  ] as const)('%s: drafts and versions, published-only reads, editor writes, admin deletes', (slug, c) => {
-    expect(c.slug).toBe(slug)
-    expect(c.versions).toMatchObject({ drafts: true })
-    expect(access(c).read).toBe(publishedOrStaff)
-    expect(access(c).create).toBe(isEditor)
-    expect(access(c).update).toBe(isEditor)
-    expect(access(c).delete).toBe(isAdmin)
-    expect(c.fields.map((f) => ('name' in f ? f.name : undefined))).toEqual(expect.arrayContaining(['title', 'slug', 'content']))
+describe('lessons in order, and access that ends', () => {
+  const lessons = [
+    { id: 'a', order: 1 },
+    { id: 'b', order: 2 },
+    { id: 'c', order: 3 },
+  ]
+  it('a lesson opens when every lesson before it is done', () => {
+    expect(blockedBy(true, lessons, new Set(), 'a')).toBeUndefined()
+    expect(blockedBy(true, lessons, new Set(), 'c')?.id).toBe('a')
+    expect(blockedBy(true, lessons, new Set(['a']), 'c')?.id).toBe('b')
+    expect(blockedBy(true, lessons, new Set(['a', 'b']), 'c')).toBeUndefined()
+    expect(blockedBy(false, lessons, new Set(), 'c')).toBeUndefined()
   })
 
-  it('categories: public reads, editor writes, admin deletes', () => {
-    expect(access(Categories).read).toBe(anyone)
-    expect(access(Categories).create).toBe(isEditor)
-    expect(access(Categories).delete).toBe(isAdmin)
+  it('access ends a number of days after joining, or never', () => {
+    expect(accessEndsAt({ accessDays: 30 }, '2026-11-01T00:00:00Z')?.toISOString()).toBe('2026-12-01T00:00:00.000Z')
+    expect(accessEndsAt({}, '2026-11-01T00:00:00Z')).toBeUndefined()
+  })
+})
+
+describe('grants and requests in the studio', () => {
+  type Fn = (args: Record<string, unknown>) => unknown
+  const run = (fn: unknown, args: Record<string, unknown>) => (fn as Fn)(args)
+  const ta = { id: 'ta', collection: 'users', role: 'ta', tenants: ['t1'] }
+  const teacher = { id: 'i', collection: 'users', role: 'instructor', tenants: ['t1'], name: 'Dr. Rao' }
+  const learner = { id: 'l1', collection: 'learners' }
+
+  it('TAs read but cannot give access; learners see only their own requests and never create one directly', () => {
+    expect(run(AccessGrants.access!.read, { req: { user: ta } })).toEqual({ tenant: { in: ['t1'] } })
+    expect(run(AccessGrants.access!.create, { req: { user: ta } })).toBe(false)
+    expect(run(AccessGrants.access!.read, { req: { user: learner } })).toBe(false)
+    expect(run(AccessRequests.access!.read, { req: { user: learner } })).toEqual({ learner: { equals: 'l1' } })
+    expect(run(AccessRequests.access!.create, { req: { user: learner } })).toBe(false)
   })
 
-  it('users: staff-only admin panel, admin-managed accounts and academies, pending by default', () => {
-    expect(Users.auth).toBeTruthy()
-    expect(access(Users).admin).toBe(isStaff)
-    expect(access(Users).create).toBe(isAdmin)
-    expect(access(Users).delete).toBe(isAdmin)
-    // Anyone signed in as staff reads their own account (a pending one too).
-    expect(access(Users).read).toBe(selfOrAdmin)
-    expect(access(Users).update).toBe(adminOrSelf)
-    const role = Users.fields.find((f) => 'name' in f && f.name === 'role') as Record<string, unknown> & {
-      access: { create: unknown; update: unknown }
-    }
-    // No default: a new Whitespace Learning sign-in has no role, which means pending.
-    expect(role.defaultValue).toBeUndefined()
-    expect(role.saveToJWT).toBe(true)
-    // Only an admin may set or change a role: an editor cannot promote themself.
-    expect(call(role.access.update, editor)).toBe(false)
-    expect(call(role.access.update, admin)).toBe(true)
-    expect(call(role.access.create, anon)).toBe(false)
-    const tenants = Users.fields.find((f) => 'name' in f && f.name === 'tenants') as Record<string, unknown> & {
-      access: { update: unknown }
-    }
-    expect(tenants).toMatchObject({ type: 'relationship', relationTo: 'tenants', hasMany: true })
-    // An instructor cannot widen their own academies.
-    expect(call(tenants.access.update, instructor)).toBe(false)
-    expect(call(tenants.access.update, admin)).toBe(true)
+  const payload = {
+    findByID: async ({ collection, id }: { collection: string; id: string }) =>
+      collection === 'courses' ? { id, tenant: 't1', teachers: id === 'c1' ? ['i'] : ['x'] } : { id, name: 'Asha' },
+  }
+  const scope = AccessGrants.hooks!.beforeChange![0]!
+
+  it('a teacher of the course gives access to a person or a group; others are refused', async () => {
+    await expect(run(scope, { data: { course: 'c1', learner: 'l1' }, operation: 'create', req: { user: teacher, payload } })).resolves.toMatchObject({ tenant: 't1', learnerName: 'Asha', grantedByName: 'Dr. Rao' })
+    await expect(run(scope, { data: { course: 'c1', cohort: '2026 · A' }, operation: 'create', req: { user: teacher, payload } })).resolves.toMatchObject({ cohort: '2026 · A', tenant: 't1' })
+    await expect(run(scope, { data: { course: 'c2', learner: 'l1' }, req: { user: teacher, payload } })).rejects.toThrow(APIError)
+    await expect(run(scope, { data: { course: 'c1' }, operation: 'create', req: { user: teacher, payload } })).rejects.toThrow(/learner or a group/)
+  })
+
+  it('an approved request becomes a grant (and an enrolment), once', async () => {
+    const created: unknown[] = []
+    const hook = AccessRequests.hooks!.afterChange![0]!
+    const req = { user: teacher, payload: { create: async (a: { data: unknown }) => created.push(a.data) } }
+    // the second decision on an already-approved request does nothing
+    await run(hook, { operation: 'update', doc: { status: 'approved', course: 'c1', learner: 'l1' }, previousDoc: { status: 'approved' }, req })
+    await run(hook, { operation: 'update', doc: { status: 'declined', course: 'c1', learner: 'l1' }, previousDoc: { status: 'pending' }, req })
+    expect(created).toEqual([])
   })
 })

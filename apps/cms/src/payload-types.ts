@@ -81,6 +81,8 @@ export interface Config {
     'thread-replies': ThreadReply;
     'thread-votes': ThreadVote;
     notes: Note;
+    'access-grants': AccessGrant;
+    'access-requests': AccessRequest;
     learners: Learner;
     enrolments: Enrolment;
     'lesson-progress': LessonProgress;
@@ -107,6 +109,8 @@ export interface Config {
     'thread-replies': ThreadRepliesSelect<false> | ThreadRepliesSelect<true>;
     'thread-votes': ThreadVotesSelect<false> | ThreadVotesSelect<true>;
     notes: NotesSelect<false> | NotesSelect<true>;
+    'access-grants': AccessGrantsSelect<false> | AccessGrantsSelect<true>;
+    'access-requests': AccessRequestsSelect<false> | AccessRequestsSelect<true>;
     learners: LearnersSelect<false> | LearnersSelect<true>;
     enrolments: EnrolmentsSelect<false> | EnrolmentsSelect<true>;
     'lesson-progress': LessonProgressSelect<false> | LessonProgressSelect<true>;
@@ -330,6 +334,27 @@ export interface Course {
    * Teachers who can edit this course. Only admins change this list.
    */
   teachers?: (string | User)[] | null;
+  accessMode?: ('open' | 'invite' | 'hidden') | null;
+  /**
+   * Nobody can enrol before this date.
+   */
+  opensAt?: string | null;
+  /**
+   * No new enrolments after this date (people you add still can).
+   */
+  enrolUntil?: string | null;
+  /**
+   * Learners must complete this course first.
+   */
+  prerequisite?: (string | null) | Course;
+  /**
+   * Each lesson opens when the one before it is done.
+   */
+  sequential?: boolean | null;
+  /**
+   * Empty: access never ends.
+   */
+  accessDays?: number | null;
   /**
    * Shown to learners as the course’s teacher.
    */
@@ -546,6 +571,10 @@ export interface Note {
 export interface Learner {
   id: string;
   name: string;
+  /**
+   * A class or group, e.g. "2026 · A". Admins set it; course access can be given to a whole group.
+   */
+  cohort?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -564,6 +593,51 @@ export interface Learner {
     | null;
   password?: string | null;
   collection: 'learners';
+}
+/**
+ * Who may join an invite-only or hidden course, and past its locks.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "access-grants".
+ */
+export interface AccessGrant {
+  id: string;
+  course: string | Course;
+  tenant?: (string | null) | Tenant;
+  /**
+   * One person…
+   */
+  learner?: (string | null) | Learner;
+  /**
+   * …or a whole group (the learners’ Group field).
+   */
+  cohort?: string | null;
+  learnerName?: string | null;
+  label?: string | null;
+  source?: ('granted' | 'request') | null;
+  grantedByName?: string | null;
+  endsAt?: string | null;
+  revoked?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Learners asking to join invite-only courses. Approve to let them in.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "access-requests".
+ */
+export interface AccessRequest {
+  id: string;
+  course: string | Course;
+  tenant?: (string | null) | Tenant;
+  learner: string | Learner;
+  learnerName?: string | null;
+  message?: string | null;
+  status: 'pending' | 'approved' | 'declined';
+  decidedByName?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -735,6 +809,14 @@ export interface PayloadLockedDocument {
         value: string | Note;
       } | null)
     | ({
+        relationTo: 'access-grants';
+        value: string | AccessGrant;
+      } | null)
+    | ({
+        relationTo: 'access-requests';
+        value: string | AccessRequest;
+      } | null)
+    | ({
         relationTo: 'learners';
         value: string | Learner;
       } | null)
@@ -901,6 +983,12 @@ export interface CoursesSelect<T extends boolean = true> {
   level?: T;
   coverUrl?: T;
   teachers?: T;
+  accessMode?: T;
+  opensAt?: T;
+  enrolUntil?: T;
+  prerequisite?: T;
+  sequential?: T;
+  accessDays?: T;
   instructor?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1051,10 +1139,44 @@ export interface NotesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "access-grants_select".
+ */
+export interface AccessGrantsSelect<T extends boolean = true> {
+  course?: T;
+  tenant?: T;
+  learner?: T;
+  cohort?: T;
+  learnerName?: T;
+  label?: T;
+  source?: T;
+  grantedByName?: T;
+  endsAt?: T;
+  revoked?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "access-requests_select".
+ */
+export interface AccessRequestsSelect<T extends boolean = true> {
+  course?: T;
+  tenant?: T;
+  learner?: T;
+  learnerName?: T;
+  message?: T;
+  status?: T;
+  decidedByName?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "learners_select".
  */
 export interface LearnersSelect<T extends boolean = true> {
   name?: T;
+  cohort?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

@@ -13,6 +13,7 @@ import { LessonFiles } from './collections/lms/LessonFiles'
 import { Lessons } from './collections/lms/Lessons'
 import { Quizzes } from './collections/lms/Quizzes'
 import { Certificates, Enrolments, LessonProgress, QuizAttempts } from './collections/lms/records'
+import { AccessGrants, AccessRequests } from './collections/lms/Access'
 import { Notes } from './collections/lms/Notes'
 import { Tenants } from './collections/lms/Tenants'
 import { ThreadReplies, Threads, ThreadVotes } from './collections/lms/Threads'
@@ -92,6 +93,8 @@ export default buildConfig({
     ThreadReplies,
     ThreadVotes,
     Notes,
+    AccessGrants,
+    AccessRequests,
     Learners,
     Enrolments,
     LessonProgress,

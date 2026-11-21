@@ -2,6 +2,7 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 import { notFound, redirect } from 'next/navigation'
 
 import { LESSON_FILE_TYPES } from '../../../../../../collections/lms/LessonFiles'
+import { accessEndsAt, blockedBy } from '../../../../../../lms/access-rules'
 import { courseView } from '../../../../../../lms/catalogue'
 import { canSeek, playerSource, transcriptLines, type Material } from '../../../../../../lms/lesson-media'
 import { nextStep } from '../../../../../../lms/navigation'
@@ -30,6 +31,14 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   if (!view || !row) notFound()
   const coursePage = `/courses/${academy}/${course}`
   if (!view.enrolment) redirect(coursePage)
+  // Locks (AP1): lessons in order, and access that ends.
+  const access = (await payload.findByID({ collection: 'courses', id: view.course.id, depth: 0, overrideAccess: true })) as { sequential?: boolean | null; accessDays?: number | null }
+  const enrolmentDoc = (await payload.findByID({ collection: 'enrolments', id: view.enrolment.id, depth: 0, overrideAccess: true })) as { enrolledAt?: string | null }
+  const ends = accessEndsAt(access, enrolmentDoc.enrolledAt)
+  if (ends && ends < new Date()) redirect(`${coursePage}?error=${encodeURIComponent('Your access to this course has ended.')}`)
+  const first = blockedBy(access.sequential, view.lessons, view.completedLessons, row.id)
+  if (first) redirect(`/learn/${academy}/${course}/${first.slug}?error=${encodeURIComponent(`Finish “${first.title}” first: this course unlocks lessons in order.`)}`)
+  const lockedIds = new Set(view.lessons.filter((l) => blockedBy(access.sequential, view.lessons, view.completedLessons, l.id)).map((l) => l.id))
   // Read through the learner's own access: the body, video and files are there because they are enrolled.
   const lesson = (await payload.findByID({ collection: 'lessons', id: row.id, depth: 1, ...asVisitor(learner) })) as {
     title: string
@@ -87,10 +96,11 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
         <span className="outline-group">Lessons</span>
         {view.lessons.map((l) => {
           const state = l.id === row.id ? 'now' : view.completedLessons.has(l.id) ? 'done' : 'todo'
+          const locked = lockedIds.has(l.id)
           return (
-            <a key={l.id} href={`/learn/${academy}/${course}/${l.slug}`} className={`step ${state}`} aria-current={l.id === row.id ? 'page' : undefined}>
+            <a key={l.id} href={`/learn/${academy}/${course}/${l.slug}`} className={`step ${state}${locked ? ' locked' : ''}`} aria-current={l.id === row.id ? 'page' : undefined} aria-disabled={locked || undefined} title={locked ? 'Unlocks when the lesson before it is done' : undefined}>
               <span className="dot" aria-hidden="true" />
-              <span className="name">{l.title}</span>
+              <span className="name">{locked ? '🔒 ' : ''}{l.title}</span>
               <span className="meta">{l.minutes ? `${l.minutes}m` : ''}</span>
             </a>
           )

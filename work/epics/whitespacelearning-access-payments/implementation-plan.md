@@ -3,7 +3,7 @@
 ## AP0 — the spec
 Declared by WS-1, together with the WS and LC epics.
 
-## AP1 — access modes, locks and grants
+## AP1 — access modes, locks and grants ✅
 `courses.access`, `access-grants` and `access-requests`, the studio's Access & pricing tab (modes, locks and people with access), Dashboard › Access requests, and the learner's Request access and 🔒 states on Courses.
 
 **Done when**

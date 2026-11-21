@@ -47,6 +47,30 @@ export const Courses: CollectionConfig = {
       access: { update: isAdminField },
     },
     {
+      // Who may join, and when (whitespacelearning-access-payments AP1).
+      type: 'collapsible',
+      label: 'Access and locks',
+      admin: { position: 'sidebar', initCollapsed: false },
+      fields: [
+        {
+          name: 'accessMode',
+          label: 'Who can join',
+          type: 'select',
+          defaultValue: 'open',
+          options: [
+            { label: 'Free: anyone in the academy can enrol', value: 'open' },
+            { label: 'Invite only: people you add, or who ask and are approved', value: 'invite' },
+            { label: 'Hidden: only people you add can see it', value: 'hidden' },
+          ],
+        },
+        { name: 'opensAt', label: 'Opens on', type: 'date', admin: { description: 'Nobody can enrol before this date.' } },
+        { name: 'enrolUntil', label: 'Enrolment closes', type: 'date', admin: { description: 'No new enrolments after this date (people you add still can).' } },
+        { name: 'prerequisite', label: 'Requires finishing', type: 'relationship', relationTo: 'courses', admin: { description: 'Learners must complete this course first.' } },
+        { name: 'sequential', label: 'Unlock lessons in order', type: 'checkbox', defaultValue: false, admin: { description: 'Each lesson opens when the one before it is done.' } },
+        { name: 'accessDays', label: 'Access ends after (days)', type: 'number', min: 1, admin: { description: 'Empty: access never ends.' } },
+      ],
+    },
+    {
       name: 'instructor',
       label: 'Lead teacher',
       type: 'relationship',

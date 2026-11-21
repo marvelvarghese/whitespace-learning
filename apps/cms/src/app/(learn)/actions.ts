@@ -3,6 +3,7 @@
 import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 
+import { requestAccess } from '../../lms/access'
 import { completeLesson, enrol, LmsError, submitQuiz } from '../../lms/services'
 import { learnerSession, tokenCookieName } from '../../lms/session'
 
@@ -134,4 +135,18 @@ export async function submitQuizAction(prev: QuizState, form: FormData): Promise
   } catch (err) {
     return { attempt, error: err instanceof LmsError ? err.message : 'Something went wrong. Try again.' }
   }
+}
+
+/** Ask to join an invite-only course (whitespacelearning-access-payments AP1). */
+export async function requestAccessAction(form: FormData) {
+  const { payload, learner } = await learnerSession()
+  const courseId = String(form.get('courseId') ?? '')
+  const back = safeNext(form.get('back'), '/courses')
+  if (!learner) redirect(`/login?next=${encodeURIComponent(back)}`)
+  try {
+    await requestAccess(payload, learner, courseId)
+  } catch (err) {
+    withError(back, err)
+  }
+  redirect(back)
 }

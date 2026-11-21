@@ -1,5 +1,7 @@
 import { createLocalReq, type Payload, type PayloadRequest } from 'payload'
 
+import { lockFor } from './access'
+import { blockedBy, lockLabel } from './access-rules'
 import { isCourseComplete, newSerial, scoreQuiz, SERIAL_PATTERN } from './rules'
 
 // The learning domain's writes (design §3). Learners never write their records
@@ -41,7 +43,7 @@ async function inTransaction<T>(payload: Payload, fn: (req: PayloadRequest) => P
   }
 }
 
-type Course = { id: Id; tenant: Rel; _status?: string | null; title?: string | null }
+type Course = { id: Id; tenant: Rel; _status?: string | null; title?: string | null; sequential?: boolean | null }
 type Enrolment = { id: Id; status: 'active' | 'completed'; course: Rel; learner: Rel; tenant: Rel }
 
 async function publishedCourse(payload: Payload, courseId: Id | undefined, req?: PayloadRequest): Promise<Course> {
@@ -130,6 +132,9 @@ export type EnrolResult = { enrolment: { id: Id; status: string }; created: bool
 export async function enrol(payload: Payload, learner: Id, courseId: Id): Promise<EnrolResult> {
   const existing = await findEnrolment(payload, learner, courseId)
   if (existing) return { enrolment: { id: existing.id, status: existing.status }, created: false }
+  // Access modes and locks (whitespacelearning-access-payments AP1).
+  const lock = await lockFor(payload, learner, courseId)
+  if (lock) throw new LmsError(lock.kind === 'hidden' ? 'Course not found.' : `${lockLabel(lock).replace(/^🔒 /, '')}.`, lock.kind === 'hidden' ? 404 : 403)
   try {
     return await inTransaction(payload, async (req) => {
       const course = await publishedCourse(payload, courseId, req)
@@ -170,6 +175,15 @@ export async function completeLesson(payload: Payload, learner: Id, lessonId: Id
     if (!lesson) throw new LmsError('Lesson not found.', 404)
     const course = await publishedCourse(payload, idOf(lesson.course), req)
     const enrolment = await lockedEnrolment(req, learner, course.id)
+    if (course.sequential) {
+      const [ls, pr] = await Promise.all([
+        payload.find({ collection: 'lessons', where: { course: { equals: course.id } }, select: { order: true, title: true }, pagination: false, overrideAccess: true, req }),
+        payload.find({ collection: 'lesson-progress', where: { and: [{ learner: { equals: learner } }, { course: { equals: course.id } }] }, select: { lesson: true }, pagination: false, overrideAccess: true, req }),
+      ])
+      const done = new Set(pr.docs.map((d) => idOf((d as { lesson?: Rel }).lesson)!).filter(Boolean))
+      const first = blockedBy(true, ls.docs as unknown as Array<{ id: Id; order: number; title?: string }>, done, lesson.id)
+      if (first) throw new LmsError(`Finish “${first.title ?? 'the lesson before'}” first: this course unlocks lessons in order.`, 403)
+    }
     const { totalDocs } = await payload.count({
       collection: 'lesson-progress',
       where: { and: [{ learner: { equals: learner } }, { lesson: { equals: lesson.id } }] },
