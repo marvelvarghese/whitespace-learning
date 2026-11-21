@@ -5,6 +5,7 @@ import * as migration_20261028_213731_cms_whitespace_learning_identity from './2
 import * as migration_20261029_093130_cms_media from './20261029_093130_cms_media';
 import * as migration_20261121_144842_ws1_staff_roles from './20261121_144842_ws1_staff_roles';
 import * as migration_20261121_150246_ws2_lesson_files from './20261121_150246_ws2_lesson_files';
+import * as migration_20261121_151815_ws3_threads from './20261121_151815_ws3_threads';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261121_150246_ws2_lesson_files.up,
     down: migration_20261121_150246_ws2_lesson_files.down,
-    name: '20261121_150246_ws2_lesson_files'
+    name: '20261121_150246_ws2_lesson_files',
+  },
+  {
+    up: migration_20261121_151815_ws3_threads.up,
+    down: migration_20261121_151815_ws3_threads.down,
+    name: '20261121_151815_ws3_threads'
   },
 ];

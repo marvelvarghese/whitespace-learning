@@ -110,6 +110,8 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
           </p>
         ) : null}
         <LessonStage
+          courseId={view.course.id}
+          lessonId={row.id}
           title={lesson.title}
           kicker={`Lesson ${index + 1} of ${view.lessons.length}${done ? ' · ✓ done' : ''}`}
           source={source}

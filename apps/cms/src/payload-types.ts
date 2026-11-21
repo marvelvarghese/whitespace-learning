@@ -77,6 +77,9 @@ export interface Config {
     lessons: Lesson;
     'lesson-files': LessonFile;
     quizzes: Quiz;
+    threads: Thread;
+    'thread-replies': ThreadReply;
+    'thread-votes': ThreadVote;
     learners: Learner;
     enrolments: Enrolment;
     'lesson-progress': LessonProgress;
@@ -99,6 +102,9 @@ export interface Config {
     lessons: LessonsSelect<false> | LessonsSelect<true>;
     'lesson-files': LessonFilesSelect<false> | LessonFilesSelect<true>;
     quizzes: QuizzesSelect<false> | QuizzesSelect<true>;
+    threads: ThreadsSelect<false> | ThreadsSelect<true>;
+    'thread-replies': ThreadRepliesSelect<false> | ThreadRepliesSelect<true>;
+    'thread-votes': ThreadVotesSelect<false> | ThreadVotesSelect<true>;
     learners: LearnersSelect<false> | LearnersSelect<true>;
     enrolments: EnrolmentsSelect<false> | EnrolmentsSelect<true>;
     'lesson-progress': LessonProgressSelect<false> | LessonProgressSelect<true>;
@@ -442,6 +448,67 @@ export interface Quiz {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "threads".
+ */
+export interface Thread {
+  id: string;
+  course: string | Course;
+  tenant: string | Tenant;
+  lesson?: (string | null) | Lesson;
+  anchorSeconds?: number | null;
+  title: string;
+  body?: string | null;
+  /**
+   * learners:<id> or users:<id>
+   */
+  authorKey: string;
+  authorName: string;
+  authorIsStaff?: boolean | null;
+  status: 'open' | 'closed' | 'hidden';
+  closedAt?: string | null;
+  closedByName?: string | null;
+  replyCount?: number | null;
+  score?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "thread-replies".
+ */
+export interface ThreadReply {
+  id: string;
+  thread: string | Thread;
+  course: string | Course;
+  tenant: string | Tenant;
+  body: string;
+  /**
+   * learners:<id> or users:<id>
+   */
+  authorKey: string;
+  authorName: string;
+  authorIsStaff?: boolean | null;
+  score?: number | null;
+  verified?: boolean | null;
+  hidden?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "thread-votes".
+ */
+export interface ThreadVote {
+  id: string;
+  key: string;
+  thread?: (string | null) | Thread;
+  reply?: (string | null) | ThreadReply;
+  tenant?: (string | null) | Tenant;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "learners".
  */
 export interface Learner {
@@ -618,6 +685,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'quizzes';
         value: string | Quiz;
+      } | null)
+    | ({
+        relationTo: 'threads';
+        value: string | Thread;
+      } | null)
+    | ({
+        relationTo: 'thread-replies';
+        value: string | ThreadReply;
+      } | null)
+    | ({
+        relationTo: 'thread-votes';
+        value: string | ThreadVote;
       } | null)
     | ({
         relationTo: 'learners';
@@ -856,6 +935,58 @@ export interface QuizzesSelect<T extends boolean = true> {
         correctIndex?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "threads_select".
+ */
+export interface ThreadsSelect<T extends boolean = true> {
+  course?: T;
+  tenant?: T;
+  lesson?: T;
+  anchorSeconds?: T;
+  title?: T;
+  body?: T;
+  authorKey?: T;
+  authorName?: T;
+  authorIsStaff?: T;
+  status?: T;
+  closedAt?: T;
+  closedByName?: T;
+  replyCount?: T;
+  score?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "thread-replies_select".
+ */
+export interface ThreadRepliesSelect<T extends boolean = true> {
+  thread?: T;
+  course?: T;
+  tenant?: T;
+  body?: T;
+  authorKey?: T;
+  authorName?: T;
+  authorIsStaff?: T;
+  score?: T;
+  verified?: T;
+  hidden?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "thread-votes_select".
+ */
+export interface ThreadVotesSelect<T extends boolean = true> {
+  key?: T;
+  thread?: T;
+  reply?: T;
+  tenant?: T;
   updatedAt?: T;
   createdAt?: T;
 }

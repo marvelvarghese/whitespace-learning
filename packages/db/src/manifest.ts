@@ -255,5 +255,14 @@ export const manifest: MigrationManifest = {
       description:
         "CMS course files and lesson video sources (whitespacelearning-lms WS2) — the private lesson_files collection (bytes on R2, signed links), lessons.video_source and video_file_id, lessons_rels for materials, lessons_transcript, and the lock table's lesson_files column; generated from apps/cms/payload-migrations",
     },
+    {
+      id: "360_cms_threads",
+      context: "cms",
+      path: "360_cms_threads/up.sql",
+      checksum:
+        "8aad07de61870f80e15f342aef7560f44bc3b07a7d9f9a72a9b5944b4cdcb5ec",
+      description:
+        "CMS course threads (whitespacelearning-lms WS3) — threads anchored to a course, lesson or video moment with open/closed/hidden status, thread_replies with helpful scores and teacher-verified answers, thread_votes (one per voter and post), and the lock table's columns; generated from apps/cms/payload-migrations",
+    },
   ],
 };
