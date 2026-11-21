@@ -252,3 +252,31 @@ a.sticky-source { color: #8a6420; }
 .notes-group h2 { margin: 0 0 16px; font: 400 21px var(--ws-serif, Lora, serif); }
 .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px 18px; }
 @media (max-width: 760px) { .notes-page { grid-template-columns: 1fr; } .notes-side { position: static; } }
+
+/* ---- Courses and the desk (whitespacelearning-lms WS5) ---- */
+[data-page='courses'], [data-page='desk'] { --ws-ink: #141413; --ws-muted: #6b6a66; --ws-rule: #e4e2da; --ws-sunken: #f0eee6; --ws-amber-text: #8a6420; --ws-teal: #2f6f73; --ws-serif: Lora, Georgia, serif; --ws-mono: 'IBM Plex Mono', ui-monospace, monospace; }
+@media (prefers-color-scheme: dark) { [data-page='courses'], [data-page='desk'] { --ws-ink: var(--text); --ws-muted: var(--muted); --ws-rule: var(--line); --ws-sunken: var(--line); --ws-amber-text: #e0b25e; } }
+.courses-page, .desk { display: flex; flex-direction: column; gap: 24px; }
+.courses-head { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; }
+.courses-search { min-width: 260px; }
+a.pill { display: inline-flex; align-items: center; text-decoration: none; }
+.course-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+.course-cards.slim { grid-template-columns: 1fr; gap: 12px; }
+.course-card { display: flex; background: var(--surface); border: 1px solid var(--ws-rule); border-radius: 16px; overflow: hidden; }
+.course-card .spine { width: 10px; flex: none; background: var(--ws-teal); }
+.course-body { flex: 1; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.course-kicker { display: flex; justify-content: space-between; gap: 8px; font: 500 10.5px var(--ws-mono); color: var(--ws-muted); }
+.amber { color: var(--ws-amber-text); }
+.course-title { font: 400 21px/1.25 var(--ws-serif); color: var(--ws-ink); text-decoration: none; }
+.course-foot { margin-top: auto; padding-top: 10px; display: flex; justify-content: flex-end; }
+.course-card .progress { display: flex; align-items: center; gap: 8px; font: 500 11px var(--ws-mono); color: var(--ws-muted); }
+.course-card .progress .bar { flex: 1; height: 3px; background: var(--ws-sunken); }
+.course-card .progress .bar span { display: block; height: 3px; background: var(--ws-teal); }
+.board { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 28px 32px; background: var(--surface); border: 1px solid var(--ws-rule); border-radius: 16px; }
+.board .kicker { font: 500 11px var(--ws-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ws-amber-text); }
+.board-title { font: 500 32px/1.2 Caveat, var(--ws-serif); color: var(--ws-ink); }
+.desk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start; }
+.desk-h { margin: 8px 0 14px; font: 500 11px var(--ws-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ws-muted); }
+.desk-notes { display: flex; flex-direction: column; gap: 18px; }
+a.thread-title { text-decoration: none; }
+@media (max-width: 860px) { .desk-grid { grid-template-columns: 1fr; } }

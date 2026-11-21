@@ -5,6 +5,7 @@ spec:
   affects:
     - "apps/cms/src/app/(learn)/"
     - "apps/cms/src/collections/"
+    - "apps/cms/src/lms/"
     - "tests/cms/"
     - "work/epics/whitespacelearning-lms/"
   doneWhen:

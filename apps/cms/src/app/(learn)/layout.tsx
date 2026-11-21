@@ -19,10 +19,10 @@ export default async function LearnLayout({ children }: { children: ReactNode })
           <div className="top-inner">
             <a className="brand" href="/">Whitespace Learning · Academy</a>
             <nav className="nav" aria-label="Main">
-              <a href="/">Courses</a>
+              <a href="/courses">Courses</a>
               {learner ? (
                 <>
-                  <a href="/me">My learning</a>
+                  <a href="/me">Desk</a>
                   <a href="/notes">Notes</a>
                   <span className="who">{learner.name ?? learner.email}</span>
                   <form action={signOut}>

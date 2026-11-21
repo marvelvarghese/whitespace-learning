@@ -9,8 +9,8 @@ the code departed from `design.md`.
 | WS1 — staff roles | ✅ shipped | [#9](https://github.com/marvelvarghese/whitespace-learning/pull/9) |
 | WS2 — media on R2 and the course page | ✅ shipped | [#10](https://github.com/marvelvarghese/whitespace-learning/pull/10) |
 | WS3 — threads | ✅ shipped | [#11](https://github.com/marvelvarghese/whitespace-learning/pull/11) |
-| WS4 — notes | ✅ shipped | WS-5 (this PR) |
-| WS5 — courses and the desk | | |
+| WS4 — notes | ✅ shipped | [#12](https://github.com/marvelvarghese/whitespace-learning/pull/12) |
+| WS5 — courses and the desk | ✅ shipped | WS-6 (this PR) |
 | WS6 — public site and sign-in | | |
 
 ## Departures from the design
@@ -42,3 +42,10 @@ the code departed from `design.md`.
 - **Where notes are taken.** From the course page: "+ Note at m:ss" quotes the video moment, "Save to my notes" on a thread quotes the thread, and a free note can be written on /notes. Quoting a file page from inside a PDF isn't built; a note can carry `file`, but no screen sets it yet.
 - **Narrow screens.** The notes column shows on wide screens (≥1100px) beside the lesson. On narrow screens, notes are reached from /notes.
 - **Visual check.** Checked locally: a note taken at 1:05 shows in the right column with ▶ 1:05, and on /notes grouped under its course with its source.
+
+**WS5:**
+- **Routes.** `/courses` is the catalogue, and `/me` is the desk (nav label "Desk"). `/` keeps the baseline's per-academy listing until WS6 makes it the landing page.
+- **Filters.** The catalogue filters by All / Enrolled / Not enrolled, by academy, and by search. The design's subject filter becomes the academy filter, because courses have no subject field.
+- **"New in threads".** This counts other people's threads in the course updated in the last 7 days.
+- **The desk board.** "On the board today" shows the next lesson of the most recently enrolled course that still has one.
+- **Visual check.** Checked locally with the sample academy: the catalogue with enrolled-first and Start, and the desk with the board, continue list, threads and notes.
