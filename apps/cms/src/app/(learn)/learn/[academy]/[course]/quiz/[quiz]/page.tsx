@@ -1,4 +1,5 @@
 import { notFound, redirect } from 'next/navigation'
+import { Breadcrumbs } from '../../../../../../../components/learn/Breadcrumbs'
 
 import { courseView } from '../../../../../../../lms/catalogue'
 import { asVisitor, learnerSession } from '../../../../../../../lms/session'
@@ -33,9 +34,7 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
   const questions = (quiz.questions ?? []).map((q) => ({ id: q.id, prompt: q.prompt, options: (q.options ?? []).map((o) => o.label) }))
   return (
     <article data-page="quiz">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <a href={coursePage}>{view.course.title}</a> / Quiz
-      </nav>
+      <Breadcrumbs items={[{ label: 'Courses', href: '/courses' }, { label: view.course.title, href: coursePage }, { label: quiz.title }]} />
       <h1>{quiz.title}</h1>
       <p className="lede">
         {questions.length} question{questions.length === 1 ? '' : 's'}. Pass at {quiz.passingScore}%.

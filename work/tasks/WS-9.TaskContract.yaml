@@ -1,0 +1,18 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "The learner app's header centres its nav, search suggests courses and lessons as you type, learners pick light, dark or system theme, and every page shows the same breadcrumbs."
+  affects:
+    - "apps/cms/src/app/(learn)/"
+    - "apps/cms/src/components/"
+    - "apps/cms/src/lms/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-lms/"
+    - "work/tasks/"
+  doneWhen:
+    - "the nav sits centred in the header on wide screens and collapses cleanly on narrow ones"
+    - "search suggests matching courses and lessons while typing; / focuses it; Enter opens /courses with the query"
+    - "a theme switch offers Light, Dark and System, remembered across pages, with no flash on load"
+    - "course, lesson, quiz, notes and academy pages show one breadcrumb trail"
+  deps: [WS-8]
+  gates: []

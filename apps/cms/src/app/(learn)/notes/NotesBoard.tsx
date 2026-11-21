@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { Breadcrumbs } from '../../../components/learn/Breadcrumbs'
 
 import { NOTE_BG, organise, parseTags, tagCounts, whereFrom, type GroupBy, type NoteRow } from '../../../lms/notes-view'
 
@@ -69,6 +70,7 @@ export function NotesBoard({ initial }: { initial: NoteRow[] }) {
         {tags.map((t) => side(`t-${t.tag}`, `#${t.tag}`, t.count, filter.tag === t.tag, () => setFilter({ tag: t.tag })))}
       </aside>
       <div className="notes-main">
+        <Breadcrumbs items={[{ label: 'Desk', href: '/me' }, { label: 'Notes' }]} />
         <div>
           <h1 className="page-title">My notes</h1>
           <p className="muted">Private to you. Every note remembers where it came from. Open its source to jump back.</p>

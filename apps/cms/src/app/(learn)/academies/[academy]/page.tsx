@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { Breadcrumbs } from '../../../../components/learn/Breadcrumbs'
 
 import { academyBySlug, publishedCourses } from '../../../../lms/catalogue'
 import { learnerSession } from '../../../../lms/session'
@@ -14,9 +15,7 @@ export default async function AcademyPage({ params }: { params: Promise<{ academ
   const courses = await publishedCourses(payload, learner, academy.id)
   return (
     <div data-page="academy">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <a href="/">Courses</a> / {academy.name}
-      </nav>
+      <Breadcrumbs items={[{ label: 'Courses', href: '/courses' }, { label: academy.name }]} />
       <h1>{academy.name}</h1>
       {academy.description ? <p className="lede">{academy.description}</p> : null}
       {academy.enrolment === 'closed' ? <p className="notice warn">This academy is not taking new enrolments.</p> : null}

@@ -1,4 +1,5 @@
 import { publishedCourses } from '../../../lms/catalogue'
+import { Breadcrumbs } from '../../../components/learn/Breadcrumbs'
 import { factsFor, withPrerequisiteTitles, type CourseWithAccess } from '../../../lms/access'
 import { enrolLock, listed, lockLabel } from '../../../lms/access-rules'
 import { catalogueRows, progressFor, type CatalogueCourse } from '../../../lms/desk'
@@ -35,6 +36,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
   }
   return (
     <div data-page="courses" className="courses-page">
+      {learner ? <Breadcrumbs items={[{ label: 'Desk', href: '/me' }, { label: 'Courses' }]} /> : null}
       <div className="courses-head">
         <div>
           <h1 className="page-title">Courses</h1>
