@@ -326,3 +326,7 @@ a.thread-title { text-decoration: none; }
 .auth-tabs { align-self: flex-start; }
 .auth-title { margin: 0; font: 400 30px Lora, serif; }
 @media (max-width: 760px) { .ws-search { display: none; } .hero h1 { font-size: 44px; } .ws-header-inner { padding: 0 16px; } }
+
+/* ---- Locks (whitespacelearning-access-payments AP1) ---- */
+.muted-btn { opacity: .75; cursor: default; display: inline-flex; align-items: center; }
+.step.locked { opacity: .55; }

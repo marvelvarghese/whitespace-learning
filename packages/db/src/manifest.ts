@@ -282,5 +282,14 @@ export const manifest: MigrationManifest = {
       description:
         "CMS academy branding (whitespacelearning-lms WS6) — an academy's logo URL and accent colour, shown on its sign-in and sign-up pages; generated from apps/cms/payload-migrations",
     },
+    {
+      id: "390_cms_course_access",
+      context: "cms",
+      path: "390_cms_course_access/up.sql",
+      checksum:
+        "f42d70f24cf20744ef5937599dd1b244801f6a3b3d49a945fa355017c21a5f91",
+      description:
+        "CMS course access and locks (whitespacelearning-access-payments AP1) — courses' access mode, opening date, enrolment deadline, prerequisite, lesson order and access period; learners' group; access_grants (a person or a group, revocable, with an end) and access_requests (pending, approved, declined); generated from apps/cms/payload-migrations",
+    },
   ],
 };

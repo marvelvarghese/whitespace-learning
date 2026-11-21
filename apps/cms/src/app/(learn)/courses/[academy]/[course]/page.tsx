@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation'
 import { courseView } from '../../../../../lms/catalogue'
 import { resumeAt } from '../../../../../lms/navigation'
 import { learnerSession } from '../../../../../lms/session'
-import { enrolAction } from '../../../actions'
+import { factsFor, visibleTo, withPrerequisiteTitles, type CourseWithAccess } from '../../../../../lms/access'
+import { enrolLock, lockLabel } from '../../../../../lms/access-rules'
+import { enrolAction, requestAccessAction } from '../../../actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,6 +21,11 @@ export default async function CoursePage({
   const { payload, learner } = await learnerSession()
   const view = await courseView(payload, learner, academy, course)
   if (!view) notFound()
+  // Access modes and locks (AP1): hidden courses 404 unless given access.
+  const raw = (await payload.findByID({ collection: 'courses', id: view.course.id, depth: 0, overrideAccess: true })) as unknown as CourseWithAccess
+  const [access] = await withPrerequisiteTitles(payload, [raw])
+  if (!(await visibleTo(payload, learner?.id, access!))) notFound()
+  const lock = enrolLock(access!, (await factsFor(payload, learner?.id, [access!])).get(access!.id)!, new Date())
   const here = `/courses/${academy}/${course}`
   const done = view.completedLessons.size
   const total = view.lessons.length
@@ -71,6 +78,16 @@ export default async function CoursePage({
             <a className="btn" href={resumeAt(view, academy)}>
               {done === 0 ? 'Start the course' : view.enrolment!.status === 'completed' ? 'Review the course' : 'Continue'}
             </a>
+          ) : lock?.kind === 'invite' && learner && !lock.requested ? (
+            <form action={requestAccessAction}>
+              <input type="hidden" name="courseId" value={view.course.id} />
+              <input type="hidden" name="back" value={here} />
+              <button className="btn" type="submit">
+                Request access
+              </button>
+            </form>
+          ) : lock && learner ? (
+            <span className="btn secondary muted-btn">{lockLabel(lock)}</span>
           ) : learner ? (
             <form action={enrolAction}>
               <input type="hidden" name="courseId" value={view.course.id} />

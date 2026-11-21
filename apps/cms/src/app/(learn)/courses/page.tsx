@@ -1,7 +1,9 @@
 import { publishedCourses } from '../../../lms/catalogue'
+import { factsFor, withPrerequisiteTitles, type CourseWithAccess } from '../../../lms/access'
+import { enrolLock, listed, lockLabel } from '../../../lms/access-rules'
 import { catalogueRows, progressFor, type CatalogueCourse } from '../../../lms/desk'
 import { learnerSession } from '../../../lms/session'
-import { enrolAction } from '../actions'
+import { enrolAction, requestAccessAction } from '../actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Courses' }
@@ -15,10 +17,15 @@ const LEVELS: Record<string, string> = { beginner: 'Beginner', intermediate: 'In
 export default async function CoursesPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams
   const { payload, learner } = await learnerSession()
-  const courses = (await publishedCourses(payload, learner)) as unknown as CatalogueCourse[]
+  const all = await withPrerequisiteTitles(payload, (await publishedCourses(payload, learner)) as unknown as Array<CatalogueCourse & CourseWithAccess>)
+  const facts = await factsFor(payload, learner?.id, all)
+  const now = new Date()
+  // Hidden courses appear only for people given access (AP1).
+  const courses = all.filter((c) => listed(c, facts.get(c.id)!))
+  const lockOf = new Map(courses.map((c) => [c.id, enrolLock(c, facts.get(c.id)!, now)]))
   const { byCourse } = learner ? await progressFor(payload, learner.id) : { byCourse: new Map() }
   const show = sp.show === 'enrolled' || sp.show === 'not' ? sp.show : 'all'
-  const rows = catalogueRows(courses, byCourse, { show, academy: sp.academy, q: sp.q })
+  const rows = catalogueRows(courses, byCourse, { show, academy: sp.academy, q: sp.q }).map((r) => ({ ...r, lock: lockOf.get(r.id) }))
   const academies = [...new Map(courses.map((c) => [c.academy.id, c.academy])).values()]
   const enrolledCount = courses.filter((c) => byCourse.has(c.id)).length
   const link = (patch: Search) => {
@@ -80,6 +87,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
                   {c.academy.name}
                   {c.level ? ` · ${LEVELS[c.level] ?? c.level}` : ''}
                 </span>
+                {!c.enrolled && c.lock?.kind === 'invite' ? <span>Invite only</span> : null}
                 {c.enrolled ? <span className="amber">{c.progress?.newThreads ? `${c.progress.newThreads} new in threads` : c.progress?.status === 'completed' ? '✓ Completed' : 'Enrolled'}</span> : null}
               </span>
               <a className="course-title" href={`/courses/${c.academy.slug}/${c.slug}`}>
@@ -102,6 +110,20 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
                   <a className="btn" href={c.progress?.next?.href ?? `/courses/${c.academy.slug}/${c.slug}`}>
                     {c.progress?.pct ? 'Continue' : 'Start'}
                   </a>
+                ) : c.lock?.kind === 'invite' && learner ? (
+                  c.lock.requested ? (
+                    <span className="btn secondary muted-btn">{lockLabel(c.lock)}</span>
+                  ) : (
+                    <form action={requestAccessAction}>
+                      <input type="hidden" name="courseId" value={c.id} />
+                      <input type="hidden" name="back" value="/courses" />
+                      <button className="btn secondary" type="submit">
+                        Request access
+                      </button>
+                    </form>
+                  )
+                ) : c.lock ? (
+                  <span className="btn secondary muted-btn">{lockLabel(c.lock)}</span>
                 ) : learner ? (
                   <form action={enrolAction}>
                     <input type="hidden" name="courseId" value={c.id} />

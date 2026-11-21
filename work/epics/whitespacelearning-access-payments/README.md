@@ -6,7 +6,7 @@
 
 | Field | Value |
 |-------|-------|
-| Status | Backlog |
+| Status | In progress (AP1 ✅; AP2 waits on the platform-fee decision) |
 | Cluster | **AP** (AP0–AP4) |
 | Owner(s) | `apps/cms` (course access fields, access-grants, access-requests, orders, coupons, studio views, checkout) · the baseline billing Worker's webhook route |
 | Builds on | `whitespacelearning-lms` WS5 (Courses catalogue and enrolment) |

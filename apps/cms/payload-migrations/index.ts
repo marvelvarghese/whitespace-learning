@@ -8,6 +8,7 @@ import * as migration_20261121_150246_ws2_lesson_files from './20261121_150246_w
 import * as migration_20261121_151815_ws3_threads from './20261121_151815_ws3_threads';
 import * as migration_20261121_152957_ws4_notes from './20261121_152957_ws4_notes';
 import * as migration_20261121_154918_ws6_academy_branding from './20261121_154918_ws6_academy_branding';
+import * as migration_20261121_161300_ap1_access from './20261121_161300_ap1_access';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261121_154918_ws6_academy_branding.up,
     down: migration_20261121_154918_ws6_academy_branding.down,
-    name: '20261121_154918_ws6_academy_branding'
+    name: '20261121_154918_ws6_academy_branding',
+  },
+  {
+    up: migration_20261121_161300_ap1_access.up,
+    down: migration_20261121_161300_ap1_access.down,
+    name: '20261121_161300_ap1_access'
   },
 ];
