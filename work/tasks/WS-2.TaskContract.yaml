@@ -1,0 +1,15 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Staff roles: an admin invites teachers and TAs; teachers reach only their assigned courses and TAs moderate threads without publishing."
+  affects:
+    - "apps/cms/src/collections/"
+    - "apps/cms/src/access/"
+    - "apps/cms/src/admin/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-lms/"
+  doneWhen:
+    - "an admin invites a teacher and a TA from Staff on stage"
+    - "the teacher edits only courses that list them; the TA cannot publish"
+    - "access tests cover admin, teacher, TA and learner on every collection"
+  gates: []

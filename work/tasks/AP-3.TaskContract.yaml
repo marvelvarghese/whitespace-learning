@@ -1,0 +1,14 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Coupons, instalments and refunds at checkout."
+  affects:
+    - "apps/cms/src/collections/"
+    - "apps/cms/src/app/(learn)/"
+    - "apps/cms/src/app/api/payments/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-access-payments/"
+  doneWhen:
+    - "a 20% coupon and a free coupon apply and their use counts drop"
+    - "3 instalments create 3 orders; a refund within the rule revokes the grant"
+  gates: []

@@ -1,0 +1,34 @@
+apiVersion: orun.io/v1
+kind: Epic
+metadata:
+  name: whitespacelearning-live-classes
+  key: LC
+spec:
+  title: "WhiteSpaceLearning — live classes on LiveKit"
+  summary: "Scheduled live classes inside a course: teachers host, enrolled learners join from the course, the class is recorded to R2 and appears as a lesson, attendance is kept on the session, and the recording carries the class threads (questions asked live become video-anchored threads). Built on LiveKit (Cloud first, self-hosted later) behind a provider seam. Deferred: starts after WS2 of whitespacelearning-lms."
+  state: backlog
+  milestones:
+    - name: "LC0 — the spec"
+      exitCriteria:
+        - "this doc set is on main and synced; declared in WS-1"
+      tasks: []
+    - name: "LC1 — live session and join"
+      exitCriteria:
+        - "a teacher schedules a live session in a course module; an enrolled learner joins it from the course and a non-enrolled one is refused"
+      tasks: []
+    - name: "LC2 — the class room"
+      exitCriteria:
+        - "the /live room matches the design: video grid, screen share, chat, raise hand, leave"
+      tasks: []
+    - name: "LC3 — recordings and attendance"
+      exitCriteria:
+        - "after a recorded class ends, its recording plays as a lesson from R2 and attendance shows on the session"
+      tasks: []
+    - name: "LC4 — polls and reminders"
+      exitCriteria:
+        - "a teacher runs a poll in class; learners get a reminder and see the live banner on their home"
+      tasks: []
+    - name: "LC5 — self-hosted media server"
+      exitCriteria:
+        - "stage and prod point at our own LiveKit on a VM with TURN on 443, and a class runs end to end on it"
+      tasks: []

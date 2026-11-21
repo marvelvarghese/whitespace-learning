@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio — dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F5}
+a{color:#141413}a:hover{color:#8A6420}
+</style>
+</helmet>
+<div style="font-family: 'Hanken Grotesk', sans-serif; color: #141413; background: #FAF9F5; height: 100vh; min-height: 720px; font-size: 14px; display: flex; overflow: hidden">
+  <nav aria-label="Studio" style="flex: 0 0 236px; overflow-y: auto; box-sizing: border-box; padding: 14px 12px; background: #FFFFFF; border-right: 1px solid #E4E2DA; display: flex; flex-direction: column; gap: 14px">
+    <a href="Admin.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 4px 6px; text-decoration: none; color: #141413; font-family: Lora, serif; font-weight: 500; font-size: 15px">
+      <svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="22" height="16" rx="3" fill="#FFFFFF" stroke="#141413" stroke-width="1.6"></rect><path d="M7 14c2-3 4-3 6-1s4 1 6-3" fill="none" stroke="#B8862F" stroke-width="1.8" stroke-linecap="round"></path><path d="M9 19l-2 4M17 19l2 4" stroke="#141413" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -0.035em; color: #141413">WhiteSpace<span style="font-weight: 500; color: #8A6420">Learning</span></span><span style="margin-left: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #6B6A66">Studio</span></a>
+    <button type="button" aria-label="Switch academy" style="display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 10px; border: 1px solid #E4E2DA; background: #FFFFFF; border-radius: 999px; font: inherit; font-size: 13px">Riverside Academy <span aria-hidden="true" style="color: #6B6A66">⌄</span></button>
+    <button type="button" style="display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 10px; border: 0; background: #F0EEE6; border-radius: 999px; font: inherit; font-size: 13px; color: #6B6A66">Search <span style="font-size: 11px">⌘K</span></button>
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 1px">
+        <span style="padding: 0 8px 4px; font-size: 11px; color: #6B6A66">{{g.title}}</span>
+        <sc-for list="{{g.items}}" as="i" hint-placeholder-count="4">
+          <a href="{{i.href}}" aria-current="{{i.current}}" style="padding: 7px 8px; border-radius: 999px; font-size: 13px; text-decoration: none; color: {{i.color}}; background: {{i.bg}}; font-weight: {{i.weight}}">{{i.label}}</a>
+        </sc-for>
+      </div>
+    </sc-for>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 8px 6px; border-top: 1px solid #E4E2DA; font-size: 12px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #DDEDEC; color: #1F5357; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 11px">RP</span><span style="display: flex; flex-direction: column"><span style="font-weight: 500">Rhea Paul</span><span style="color: #6B6A66">Admin</span></span></div>
+  </nav>
+  <div style="flex: 1; min-width: 0; height: 100%; overflow-y: auto; display: flex; flex-direction: column">
+    <header style="position: sticky; top: 0; z-index: 3; flex: none; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 0 28px; min-height: 64px; background: rgba(250,249,245,.86); backdrop-filter: blur(12px); border-bottom: 1px solid #E4E2DA">
+      <span style="font-size: 13px; color: #141413">Dashboard</span>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #E4E2DA; background: #FFFFFF; border-radius: 999px; font: inherit; font-size: 13px">Import CSV</button>
+        <button type="button" style="height: 32px; padding: 0 12px; border: 0; background: #141413; color: #FAF9F5; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 500">Invite people</button>
+      </div>
+    </header>
+    <main style="box-sizing: border-box; padding: 20px 28px; display: flex; flex-direction: column; gap: 20px">
+      <div>
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 400; letter-spacing: -0.01em">Riverside Academy</h1>
+        <p style="margin: 2px 0 0; font-size: 13px; color: #6B6A66">Spring term · sample data</p>
+      </div>
+      <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border: 1px solid #E4E2DA; border-radius: 16px">
+        <sc-for list="{{stats}}" as="s" hint-placeholder-count="5">
+          <div style="padding: 12px 16px; border-right: 1px solid #F0EEE6; display: flex; flex-direction: column; gap: 2px">
+            <dt style="font-size: 12px; color: #6B6A66">{{s.label}}</dt>
+            <dd style="margin: 0; font-family: Lora, serif; font-size: 20px; font-weight: 600">{{s.value}}</dd>
+            <dd style="margin: 0; font-size: 12px; color: #6B6A66">{{s.note}}</dd>
+          </div>
+        </sc-for>
+      </dl>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section aria-labelledby="people" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center">
+            <h2 id="people" style="margin: 0; font-size: 14px; font-weight: 600">People</h2>
+            <div role="radiogroup" aria-label="Filter by role" style="display: inline-flex; padding: 3px; gap: 2px; background: #F0EEE6; border-radius: 16px">
+              <sc-for list="{{roles}}" as="r" hint-placeholder-count="4">
+                <button type="button" role="radio" aria-checked="{{r.checked}}" onClick="{{r.pick}}" style="height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: {{r.bg}}; box-shadow: {{r.shadow}}; color: #141413; font: inherit; font-size: 12px; font-weight: {{r.weight}}">{{r.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="overflow-x: auto; border: 1px solid #E4E2DA; border-radius: 16px">
+            <table style="width: 100%; min-width: 600px; border-collapse: collapse; font-size: 13px">
+              <thead><tr style="text-align: left; font-size: 12px; color: #6B6A66; background: #FFFFFF">
+                <th scope="col" style="padding: 10px 16px; font-weight: 500; border-bottom: 1px solid #E4E2DA">Name</th>
+                <th scope="col" style="padding: 10px 12px; font-weight: 500; border-bottom: 1px solid #E4E2DA">Role</th>
+                <th scope="col" style="padding: 10px 12px; font-weight: 500; border-bottom: 1px solid #E4E2DA">Group</th>
+                <th scope="col" style="padding: 10px 12px; font-weight: 500; border-bottom: 1px solid #E4E2DA">Last active</th>
+                <th scope="col" style="padding: 10px 16px; font-weight: 500; border-bottom: 1px solid #E4E2DA">Status</th>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{people}}" as="p" hint-placeholder-count="6">
+                  <tr>
+                    <th scope="row" style="padding: 9px 16px; text-align: left; font-weight: 500; border-bottom: 1px solid #F0EEE6">{{p.name}}<div style="font-size: 12px; font-weight: 400; color: #6B6A66">{{p.email}}</div></th>
+                    <td style="padding: 9px 12px; border-bottom: 1px solid #F0EEE6">{{p.role}}</td>
+                    <td style="padding: 9px 12px; border-bottom: 1px solid #F0EEE6; color: #2B2A27">{{p.dept}}</td>
+                    <td style="padding: 9px 12px; border-bottom: 1px solid #F0EEE6; color: #6B6A66">{{p.last}}</td>
+                    <td style="padding: 9px 16px; border-bottom: 1px solid #F0EEE6"><span style="display: inline-flex; align-items: center; gap: 6px; color: {{p.tone}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{p.tone}}"></span>{{p.status}}</span></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <aside style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 14px">
+          <section aria-labelledby="reqs" style="border: 1px solid #E4E2DA; border-radius: 16px; background: #FFFFFF">
+            <h2 id="reqs" style="margin: 0; padding: 12px 14px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #F0EEE6">Access requests · {{reqCount}}</h2>
+            <sc-for list="{{reqs}}" as="r" hint-placeholder-count="3">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #F0EEE6; font-size: 13px">
+                <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{r.who}}</span><span style="font-size: 12px; color: #6B6A66">{{r.what}}</span></span>
+                <sc-if value="{{r.pending}}" hint-placeholder-val="{{ true }}"><span style="display: flex; gap: 6px"><button type="button" onClick="{{r.deny}}" style="height: 28px; padding: 0 10px; border: 1px solid #E4E2DA; background: #FFFFFF; border-radius: 999px; font: inherit; font-size: 12px">Decline</button><button type="button" onClick="{{r.ok}}" style="height: 28px; padding: 0 10px; border: 0; background: #141413; color: #FAF9F5; border-radius: 999px; font: inherit; font-size: 12px">Approve</button></span></sc-if>
+                <sc-if value="{{r.done}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: {{r.tone}}">{{r.result}}</span></sc-if>
+              </div>
+            </sc-for>
+          </section>
+          <section aria-labelledby="pay" style="border: 1px solid #E4E2DA; border-radius: 16px; background: #FFFFFF; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: center"><h2 id="pay" style="margin: 0; font-size: 13px; font-weight: 600">Payments</h2><a href="#" style="font-size: 12px">Settings</a></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px"><span><span style="font-weight: 500">Razorpay</span><br><span style="font-size: 12px; color: #6B6A66">UPI, cards, netbanking</span></span><span style="font-size: 12px; color: #1F5357">● Connected</span></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px"><span><span style="font-weight: 500">Stripe</span><br><span style="font-size: 12px; color: #6B6A66">International cards</span></span><button type="button" style="height: 28px; padding: 0 10px; border: 1px solid #E4E2DA; background: #FFFFFF; border-radius: 999px; font: inherit; font-size: 12px">Connect</button></div>
+            <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 12px; border-top: 1px solid #F0EEE6; padding-top: 10px"><dt style="color: #6B6A66">Currency</dt><dd style="margin: 0">INR ₹</dd><dt style="color: #6B6A66">Tax</dt><dd style="margin: 0">GST 18%, included in price</dd><dt style="color: #6B6A66">Payouts</dt><dd style="margin: 0">Weekly to HDFC ••4021</dd><dt style="color: #6B6A66">Refunds</dt><dd style="margin: 0">Within 7 days, under 20% watched</dd></dl>
+            <span style="font-size: 12px; color: #6B6A66">Paid courses: 14 · Price and coupons are set on each course</span>
+          </section>
+          <section style="border: 1px solid #E4E2DA; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 600">Media storage</h2>
+            <div style="height: 4px; background: #F0EEE6; border-radius: 2px"><div style="width: 41%; height: 4px; background: #2F6F73; border-radius: 2px"></div></div>
+            <span style="font-size: 12px; color: #6B6A66">41% of 500 GB used · video 82%, files 18%</span>
+          </section>
+          <section style="border: 1px solid #E4E2DA; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+            <h2 style="margin: 0 0 2px; font-size: 13px; font-weight: 600">Settings</h2>
+            <a href="#">Branding and domain</a><a href="#">Sign-in methods</a><a href="#">Roles and permissions</a><a href="#">Audit log</a>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { role: 'All', dec: {} }; }
+  renderVals() {
+    const cur = (l) => l === 'Dashboard';
+    const g = (title, labels) => ({ title, items: labels.map(([label, href]) => ({ label, href: href || '#', current: cur(label) ? 'page' : 'false',
+      color: cur(label) ? '#141413' : '#2B2A27', bg: cur(label) ? '#F0EEE6' : 'transparent', weight: cur(label) ? 600 : 400 })) });
+    const groups = [
+      g('Learning', [['Dashboard', 'Admin.dc.html'], ['Courses', 'Builder.dc.html'], ['Lessons'], ['Quizzes'], ['Threads', 'Course.dc.html']]),
+      g('Content', [['Media'], ['Pages'], ['Categories']]),
+      g('People', [['Learners'], ['Staff'], ['Enrolments'], ['Certificates']]),
+      g('Academy', [['Payments'], ['Access requests'], ['Reports'], ['Account & billing']])
+    ];
+    const stats = [
+      { label: 'Active learners', value: '1,284', note: '+46 this week' }, { label: 'Teachers', value: '46', note: '3 invites pending' },
+      { label: 'Published courses', value: '112', note: '9 drafts' }, { label: 'Threads this week', value: '318', note: '86% answered' },
+      { label: 'Revenue · Nov', value: '₹2.4L', note: '162 purchases' }, { label: 'Completion', value: '71%', note: 'this term' }
+    ];
+    const all = [
+      { name: 'Dr. Anil Rao', email: 'a.rao@school.example', role: 'Teacher', dept: 'Mathematics', last: '2 min ago', status: 'Active' },
+      { name: 'Prof. Lata Iyer', email: 'l.iyer@school.example', role: 'Teacher', dept: 'Physics', last: '1 h ago', status: 'Active' },
+      { name: 'Neha Joseph', email: 'n.joseph@school.example', role: 'TA', dept: 'Mathematics', last: 'Today', status: 'Pending' },
+      { name: 'Asha Menon', email: 'asha@school.example', role: 'Learner', dept: '2026 · A', last: 'Now', status: 'Active' },
+      { name: 'Vikram Shah', email: 'vikram@school.example', role: 'Learner', dept: '2026 · B', last: '12 days ago', status: 'At risk' },
+      { name: 'Rhea Paul', email: 'rhea@school.example', role: 'Admin', dept: 'Registrar', last: 'Yesterday', status: 'Active' }
+    ];
+    const tone = { 'Active': '#2F6F73', 'Pending': '#8A6420', 'At risk': '#B91C1C' };
+    const r = this.state.role;
+    const people = all.filter(p => r === 'All' || p.role === r || (r === 'Teacher' && p.role === 'TA')).map(p => ({ ...p, tone: tone[p.status] }));
+    const roles = ['All', 'Learner', 'Teacher', 'Admin'].map(label => ({ label, checked: String(label === r), pick: () => this.setState({ role: label }),
+      bg: label === r ? '#FFFFFF' : 'transparent', shadow: label === r ? '0 1px 2px rgba(22,24,29,.08)' : 'none', weight: label === r ? 600 : 400 }));
+    const D = this.state.dec;
+    const reqs = [
+      { id: 1, who: 'Meera Pillai', what: 'Organic Chemistry I · invite only' },
+      { id: 2, who: 'Group · 2026 · B', what: 'Maths honours · 28 learners' },
+      { id: 3, who: 'Neha Joseph', what: 'Role: Teaching assistant · MATH 201' }
+    ].map(r => ({ ...r, pending: !D[r.id], done: !!D[r.id], result: D[r.id] === 'ok' ? '✓ Approved' : 'Declined', tone: D[r.id] === 'ok' ? '#1F5357' : '#6B6A66',
+      ok: () => this.setState({ dec: { ...D, [r.id]: 'ok' } }), deny: () => this.setState({ dec: { ...D, [r.id]: 'no' } }) }));
+    return { groups, stats, people, roles, reqs, reqCount: String(reqs.filter(r => r.pending).length) };
+  }
+}
+</script>
+</body>
+</html>

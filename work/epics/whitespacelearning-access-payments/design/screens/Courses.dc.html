@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhiteSpaceLearning — courses</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F5}
+a{color:#141413}a:hover{color:#8A6420}
+</style>
+</helmet>
+<div style="font-family: 'Hanken Grotesk', sans-serif; color: #2B2A27; background: #FAF9F5; min-height: 1100px; font-size: 15px">
+  <header style="position: sticky; top: 0; z-index: 3; flex: none; background: rgba(250,249,245,.86); backdrop-filter: blur(12px); border-bottom: 1px solid #E4E2DA">
+    <div style="box-sizing: border-box; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center">
+      <a href="Main.dc.html" aria-label="WhiteSpaceLearning home" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="22" height="16" rx="3" fill="#FFFFFF" stroke="#141413" stroke-width="1.6"></rect><path d="M7 14c2-3 4-3 6-1s4 1 6-3" fill="none" stroke="#B8862F" stroke-width="1.8" stroke-linecap="round"></path><path d="M9 19l-2 4M17 19l2 4" stroke="#141413" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.035em; color: #141413">WhiteSpace<span style="font-weight: 500; color: #8A6420">Learning</span></span></a>
+      <nav aria-label="Main" style="display: flex; gap: 4px; flex: 1"><a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #6B6A66">Desk</a><a href="Courses.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #141413; background: #F0EEE6; font-weight: 600">Courses</a><a href="Notes.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #6B6A66">Notes</a></nav>
+      <label style="display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span><input type="search" placeholder="Search courses, threads, notes" style="width: 260px; height: 40px; box-sizing: border-box; padding: 0 16px; border: 1px solid #E4E2DA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px"></label>
+      <button type="button" aria-label="Account, Asha Menon" style="width: 36px; height: 36px; border: 0; border-radius: 50%; background: #141413; color: #FAF9F5; font: inherit; font-size: 13px; font-weight: 600">A</button>
+    </div>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; box-sizing: border-box; padding: 56px 32px 80px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+      <div>
+        <h1 style="margin: 0; font-family: Lora, serif; font-weight: 400; font-size: 44px; line-height: 1.1; color: #141413">Courses</h1>
+        <p style="margin: 8px 0 0; color: #6B6A66">Every course in Riverside Academy — free, paid, invite-only or opening soon.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding-bottom: 6px; border-bottom: 1px solid #E4E2DA">
+      <div role="radiogroup" aria-label="Show" style="display: inline-flex; gap: 4px; padding: 4px; background: #F0EEE6; border-radius: 999px">
+        <sc-for list="{{shows}}" as="s" hint-placeholder-count="3">
+          <button type="button" role="radio" aria-checked="{{s.checked}}" onClick="{{s.pick}}" style="height: 34px; padding: 0 16px; border: 0; border-radius: 999px; background: {{s.bg}}; color: #141413; font: inherit; font-size: 14px; font-weight: {{s.weight}}">{{s.label}}</button>
+        </sc-for>
+      </div>
+      <div role="radiogroup" aria-label="Subject" style="display: inline-flex; gap: 4px; padding: 4px; background: #F0EEE6; border-radius: 999px">
+        <sc-for list="{{subjects}}" as="s" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{s.checked}}" onClick="{{s.pick}}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: {{s.bg}}; color: #141413; font: inherit; font-size: 13px; font-weight: {{s.weight}}">{{s.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px">
+      <sc-for list="{{courses}}" as="c" hint-placeholder-count="9">
+        <article style="display: flex; background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 16px; overflow: hidden">
+          <span aria-hidden="true" style="width: 10px; flex: none; background: {{c.spine}}"></span>
+          <div style="flex: 1; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+            <span style="display: flex; justify-content: space-between; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #6B6A66"><span>{{c.code}} · {{c.lessons}} lessons</span><span style="color: {{c.tagColor}}">{{c.tag}}</span></span>
+            <a href="Course.dc.html" style="font-family: Lora, serif; font-size: 21px; color: #141413; text-decoration: none">{{c.title}}</a>
+            <span style="font-size: 14px; line-height: 1.5; color: #6B6A66">{{c.blurb}}</span>
+            <sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}">
+              <span style="display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6B6A66"><span style="flex: 1; height: 3px; background: #F0EEE6"><span style="display: block; height: 3px; background: {{c.spine}}; width: {{c.w}}"></span></span>{{c.pct}}%</span>
+              <span style="font-size: 13px; color: #2B2A27">Next · {{c.next}}</span>
+            </sc-if>
+            <span style="margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+              <span style="font-size: 12px; color: #6B6A66">{{c.teacher}} · {{c.meta}}</span>
+              <button type="button" onClick="{{c.act}}" style="height: 38px; padding: 0 18px; border: 1px solid {{c.border}}; border-radius: 999px; background: {{c.bg}}; color: {{c.color}}; font: inherit; font-size: 13px; font-weight: 500">{{c.cta}}</button>
+            </span>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </main>
+  <sc-if value="{{showCheckout}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-labelledby="payTitle" style="position: fixed; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(20,20,19,.35)">
+      <div style="width: 420px; max-width: 100%; background: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 30px 60px -30px rgba(20,20,19,.5)">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #6B6A66">{{checkout.code}} · {{checkout.teacher}}</span>
+            <h2 id="payTitle" style="margin: 4px 0 0; font-family: Lora, serif; font-weight: 400; font-size: 24px; color: #141413">{{checkout.title}}</h2></div>
+          <button type="button" onClick="{{checkout.close}}" aria-label="Close" style="width: 32px; height: 32px; border: 1px solid #E4E2DA; border-radius: 50%; background: #FFFFFF; font: inherit">✕</button>
+        </div>
+        <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: #2B2A27"><li>All lessons, files and quizzes</li><li>The course’s threads and classmates</li><li>Certificate on completion · lifetime access</li></ul>
+        <div role="radiogroup" aria-label="Pay with" style="display: inline-flex; gap: 4px; padding: 4px; background: #F0EEE6; border-radius: 999px; align-self: flex-start">
+          <sc-for list="{{methods}}" as="m" hint-placeholder-count="3">
+            <button type="button" role="radio" aria-checked="{{m.checked}}" onClick="{{m.pick}}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: {{m.bg}}; font: inherit; font-size: 13px; font-weight: {{m.weight}}">{{m.label}}</button>
+          </sc-for>
+        </div>
+        <label style="display: flex; gap: 8px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Coupon code</span><input type="text" placeholder="Coupon code" style="flex: 1; height: 40px; box-sizing: border-box; padding: 0 14px; border: 1px solid #E4E2DA; border-radius: 999px; font: inherit; font-size: 14px"><button type="button" style="height: 40px; padding: 0 14px; border: 1px solid #E4E2DA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 13px">Apply</button></label>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; color: #6B6A66; border-top: 1px solid #F0EEE6; padding-top: 12px"><span>Total · incl. {{checkout.gst}} GST</span><span style="font-family: Lora, serif; font-size: 22px; color: #141413">{{checkout.price}}</span></div>
+        <button type="button" onClick="{{checkout.pay}}" style="height: 48px; border: 0; border-radius: 999px; background: #141413; color: #FAF9F5; font: inherit; font-size: 15px; font-weight: 500">Pay {{checkout.price}}</button>
+        <span style="font-size: 12px; color: #6B6A66; text-align: center">Secure payment by Razorpay · set up by your academy</span>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { show: 'All', subject: 'All', enrolled: { 1: 1, 2: 1, 3: 1 }, requested: {}, checkout: 0, method: 'UPI' }; }
+  renderVals() {
+    const s = this.state;
+    const pill = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', weight: on ? 600 : 400, checked: String(on) });
+    const all = [
+      { id: 1, code: 'MATH 201', subject: 'Maths', title: 'Linear Algebra', blurb: 'Vectors, matrices and the shapes they move.', lessons: 24, teacher: 'Dr. Rao', learners: 38, spine: '#2F6F73', pct: 62, next: '4.3 Diagonalisation · 12 min left', news: '3 new in threads' },
+      { id: 2, code: 'PHYS 101', subject: 'Science', title: 'Mechanics & Motion', blurb: 'Forces, energy and why things fall.', lessons: 20, teacher: 'Prof. Iyer', learners: 52, spine: '#B8862F', pct: 35, next: 'Quiz · Newton’s laws', news: '1 new in threads' },
+      { id: 3, code: 'DES 110', subject: 'Design', title: 'Visual Design', blurb: 'Layout, colour and type for the screen.', lessons: 16, teacher: 'Ms. Paul', learners: 41, spine: '#141413', pct: 88, next: 'Final critique', news: '' },
+      { id: 4, code: 'MATH 120', subject: 'Maths', title: 'Probability, gently', blurb: 'From coin flips to Bayes, with lots of drawings.', lessons: 18, teacher: 'Dr. Rao', learners: 112, spine: '#2F6F73', access: 'paid', price: 999 },
+      { id: 5, code: 'CHEM 101', subject: 'Science', title: 'Organic Chemistry I', blurb: 'Bonds, shapes and why carbon is everywhere.', lessons: 24, teacher: 'Prof. Iyer', learners: 64, spine: '#B8862F', access: 'invite' },
+      { id: 6, code: 'DES 101', subject: 'Design', title: 'Typography basics', blurb: 'Choose, pair and space type with confidence.', lessons: 12, teacher: 'Ms. Paul', learners: 89, spine: '#141413', access: 'free' },
+      { id: 7, code: 'MATH 202', subject: 'Maths', title: 'Calculus II', blurb: 'Integration, series and the shapes they make.', lessons: 22, teacher: 'Dr. Menon', learners: 140, spine: '#2F6F73', access: 'locked', lockWhy: 'Finish Linear Algebra first' },
+      { id: 8, code: 'PHYS 140', subject: 'Science', title: 'Waves and light', blurb: 'Interference, lenses and colour, with home experiments.', lessons: 15, teacher: 'Prof. Iyer', learners: 51, spine: '#B8862F', access: 'paid', price: 1499 },
+      { id: 9, code: 'DES 120', subject: 'Design', title: 'Sketching for ideas', blurb: 'Quick drawing to think on paper.', lessons: 9, teacher: 'Ms. Paul', learners: 76, spine: '#141413', access: 'locked', lockWhy: 'Opens 1 Dec' }
+    ];
+    const nOn = all.filter(c => s.enrolled[c.id]).length;
+    const shows = [['All', 'All · ' + all.length], ['Enrolled', 'Enrolled · ' + nOn], ['Not enrolled', 'Not enrolled · ' + (all.length - nOn)]]
+      .map(([k, label]) => ({ label, ...pill(k === s.show), pick: () => this.setState({ show: k }) }));
+    const subjects = ['All', 'Maths', 'Science', 'Design'].map(label => ({ label, ...pill(label === s.subject), pick: () => this.setState({ subject: label }) }));
+    const courses = all
+      .filter(c => s.subject === 'All' || c.subject === s.subject)
+      .filter(c => s.show === 'All' || (s.show === 'Enrolled') === !!s.enrolled[c.id])
+      .sort((a, b) => (s.enrolled[b.id] ? 1 : 0) - (s.enrolled[a.id] ? 1 : 0))
+      .map(c => {
+        const on = !!s.enrolled[c.id], pct = c.pct || 0, a = c.access || 'free', req = !!s.requested[c.id];
+        const inr = (n) => '₹' + n.toLocaleString('en-IN');
+        let cta = 'Enrol', act = () => this.setState({ enrolled: { ...s.enrolled, [c.id]: 1 } }), dark = false, muted = false, tag = 'Free', tagColor = '#1F5357';
+        if (a === 'paid') { cta = 'Buy · ' + inr(c.price); act = () => this.setState({ checkout: c.id }); tag = inr(c.price); tagColor = '#8A6420'; }
+        if (a === 'invite') { cta = req ? 'Requested · waiting' : 'Request access'; act = () => this.setState({ requested: { ...s.requested, [c.id]: 1 } }); muted = req; tag = 'Invite only'; tagColor = '#6B6A66'; }
+        if (a === 'locked') { cta = '🔒 ' + c.lockWhy; act = () => {}; muted = true; tag = '🔒 Locked'; tagColor = '#6B6A66'; }
+        if (on) { cta = pct ? 'Continue' : 'Start'; act = () => {}; dark = true; muted = false; tag = c.news || 'Enrolled'; tagColor = '#8A6420'; }
+        return { ...c, on, pct, w: pct + '%', next: c.next || 'Lesson 1 · Welcome', tag, tagColor,
+          meta: on ? c.learners + ' classmates' : c.learners + ' learners', cta, act,
+          bg: dark ? '#141413' : muted ? '#F0EEE6' : '#FFFFFF', color: dark ? '#FAF9F5' : muted ? '#6B6A66' : '#141413', border: dark ? '#141413' : muted ? '#F0EEE6' : '#E4E2DA' };
+      });
+    const co = all.find(c => c.id === s.checkout);
+    const methods = ['UPI', 'Card', 'Netbanking'].map(m => ({ label: m, ...pill(m === s.method), pick: () => this.setState({ method: m }) }));
+    const checkout = co ? { title: co.title, code: co.code, teacher: co.teacher, price: '₹' + co.price.toLocaleString('en-IN'), gst: '₹' + Math.round(co.price * 18 / 118).toLocaleString('en-IN'),
+      pay: () => this.setState({ checkout: 0, enrolled: { ...s.enrolled, [co.id]: 1 } }), close: () => this.setState({ checkout: 0 }) } : {};
+    return { shows, subjects, courses, methods, showCheckout: !!co, checkout };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "International card payments through Stripe."
+  affects:
+    - "apps/cms/src/app/api/payments/"
+    - "apps/cms/src/admin/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-access-payments/"
+  doneWhen:
+    - "an academy connects Stripe test mode and a test card payment enrols the learner"
+  gates: []

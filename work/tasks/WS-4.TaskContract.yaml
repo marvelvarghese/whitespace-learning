@@ -1,0 +1,15 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Threads anchored to a moment in a lesson or a part of the course, with replies, helpful votes, verified answers and open/closed status."
+  affects:
+    - "apps/cms/src/collections/"
+    - "apps/cms/src/app/(learn)/"
+    - "apps/cms/src/admin/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-lms/"
+  doneWhen:
+    - "a question asked at 6:12 shows as a timeline marker and in This lesson and Whole course"
+    - "only the asker or a course teacher can close and reopen it; Open is the default filter"
+    - "a teacher-verified reply shows first; a non-enrolled user cannot read or post"
+  gates: []

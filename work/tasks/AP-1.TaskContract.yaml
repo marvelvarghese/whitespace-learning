@@ -1,0 +1,16 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Per-course access modes, locks, access requests and manual grants, with no payments."
+  affects:
+    - "apps/cms/src/collections/"
+    - "apps/cms/src/access/"
+    - "apps/cms/src/admin/"
+    - "apps/cms/src/app/(learn)/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-access-payments/"
+  doneWhen:
+    - "invite-only and hidden courses behave as designed; an approved request enrols the learner"
+    - "date, prerequisite, enrolment-window and lesson-order locks block content in access tests"
+    - "an admin grants and removes access for a person and a group"
+  gates: []
