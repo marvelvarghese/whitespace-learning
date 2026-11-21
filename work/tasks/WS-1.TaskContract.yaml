@@ -1,0 +1,16 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "The WhiteSpaceLearning LMS epic (WS) and the deferred access-payments (AP) and live-classes (LC) epics are declared on main with their doc sets and design snapshots."
+  affects:
+    - "work/epics/whitespacelearning-lms/"
+    - "work/epics/whitespacelearning-access-payments/"
+    - "work/epics/whitespacelearning-live-classes/"
+    - "work/tasks/"
+    - "intent.yaml"
+    - ".github/workflows/"
+  doneWhen:
+    - "work/epics holds the WS, AP and LC directories, each with epic.yaml, README, design, plan, risks and status"
+    - "task_get whitespacelearning-lms lists WS0 to WS6 with tasks WS-1 to WS-7 after the merge"
+    - "AP and LC are registered in state backlog"
+  gates: []

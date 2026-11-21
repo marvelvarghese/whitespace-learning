@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F5}
+a{color:#141413}a:hover{color:#8A6420}
+</style>
+</helmet>
+<div style="font-family: 'Hanken Grotesk', sans-serif; color: #141413; background: #FAF9F5; min-height: 900px; font-size: 14px; display: flex; flex-direction: column">
+  <header style="position: sticky; top: 0; z-index: 3; flex: none; background: rgba(250,249,245,.86); backdrop-filter: blur(12px); border-bottom: 1px solid #E4E2DA">
+    <div style="box-sizing: border-box; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center">
+      <a href="Landing.dc.html" aria-label="WhiteSpaceLearning home" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="22" height="16" rx="3" fill="#FFFFFF" stroke="#141413" stroke-width="1.6"></rect><path d="M7 14c2-3 4-3 6-1s4 1 6-3" fill="none" stroke="#B8862F" stroke-width="1.8" stroke-linecap="round"></path><path d="M9 19l-2 4M17 19l2 4" stroke="#141413" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.035em; color: #141413">WhiteSpace<span style="font-weight: 500; color: #8A6420">Learning</span></span></a>
+      <nav aria-label="Site" style="display: flex; gap: 4px; flex: 1"></nav>
+      <span style="font-size: 13px; color: #6B6A66">Riverside Academy · <a href="Landing.dc.html">not yours?</a></span>
+    </div>
+  </header>
+  <main style="flex: 1; display: flex; align-items: flex-start; justify-content: center; padding: 64px 16px">
+    <div style="width: 100%; max-width: 380px; background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 16px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+      <div role="tablist" aria-label="Who is signing in" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 3px; background: #F0EEE6; border-radius: 16px">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+          <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 36px; border: 0; border-radius: 999px; background: {{t.bg}}; color: #141413; font: inherit; font-size: 13px; font-weight: {{t.weight}}; box-shadow: {{t.shadow}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 400; letter-spacing: -0.01em">{{heading}}</h1>
+        <p style="margin: 0; font-size: 13px; color: #6B6A66">{{sub}}</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <button type="button" style="height: 40px; border: 1px solid #E4E2DA; background: #FFFFFF; border-radius: 999px; font: inherit; font-weight: 500">Continue with Google</button>
+        <sc-if value="{{isStaff}}" hint-placeholder-val="{{ false }}">
+          <button type="button" style="height: 40px; border: 1px solid #E4E2DA; background: #FFFFFF; border-radius: 999px; font: inherit; font-weight: 500">Continue with school SSO</button>
+        </sc-if>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #6B6A66"><span style="flex: 1; height: 1px; background: #E4E2DA"></span>or<span style="flex: 1; height: 1px; background: #E4E2DA"></span></div>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Email
+        <input type="email" autocomplete="email" placeholder="you@school.example" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #E4E2DA; border-radius: 999px; font: inherit">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">
+        <span style="display: flex; justify-content: space-between">Password <a href="#" style="font-weight: 400">Forgot?</a></span>
+        <input type="password" autocomplete="current-password" style="height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid #E4E2DA; border-radius: 999px; font: inherit">
+      </label>
+      <a href="{{target}}" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 999px; background: #2F6F73; color: #FAF9F5; text-decoration: none; font-weight: 500">{{cta}}</a>
+      <p style="margin: 0; font-size: 13px; color: #6B6A66; text-align: center">{{foot}}</p>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { who: 'learner' }; }
+  renderVals() {
+    const staff = this.state.who === 'staff';
+    const tabs = [['learner', 'Learner'], ['staff', 'Teacher or admin']].map(([k, label]) => {
+      const on = this.state.who === k;
+      return { label, sel: String(on), pick: () => this.setState({ who: k }),
+        bg: on ? '#FFFFFF' : 'transparent', weight: on ? 600 : 400, shadow: on ? '0 1px 2px rgba(22,24,29,.08)' : 'none' };
+    });
+    return { tabs, isStaff: staff,
+      heading: staff ? 'Sign in to the studio' : 'Welcome back',
+      sub: staff ? 'Manage courses, people and threads.' : 'Continue your courses.',
+      cta: staff ? 'Sign in to studio' : 'Sign in',
+      target: staff ? 'Builder.dc.html' : 'Main.dc.html',
+      foot: staff ? 'Staff accounts are invited by your admin.' : 'New here? Create an account.' };
+  }
+}
+</script>
+</body>
+</html>

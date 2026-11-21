@@ -1,0 +1,43 @@
+apiVersion: orun.io/v1
+kind: Epic
+metadata:
+  name: whitespacelearning-lms
+  key: WS
+spec:
+  title: "WhiteSpaceLearning — the LMS on Payload"
+  summary: "Turn the Multi-tenant LMS baseline into WhiteSpaceLearning: academies run by admins and teachers from the Payload studio, real video and file uploads to R2, threads anchored to a moment in a video or a part of the course (collaborative learning, no assignments or grades), a learner home, and a public landing and sign-in. Paid, locked and invite-only courses are the later AP epic (whitespacelearning-access-payments); live classes are the later LC epic (whitespacelearning-live-classes)."
+  state: backlog
+  milestones:
+    - name: "WS0 — the spec"
+      exitCriteria:
+        - "this doc set and the AP and LC epics are on main and registered in Orunbase"
+      tasks: [WS-1]
+    - name: "WS1 — staff roles"
+      exitCriteria:
+        - "an admin invites a teacher who edits only their assigned courses, and a TA who moderates threads but cannot publish"
+      tasks: [WS-2]
+    - name: "WS2 — media on R2 and the course page"
+      exitCriteria:
+        - "a teacher uploads a 2 GB MP4 and a PDF; a learner plays the video and opens the PDF on the course page"
+        - "lessons also play from YouTube, Vimeo or a shared Drive link; uploaded files stay private behind signed URLs"
+        - "any ▶ time seeks and pauses the video; a playing video scrolled out of view docks beside the notes"
+      tasks: [WS-3]
+    - name: "WS3 — threads"
+      exitCriteria:
+        - "a learner asks at 6:12; it shows as a timeline marker and in the lesson's and course's threads"
+        - "classmates and teachers reply; the asker or a teacher closes it; Open, Closed and All filters work"
+      tasks: [WS-4]
+    - name: "WS4 — notes"
+      exitCriteria:
+        - "private sticky notes quote a video moment, thread, file page, lesson or course and open at the source"
+        - "the Notes page filters by course, pinned and tag, and groups by course, lesson or source"
+      tasks: [WS-5]
+    - name: "WS5 — courses and the desk"
+      exitCriteria:
+        - "Courses lists every academy course; a learner enrols in a free one and it shows under Enrolled with Continue"
+        - "the desk shows today's lesson, recent notes, courses to continue and new thread replies"
+      tasks: [WS-6]
+    - name: "WS6 — public site and sign-in"
+      exitCriteria:
+        - "one header and the WhiteSpaceLearning wordmark on every page; landing and sign-in match the design on stage and prod"
+      tasks: [WS-7]

@@ -1,0 +1,15 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "One header and the WhiteSpaceLearning wordmark everywhere, plus the public landing, sign-in and academy branding."
+  affects:
+    - "apps/cms/src/app/(learn)/"
+    - "apps/cms/src/app/(site)/"
+    - "apps/cms/src/components/"
+    - "apps/cms/src/admin/"
+    - "work/epics/whitespacelearning-lms/"
+  doneWhen:
+    - "every learner, public and studio page uses the same header and wordmark"
+    - "stage and prod landing and sign-in match the design snapshot"
+    - "a second academy shows its own name and logo on its sign-in page"
+  gates: []

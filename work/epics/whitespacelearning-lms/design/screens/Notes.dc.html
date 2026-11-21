@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhiteSpaceLearning — notes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;family=Caveat:wght@500;600&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F5}
+a{color:#141413}a:hover{color:#8A6420}
+</style>
+</helmet>
+<div style="font-family: 'Hanken Grotesk', sans-serif; color: #2B2A27; background: #FAF9F5; min-height: 1100px; font-size: 15px">
+  <header style="position: sticky; top: 0; z-index: 3; flex: none; background: rgba(250,249,245,.86); backdrop-filter: blur(12px); border-bottom: 1px solid #E4E2DA">
+    <div style="box-sizing: border-box; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center">
+      <a href="Main.dc.html" aria-label="WhiteSpaceLearning home" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="22" height="16" rx="3" fill="#FFFFFF" stroke="#141413" stroke-width="1.6"></rect><path d="M7 14c2-3 4-3 6-1s4 1 6-3" fill="none" stroke="#B8862F" stroke-width="1.8" stroke-linecap="round"></path><path d="M9 19l-2 4M17 19l2 4" stroke="#141413" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.035em; color: #141413">WhiteSpace<span style="font-weight: 500; color: #8A6420">Learning</span></span></a>
+      <nav aria-label="Main" style="display: flex; gap: 4px; flex: 1"><a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #6B6A66">Desk</a><a href="Courses.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #6B6A66">Courses</a><a href="Notes.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #141413; background: #F0EEE6; font-weight: 600">Notes</a></nav>
+      <label style="display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span><input type="search" placeholder="Search courses, threads, notes" style="width: 260px; height: 40px; box-sizing: border-box; padding: 0 16px; border: 1px solid #E4E2DA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px"></label>
+      <button type="button" aria-label="Account, Asha Menon" style="width: 36px; height: 36px; border: 0; border-radius: 50%; background: #141413; color: #FAF9F5; font: inherit; font-size: 13px; font-weight: 600">A</button>
+    </div>
+  </header>
+
+  <div style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 44px 32px 80px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+    <aside aria-label="Organise notes" style="position: sticky; top: 96px; flex: 1 1 200px; max-width: 230px; display: flex; flex-direction: column; gap: 22px">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #6B6A66; padding: 0 12px 6px">{{g.title}}</span>
+          <sc-for list="{{g.items}}" as="i" hint-placeholder-count="3">
+            <button type="button" onClick="{{i.pick}}" aria-pressed="{{i.on}}" style="display: flex; gap: 10px; align-items: center; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; text-align: left; font: inherit; font-size: 14px; color: #2B2A27; background: {{i.bg}}; font-weight: {{i.weight}}; cursor: pointer">
+              <span aria-hidden="true" style="width: 10px; height: 10px; flex: none; border-radius: 3px; background: {{i.dot}}"></span>
+              <span style="flex: 1">{{i.label}}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #6B6A66">{{i.n}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </aside>
+
+    <main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+        <div>
+          <h1 style="margin: 0; font-family: Lora, serif; font-weight: 400; font-size: 44px; line-height: 1.1; color: #141413">My notes</h1>
+          <p style="margin: 8px 0 0; color: #6B6A66">Private to you. Every note remembers where it came from — tap the quote to jump back.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 16px">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+                    <input type="text" aria-label="New note" placeholder="Write a note…" style="flex: 1; min-width: 200px; height: 38px; border: 0; background: transparent; font-family: Caveat, cursive; font-size: 22px">
+          <button type="button" onClick="{{add}}" style="height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: #141413; color: #FAF9F5; font: inherit; font-size: 14px; font-weight: 500">Stick it</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+        <div role="radiogroup" aria-label="Group by" style="display: inline-flex; gap: 4px; padding: 4px; background: #F0EEE6; border-radius: 999px">
+          <sc-for list="{{groupBys}}" as="s" hint-placeholder-count="4">
+            <button type="button" role="radio" aria-checked="{{s.checked}}" onClick="{{s.pick}}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: {{s.bg}}; color: #141413; font: inherit; font-size: 13px; font-weight: {{s.weight}}">{{s.label}}</button>
+          </sc-for>
+        </div>
+        <span style="font-size: 13px; color: #6B6A66">{{countLine}}</span>
+      </div>
+
+      <sc-for list="{{sections}}" as="sec" hint-placeholder-count="3">
+        <section style="display: flex; flex-direction: column; gap: 16px">
+          <h2 style="margin: 0; display: flex; align-items: center; gap: 10px; font-family: Lora, serif; font-weight: 400; font-size: 21px; color: #141413"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; background: {{sec.dot}}"></span>{{sec.title}}<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6B6A66">{{sec.n}}</span></h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px 18px">
+            <sc-for list="{{sec.notes}}" as="n" hint-placeholder-count="3">
+              <div style="position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 150px; background: {{n.bg}}; padding: 22px 16px 12px; border-radius: 3px; transform: rotate({{n.tilt}}); box-shadow: 0 1px 1px rgba(20,20,19,.05), 0 8px 18px -12px rgba(20,20,19,.25)">
+                <span aria-hidden="true" style="position: absolute; top: -9px; left: 50%; width: 56px; height: 18px; margin-left: -28px; background: rgba(255,255,255,.6); border: 1px solid rgba(20,20,19,.05); transform: rotate(3deg)"></span>
+                <button type="button" onClick="{{n.togglePin}}" aria-label="{{n.pinLabel}}" style="position: absolute; top: 6px; right: 8px; border: 0; background: transparent; font-size: 13px; color: {{n.pinColor}}; cursor: pointer">{{n.pinIcon}}</button>
+                <span style="font-family: Caveat, cursive; font-size: 22px; line-height: 1.2; color: #141413">{{n.text}}</span>
+                <a href="Course.dc.html" style="margin-top: auto; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: rgba(255,255,255,.55); border-radius: 6px; text-decoration: none">
+                  <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8A6420">{{n.kindIcon}} {{n.where}}</span>
+                  <span style="font-size: 12px; color: #2B2A27; line-height: 1.35">{{n.quote}}</span>
+                </a>
+                <span style="display: flex; flex-wrap: wrap; gap: 4px">
+                  <sc-for list="{{n.tagList}}" as="tg" hint-placeholder-count="2">
+                    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #6B6A66">#{{tg}}</span>
+                  </sc-for>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { filter: 'all', groupBy: 'Course', kind: 'video', pinned: { 1: true, 5: true }, extra: [] }; }
+  renderVals() {
+    const S = this.state;
+    const pill = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', weight: on ? 600 : 400, checked: String(on) });
+    const courseDot = { 'Linear Algebra': '#2F6F73', 'Mechanics & Motion': '#B8862F', 'Visual Design': '#141413' };
+    const icon = { video: '▶', thread: '💬', file: '📄', course: '◧', lesson: '▤' };
+    const base = [
+      { id: 1, text: 'P = eigenvectors as columns', course: 'Linear Algebra', lesson: '4.3 Diagonalisation', kind: 'video', where: 'MATH 201 · 4.3 · 3:40', quote: '“Put the eigenvectors side by side as the columns of P.”', tags: ['exam'], bg: '#FCEFB4', tilt: '-1.2deg', when: 'Today' },
+      { id: 2, text: 'Ask: repeated λ?', course: 'Linear Algebra', lesson: '4.3 Diagonalisation', kind: 'video', where: 'MATH 201 · 4.3 · 6:12', quote: '“…only works if P has an inverse.”', tags: ['question'], bg: '#D9EFE4', tilt: '1deg', when: 'Today' },
+      { id: 3, text: 'Teacher’s answer — independent columns!', course: 'Linear Algebra', lesson: '4.3 Diagonalisation', kind: 'thread', where: 'Thread · Why does P need to be invertible?', quote: '✓ Verified by Dr. Rao', tags: ['exam'], bg: '#DCE8F7', tilt: '-0.6deg', when: 'Today' },
+      { id: 4, text: 'PageRank example on p.14', course: 'Linear Algebra', lesson: '4.3 Diagonalisation', kind: 'file', where: 'Lecture slides 4.3 · p.14', quote: 'Markov chain → steady state', tags: ['read-later'], bg: '#E8E1F4', tilt: '0.8deg', when: 'Yesterday' },
+      { id: 5, text: 'F = ma, but mass is constant here', course: 'Mechanics & Motion', lesson: '2.1 Newton’s laws', kind: 'video', where: 'PHYS 101 · 2.1 · 11:20', quote: '“We assume the cart’s mass doesn’t change.”', tags: ['exam'], bg: '#FCEFB4', tilt: '1.3deg', when: 'Tue' },
+      { id: 6, text: 'Re-do quiz Q4 before Friday', course: 'Mechanics & Motion', lesson: 'Quiz · Newton’s laws', kind: 'lesson', where: 'PHYS 101 · Quiz 2 · Q4', quote: 'Free-body diagram on a slope', tags: ['todo'], bg: '#F7D9CF', tilt: '-1deg', when: 'Tue' },
+      { id: 7, text: 'Grid = 8px, keep it', course: 'Visual Design', lesson: '3.2 Layout grids', kind: 'course', where: 'DES 110 · course page', quote: 'Final critique brief', tags: ['project'], bg: '#D9EFE4', tilt: '0.5deg', when: 'Last week' }
+    ];
+    const all = base.concat(S.extra);
+    const courses = Object.keys(courseDot);
+    const tags = ['exam', 'question', 'todo', 'read-later', 'project'];
+    const item = (key, label, n, dot) => ({ label, n: String(n), dot, on: String(S.filter === key), ...pill(S.filter === key), pick: () => this.setState({ filter: key }) });
+    const groups = [
+      { title: 'Notes', items: [item('all', 'All notes', all.length, '#141413'), item('pinned', 'Pinned', all.filter(n => S.pinned[n.id]).length, '#B8862F')] },
+      { title: 'Courses', items: courses.map(c => item('c:' + c, c, all.filter(n => n.course === c).length, courseDot[c])) },
+      { title: 'Tags', items: tags.map(t => item('t:' + t, '#' + t, all.filter(n => n.tags.includes(t)).length, '#E4E2DA')) }
+    ];
+    const shown = all.filter(n => S.filter === 'all' || (S.filter === 'pinned' && S.pinned[n.id]) || S.filter === 'c:' + n.course || (S.filter.startsWith('t:') && n.tags.includes(S.filter.slice(2))));
+    const keyOf = { Course: n => n.course, Lesson: n => n.course + ' · ' + n.lesson, Source: n => ({ video: 'Video moments', thread: 'Threads', file: 'Files', lesson: 'Lessons & quizzes', course: 'Courses' })[n.kind], Date: n => n.when };
+    const sectionsMap = {};
+    shown.forEach(n => { const k = keyOf[S.groupBy](n); (sectionsMap[k] = sectionsMap[k] || []).push(n); });
+    const sections = Object.keys(sectionsMap).map(k => ({ title: k, n: String(sectionsMap[k].length), dot: courseDot[k.split(' · ')[0]] || '#E4E2DA',
+      notes: sectionsMap[k].sort((a, b) => (S.pinned[b.id] ? 1 : 0) - (S.pinned[a.id] ? 1 : 0)).map(n => { const p = !!S.pinned[n.id]; return { ...n, kindIcon: icon[n.kind], tagList: n.tags,
+        pinIcon: p ? '★' : '☆', pinColor: p ? '#8A6420' : '#9C9A93', pinLabel: p ? 'Unpin note' : 'Pin note', togglePin: () => this.setState({ pinned: { ...S.pinned, [n.id]: !p } }) }; }) }));
+    const groupBys = ['Course', 'Lesson', 'Source'].map(label => ({ label, ...pill(label === S.groupBy), pick: () => this.setState({ groupBy: label }) }));
+    const kinds = [['video', '▶ Video moment'], ['thread', '💬 Thread'], ['file', '📄 File page'], ['lesson', '▤ Lesson'], ['course', '◧ Course']];
+    const quoteKinds = kinds.map(([k, label]) => ({ label, on: String(k === S.kind), bg: k === S.kind ? '#FCEFB4' : '#FFFFFF', border: k === S.kind ? '#B8862F' : '#E4E2DA', pick: () => this.setState({ kind: k }) }));
+    const q = { video: 'MATH 201 · 4.3 · ▶ 6:12', thread: '💬 Why does P need to be invertible?', file: '📄 Lecture slides 4.3 · p.14', lesson: '▤ PHYS 101 · 2.1 Newton’s laws', course: '◧ DES 110 · Visual Design' }[S.kind];
+    return { groups, sections, groupBys, quoteKinds, quoteNow: 'Quoting ' + q,
+      countLine: shown.length + ' notes · pinned first',
+      add: () => this.setState({ extra: S.extra.concat([{ id: 100 + S.extra.length, text: 'New note…', course: 'Linear Algebra', lesson: '4.3 Diagonalisation', kind: 'course', where: 'Written on the Notes page', quote: 'No quote', tags: [], bg: '#E8E1F4', tilt: '-0.4deg', when: 'Today' }]) }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Landing.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "title": "Public \u00b7 Landing",
+      "w": 1440,
+      "x": 0,
+      "y": -1480
+    },
+    "SignIn.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "title": "Public \u00b7 Sign in",
+      "w": 1440,
+      "x": 1520,
+      "y": -1480
+    },
+    "Admin.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "title": "Payload admin \u00b7 Dashboard",
+      "w": 1440,
+      "x": 1520,
+      "y": 1340
+    },
+    "Builder.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "title": "Payload admin \u00b7 Edit course",
+      "w": 1440,
+      "x": 0,
+      "y": 1340
+    },
+    "Course.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "title": "Learner \u00b7 Course (lessons, threads, notes in one)",
+      "w": 1440,
+      "x": 3040,
+      "y": 0,
+      "is_interactive": true
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "title": "Learner \u00b7 Home",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Courses.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "title": "Learner \u00b7 Courses",
+      "w": 1440,
+      "x": 1520,
+      "y": 0,
+      "is_interactive": true
+    },
+    "Notes.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "title": "Learner \u00b7 Notes (quote anything, organise)",
+      "w": 1440,
+      "x": 4560,
+      "y": 0,
+      "is_interactive": true
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-20T10:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "t0": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "Public site",
+      "w": 240,
+      "x": 0,
+      "y": -1740
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "The learning home \u00b7 desk, courses, course, notes",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "Teachers & admins \u00b7 Payload CMS at /admin",
+      "w": 240,
+      "x": 0,
+      "y": 1112
+    }
+  },
+  "order": [
+    "Landing.dc.html",
+    "SignIn.dc.html",
+    "Main.dc.html",
+    "Courses.dc.html",
+    "Course.dc.html",
+    "Notes.dc.html",
+    "Builder.dc.html",
+    "Admin.dc.html"
+  ],
+  "pages": [],
+  "title": "WhiteSpaceLearning"
+}

@@ -1,0 +1,18 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Media on R2 and the course page: private uploads and embedded sources play in one player on a single course page with seek-on-click and a docking mini player."
+  affects:
+    - "apps/cms/src/lms/"
+    - "apps/cms/src/collections/"
+    - "apps/cms/src/app/(learn)/"
+    - "apps/cms/src/app/api/uploads/"
+    - "infra/terraform/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-lms/"
+  doneWhen:
+    - "a 2 GB MP4 uploads from the course editor on stage straight to R2 and plays for an enrolled learner"
+    - "YouTube, Vimeo and shared Drive lessons play in the same player; the editor warns on unshared Drive links"
+    - "a signed file URL fails for a non-enrolled user and after 15 minutes"
+    - "any ▶ time seeks and pauses; a playing video scrolled out of view docks beside the notes and returns on scroll up"
+  gates: []

@@ -1,0 +1,14 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "The Courses catalogue with free enrolment, and the learner desk."
+  affects:
+    - "apps/cms/src/app/(learn)/"
+    - "apps/cms/src/collections/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-lms/"
+  doneWhen:
+    - "/courses lists every academy course with All, Enrolled and Not enrolled filters and enrolled ones first"
+    - "a learner enrols in a free course and it shows under Enrolled with Continue"
+    - "the desk shows real enrolments, notes and followed threads for a sample learner"
+  gates: []

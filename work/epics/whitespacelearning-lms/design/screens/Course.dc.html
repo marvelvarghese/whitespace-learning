@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhiteSpaceLearning — course</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;family=Caveat:wght@500;600&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F5}
+a{color:#141413}a:hover{color:#8A6420}
+</style>
+</helmet>
+<div style="font-family: 'Hanken Grotesk', sans-serif; color: #2B2A27; background: #FAF9F5; height: 100vh; min-height: 760px; font-size: 15px; display: flex; flex-direction: column; overflow: hidden">
+  <header style="position: sticky; top: 0; z-index: 3; flex: none; background: rgba(250,249,245,.86); backdrop-filter: blur(12px); border-bottom: 1px solid #E4E2DA">
+    <div style="box-sizing: border-box; padding: 0 32px; min-height: 64px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center">
+      <a href="Main.dc.html" aria-label="WhiteSpaceLearning home" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="22" height="16" rx="3" fill="#FFFFFF" stroke="#141413" stroke-width="1.6"></rect><path d="M7 14c2-3 4-3 6-1s4 1 6-3" fill="none" stroke="#B8862F" stroke-width="1.8" stroke-linecap="round"></path><path d="M9 19l-2 4M17 19l2 4" stroke="#141413" stroke-width="1.6" stroke-linecap="round"></path></svg><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.035em; color: #141413">WhiteSpace<span style="font-weight: 500; color: #8A6420">Learning</span></span></a>
+      <nav aria-label="Main" style="display: flex; gap: 4px; flex: 1"><a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #6B6A66">Desk</a><a href="Courses.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #141413; background: #F0EEE6; font-weight: 600">Courses</a><a href="Notes.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; font-size: 14px; color: #6B6A66">Notes</a></nav>
+      <label style="display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span><input type="search" placeholder="Search courses, threads, notes" style="width: 260px; height: 40px; box-sizing: border-box; padding: 0 16px; border: 1px solid #E4E2DA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px"></label>
+      <button type="button" aria-label="Account, Asha Menon" style="width: 36px; height: 36px; border: 0; border-radius: 50%; background: #141413; color: #FAF9F5; font: inherit; font-size: 13px; font-weight: 600">A</button>
+    </div>
+  </header>
+
+  <div style="flex: 1; min-height: 0; display: flex; gap: 28px; box-sizing: border-box; padding: 20px 32px 0">
+    <nav aria-label="Course outline" style="flex: 0 0 240px; overflow-y: auto; padding-bottom: 24px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #6B6A66"><a href="Courses.dc.html" style="color: #6B6A66; text-decoration: none">Courses</a> / MATH 201 · Dr. Rao</span>
+        <span style="font-family: Lora, serif; font-size: 22px; color: #141413">Linear Algebra</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6B6A66"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="6" width="9" height="6.5" rx="1.5" fill="none" stroke="#6B6A66" stroke-width="1.3"></rect><path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" fill="none" stroke="#6B6A66" stroke-width="1.3"></path></svg>Enrolled · threads are for the class only</span>
+      </div>
+      <sc-for list="{{modules}}" as="m" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #6B6A66; padding: 0 12px 6px">{{m.title}}</span>
+          <sc-for list="{{m.items}}" as="i" hint-placeholder-count="3">
+            <button type="button" onClick="{{i.pick}}" style="display: flex; gap: 10px; align-items: center; min-height: 38px; padding: 0 12px; border: 0; border-radius: 999px; text-align: left; font: inherit; font-size: 14px; color: #2B2A27; background: {{i.bg}}; font-weight: {{i.weight}}; cursor: pointer">
+              <span style="width: 12px; height: 12px; flex: none; border-radius: 50%; border: 1.5px solid {{i.ring}}; background: {{i.fill}}; box-sizing: border-box"></span>
+              <span style="flex: 1">{{i.name}}</span>
+              <span title="Threads on this lesson" style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A6420">{{i.threads}}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #6B6A66">{{i.meta}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </nav>
+
+    <main id="lessonMain" onScroll="{{onScroll}}" style="flex: 1; min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 0 6px 32px 0">
+      <sc-if value="{{full}}" hint-placeholder-val="{{ true }}">
+        <div style="position: relative; flex: none; height: 46vh; background: #141413; border-radius: 16px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden">
+          <button type="button" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="flex: 1; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #FAF9F5; font: inherit">
+            <span style="width: 60px; height: 60px; border-radius: 50%; background: rgba(250,249,245,.12); display: flex; align-items: center; justify-content: center; font-size: 22px">{{playIcon}}</span></button>
+          <div style="padding: 0 20px 16px; display: flex; flex-direction: column; gap: 10px">
+            <div style="position: relative; height: 3px; background: rgba(250,249,245,.22)"><div style="width: {{progress}}; height: 3px; background: #FFFFFF"></div>
+              <sc-for list="{{pins}}" as="p" hint-placeholder-count="3">
+                <button type="button" onClick="{{p.seek}}" title="{{p.title}}" aria-label="Jump to {{p.at}}: {{p.title}}" style="position: absolute; left: {{p.left}}; top: -6px; width: 15px; height: 15px; margin-left: -7px; padding: 0; background: #FFFFFF; border: 3px solid #B8862F; border-radius: 50%; box-sizing: border-box; cursor: pointer"></button>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 16px; color: #E4E2DA; font-family: 'IBM Plex Mono', monospace; font-size: 11px"><span>{{now}} / 18:40{{pausedTag}}</span><span style="flex: 1"></span><span>1.25×</span><span>CC</span></div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{pip}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: none; height: 46vh; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 8px 8px 18px; background: #FFFFFF; border: 1px dashed #E4E2DA; border-radius: 16px; font-size: 14px; color: #6B6A66">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8A6420">▶ {{now}}</span><span>Playing beside your notes</span>
+        </div>
+      </sc-if>
+
+      <div style="flex: none; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+        <div>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6B6A66">Module 4 · Lesson 3</span>
+          <h1 style="margin: 4px 0 0; font-family: Lora, serif; font-weight: 400; font-size: 28px; line-height: 1.1; color: #141413">Diagonalisation</h1>
+        </div>
+        <button type="button" style="height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #141413; color: #FAF9F5; font: inherit; font-weight: 500">Done, next lesson</button>
+      </div>
+
+      <div style="position: sticky; top: 0; z-index: 2; flex: none; display: flex; flex-direction: column; gap: 12px; padding: 8px 0 12px; background: #FAF9F5">
+      <div role="tablist" aria-label="Under the lesson" style="display: flex; gap: 4px; border-bottom: 1px solid #E4E2DA">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+          <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 42px; margin-bottom: -1px; padding: 0 14px; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; color: {{t.color}}; font: inherit; font-size: 14px; font-weight: {{t.weight}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{showThreads}}" hint-placeholder-val="{{ true }}">
+        <div style="flex: none; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 6px 6px 6px 10px; background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 999px">
+          <span style="height: 28px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px; background: #FCEFB4; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8A6420">Quoting ▶ {{quote}}</span>
+          <label style="flex: 1; min-width: 200px; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask the class about {{quote}}</span>
+            <input type="text" placeholder="Ask the class about this moment…" style="flex: 1; height: 38px; border: 0; background: transparent; font: inherit; font-size: 15px; outline-offset: 2px">
+          </label>
+          <button type="button" style="height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: #141413; color: #FAF9F5; font: inherit; font-size: 14px; font-weight: 500">Ask the class</button>
+        </div>
+        <div style="flex: none; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+          <div role="radiogroup" aria-label="Which threads" style="display: inline-flex; gap: 4px; padding: 4px; background: #F0EEE6; border-radius: 999px">
+            <sc-for list="{{scopes}}" as="s" hint-placeholder-count="2">
+              <button type="button" role="radio" aria-checked="{{s.checked}}" onClick="{{s.pick}}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: {{s.bg}}; color: #141413; font: inherit; font-size: 13px; font-weight: {{s.weight}}">{{s.label}}</button>
+            </sc-for>
+          </div>
+          <div role="radiogroup" aria-label="Status" style="display: inline-flex; gap: 4px; padding: 4px; background: #F0EEE6; border-radius: 999px">
+            <sc-for list="{{statuses}}" as="s" hint-placeholder-count="3">
+              <button type="button" role="radio" aria-checked="{{s.checked}}" onClick="{{s.pick}}" style="height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: {{s.bg}}; color: #141413; font: inherit; font-size: 13px; font-weight: {{s.weight}}">{{s.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+      </div>
+      <sc-if value="{{showThreads}}" hint-placeholder-val="{{ true }}">
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+        <ul onScroll="{{onScroll}}" style="list-style: none; margin: 0; padding: 0 4px 24px 0; height: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{threads}}" as="t" hint-placeholder-count="4">
+            <li style="position: relative; padding: 14px 18px 14px 44px; background-color: #FFFFFF; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #F0EEE6 27px, #F0EEE6 28px); background-position: 0 42px; border: 1px solid {{t.border}}; border-radius: 12px">
+              <span aria-hidden="true" style="position: absolute; left: 28px; top: 0; bottom: 0; width: 1px; background: #EADBBE"></span>
+              <div style="display: flex; gap: 14px; align-items: flex-start">
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                  <span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+                    <span style="display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px; border-radius: 999px; background: {{t.stBg}}; color: {{t.stColor}}; font-size: 12px; font-weight: 600"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{t.stDot}}"></span>{{t.stLabel}}</span>
+                    <button type="button" onClick="{{t.seek}}" aria-label="Play from {{t.at}}" style="height: 24px; padding: 0 9px; border: 1px solid {{t.ring}}; border-radius: 999px; background: {{t.chip}}; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A6420; cursor: pointer">▶ {{t.at}}</button>
+                    <sc-if value="{{t.showLesson}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #6B6A66">{{t.lesson}}</span></sc-if>
+                  </span>
+                  <button type="button" onClick="{{t.toggleOpen}}" aria-expanded="{{t.expanded}}" style="border: 0; background: none; padding: 0; text-align: left; font-family: Lora, serif; font-size: 18px; line-height: 1.4; color: #141413; cursor: pointer">{{t.title}}</button>
+                  <span style="font-size: 12px; color: #6B6A66">{{t.author}} · {{t.replies}} replies</span>
+                </div>
+                <button type="button" aria-label="Mark helpful" onClick="{{t.vote}}" style="display: flex; flex-direction: column; align-items: center; gap: 2px; width: 44px; padding: 7px 0; border: 1px solid {{t.voteBorder}}; border-radius: 12px; background: {{t.voteBg}}; font: inherit; font-size: 13px; font-weight: 600; color: #141413"><span aria-hidden="true" style="font-size: 10px">▲</span>{{t.score}}</button>
+              </div>
+              <sc-if value="{{t.isOpen}}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+                  <sc-if value="{{t.hasVerified}}" hint-placeholder-val="{{ true }}">
+                    <div style="background: #F0F7F6; border: 1px solid #CFE3DF; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+                      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #1F5357">✓ Verified by your teacher</span>
+                      <span style="font-size: 14px; line-height: 1.55">{{t.answer}}</span>
+                    </div>
+                  </sc-if>
+                  <div style="background: #FAF9F5; border: 1px solid #E4E2DA; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.5">I drew it: two arrows that only stretch. That’s when P has a full set of columns. <span style="font-size: 12px; color: #6B6A66">— Fatima · ▲ 9</span></div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+                    <input type="text" placeholder="Reply…" aria-label="Reply" style="flex: 1; min-width: 180px; height: 38px; box-sizing: border-box; padding: 0 14px; border: 1px solid #E4E2DA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px">
+                    <button type="button" onClick="{{t.saveNote}}" style="height: 38px; padding: 0 14px; border: 1px solid #E4E2DA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 13px">Save to my notes</button>
+                    <button type="button" onClick="{{t.toggle}}" style="height: 38px; padding: 0 14px; border: 1px solid {{t.btnBorder}}; border-radius: 999px; background: {{t.btnBg}}; color: {{t.btnColor}}; font: inherit; font-size: 13px; font-weight: 500">{{t.btnLabel}}</button>
+                  </div>
+                  <span style="font-size: 12px; color: #6B6A66">{{t.stHint}}</span>
+                </div>
+              </sc-if>
+            </li>
+          </sc-for>
+        </ul>
+      </sc-if>
+      <sc-if value="{{showMaterials}}" hint-placeholder-val="{{ false }}">
+        <ul style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 16px">
+          <sc-for list="{{files}}" as="f" hint-placeholder-count="3">
+            <li style="display: flex; gap: 14px; align-items: center; padding: 14px 20px; border-bottom: 1px solid #F0EEE6">
+              <span style="width: 48px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #6B6A66">{{f.ext}}</span>
+              <span style="flex: 1">{{f.name}}</span>
+              <span style="font-size: 13px; color: #6B6A66">{{f.size}}</span>
+              <a href="#" style="font-size: 14px; font-weight: 500; padding: 6px 10px">Open</a>
+            </li>
+          </sc-for>
+        </ul>
+      </sc-if>
+      <sc-if value="{{showTranscript}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{transcript}}" as="r" hint-placeholder-count="4">
+            <p style="margin: 0; color: #6B6A66; line-height: 1.7"><button type="button" onClick="{{r.seek}}" style="padding: 0 8px 0 0; border: 0; background: transparent; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8A6420; cursor: pointer">▶ {{r.at}}</button>{{r.text}}</p>
+          </sc-for>
+        </div>
+      </sc-if>
+    </main>
+
+    <aside aria-labelledby="mynotes" style="flex: 0 0 320px; min-height: 0; display: flex; flex-direction: column; gap: 14px">
+      <sc-if value="{{pip}}" hint-placeholder-val="{{ false }}">
+        <div role="region" aria-label="Mini player" style="flex: none; background: #141413; border-radius: 14px; overflow: hidden">
+          <button type="button" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="display: flex; width: 100%; aspect-ratio: 16 / 9; align-items: center; justify-content: center; border: 0; background: transparent; color: #FAF9F5; font-size: 20px">{{playIcon}}</button>
+          <div style="padding: 0 14px 12px; display: flex; flex-direction: column; gap: 8px">
+            <div style="position: relative; height: 3px; background: rgba(250,249,245,.22)"><div style="width: {{progress}}; height: 3px; background: #FFFFFF"></div>
+              <sc-for list="{{pins}}" as="p" hint-placeholder-count="3">
+                <button type="button" onClick="{{p.seek}}" aria-label="Jump to {{p.at}}" style="position: absolute; left: {{p.left}}; top: -5px; width: 13px; height: 13px; margin-left: -6px; padding: 0; background: #FFFFFF; border: 3px solid #B8862F; border-radius: 50%; box-sizing: border-box"></button>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; color: #E4E2DA; font-family: 'IBM Plex Mono', monospace; font-size: 11px"><span>{{now}} / 18:40{{pausedTag}}</span><span style="flex: 1"></span>
+              <button type="button" onClick="{{backUp}}" aria-label="Back to the lesson video" style="height: 26px; padding: 0 8px; border: 1px solid rgba(250,249,245,.3); border-radius: 999px; background: transparent; color: #FAF9F5; font: inherit; font-size: 11px">⤢</button></div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{showResume}}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{resume}}" style="flex: none; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border: 1px solid #E4E2DA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px; color: #141413"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8A6420">▶ {{now}}</span>Resume beside your notes</button>
+      </sc-if>
+      <div style="flex: none; display: flex; justify-content: space-between; align-items: center">
+        <h2 id="mynotes" style="margin: 0; font-family: Lora, serif; font-weight: 400; font-size: 20px; color: #141413">My notes</h2>
+        <button type="button" onClick="{{addNote}}" style="height: 34px; padding: 0 14px; border: 1px solid #E4E2DA; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 13px">+ Note at {{now}}</button>
+      </div>
+      <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 8px 24px; display: flex; flex-direction: column; gap: 18px">
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="3">
+        <div style="position: relative; background: {{n.bg}}; padding: 20px 16px 12px; border-radius: 3px; transform: rotate({{n.tilt}}); box-shadow: 0 1px 1px rgba(20,20,19,.05), 0 8px 18px -12px rgba(20,20,19,.25)">
+          <span aria-hidden="true" style="position: absolute; top: -9px; left: 50%; width: 60px; height: 18px; margin-left: -30px; background: rgba(255,255,255,.6); border: 1px solid rgba(20,20,19,.05); transform: rotate(3deg)"></span>
+          <span style="display: block; font-family: Caveat, cursive; font-size: 21px; line-height: 1.2">{{n.text}}</span>
+          <button type="button" onClick="{{n.seek}}" style="display: block; margin-top: 8px; padding: 0; border: 0; background: transparent; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8A6420; cursor: pointer">▶ {{n.at}}{{n.fromTag}}</button>
+        </div>
+      </sc-for>
+      <a href="Notes.dc.html" style="font-size: 14px; color: #6B6A66">All my notes, across courses →</a>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'Threads', scope: 'lesson', status: 'Open', open: 1, voted: {}, closed: { 3: true }, extra: [], t: 372, playing: true, keep: false, past: false, quote: 372, lesson: 'Diagonalisation' }; }
+  renderVals() {
+    const S = this.state, LEN = 1120;
+    const docked = S.past && S.playing;
+    const fmt = (x) => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+    const sec = (a) => { const [m, s] = a.split(':').map(Number); return m * 60 + s; };
+    const seek = (a) => () => this.setState({ t: sec(a), quote: sec(a), playing: false });
+    const pill = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', weight: on ? 600 : 400, checked: String(on) });
+
+    const counts = { Cofactors: 6, Eigenvalues: 31, Eigenvectors: 22, Diagonalisation: 18 };
+    const st = (s) => s === 'done' ? { ring: '#2F6F73', fill: '#2F6F73' } : s === 'now' ? { ring: '#141413', fill: '#FCEFB4' } : { ring: '#C9C6BC', fill: 'transparent' };
+    const mk = (name, meta, s) => ({ name, meta, ...st(s), threads: counts[name] ? String(counts[name]) : '',
+      bg: name === S.lesson ? '#FFFFFF' : 'transparent', weight: name === S.lesson ? 600 : 400,
+      pick: () => this.setState({ lesson: name, scope: 'lesson' }) });
+    const modules = [
+      { title: 'Determinants', items: [mk('Cofactors', '14m', 'done'), mk('Quiz 3', '10 Q', 'done')] },
+      { title: 'Eigen-things', items: [mk('Eigenvalues', '16m', 'done'), mk('Eigenvectors', '21m', 'done'), mk('Diagonalisation', '18m', 'now'), mk('Quiz 4', '8 Q', 'todo')] },
+      { title: 'Orthogonality', items: [mk('Inner products', '19m', 'todo'), mk('Gram–Schmidt', '22m', 'todo')] }
+    ];
+
+    const tabs = [['Threads', 'Threads · ' + (S.scope === 'lesson' ? 18 : 214)], ['Materials', 'Materials · 3'], ['Transcript', 'Transcript']].map(([k, label]) => ({ label, sel: String(k === S.tab),
+      pick: () => this.setState({ tab: k }), line: k === S.tab ? '#141413' : 'transparent', color: k === S.tab ? '#141413' : '#6B6A66', weight: k === S.tab ? 600 : 400 }));
+    const scopes = [['lesson', 'This lesson · 18'], ['course', 'Whole course · 214']].map(([k, label]) => ({ label, ...pill(k === S.scope), pick: () => this.setState({ scope: k }) }));
+    const statuses = ['Open', 'Closed', 'All'].map(label => ({ label, ...pill(label === S.status), pick: () => this.setState({ status: label }) }));
+
+    const all = [
+      { id: 1, at: '6:12', lesson: '4.3 Diagonalisation', title: 'Why does P need to be invertible?', author: 'You', mine: true, replies: 12, score: 24, verified: true, answer: 'P’s columns are the eigenvectors. If they are independent, P has an inverse and A = PDP⁻¹ works. — Dr. Rao' },
+      { id: 2, at: '10:05', lesson: '4.3 Diagonalisation', title: 'Can I diagonalise a rotation?', author: 'Sara', replies: 2, score: 7 },
+      { id: 3, at: '15:40', lesson: '4.3 Diagonalisation', title: 'Where is this used in real life?', author: 'Fatima', replies: 9, score: 15, verified: true, answer: 'PageRank, vibrations, Markov chains — see the slides p.14. — Dr. Rao' },
+      { id: 4, at: '8:20', lesson: '4.2 Eigenvectors', title: 'Is the zero vector ever an eigenvector?', author: 'Leo', replies: 0, score: 3 },
+      { id: 5, at: '3:02', lesson: '4.1 Eigenvalues', title: 'Trick for 3×3 characteristic polynomials?', author: 'Asha', replies: 5, score: 11 }
+    ];
+    const isClosed = (t) => !!S.closed[t.id];
+    const threads = all.filter(t => S.scope === 'course' || t.lesson.endsWith(S.lesson))
+      .filter(t => S.status === 'All' || (S.status === 'Closed') === isClosed(t))
+      .map(t => {
+        const c = isClosed(t), v = !!S.voted[t.id], open = S.open === t.id, here = sec(t.at) === S.t && t.lesson.endsWith('Diagonalisation');
+        const unanswered = !c && t.replies === 0;
+        return { ...t, showLesson: S.scope === 'course', score: t.score + (v ? 1 : 0), expanded: String(open), isOpen: open, hasVerified: !!t.verified,
+          stLabel: c ? 'Closed' : unanswered ? 'Open · needs an answer' : 'Open',
+          stBg: c ? '#F0EEE6' : '#DDEDEC', stColor: c ? '#6B6A66' : '#1F5357', stDot: c ? '#9C9A93' : '#2F6F73',
+          border: open ? '#141413' : '#E4E2DA', ring: here ? '#B8862F' : '#EADBBE', chip: here ? '#FCEFB4' : '#FFFFFF',
+          voteBorder: v ? '#141413' : '#E4E2DA', voteBg: v ? '#F0EEE6' : '#FFFFFF',
+          seek: seek(t.at), vote: () => this.setState({ voted: { ...S.voted, [t.id]: !v } }),
+          toggleOpen: () => this.setState({ open: open ? 0 : t.id }),
+          stHint: t.mine ? 'You asked this. Close it when you have your answer.' : 'Only the student who asked, or a teacher, can close it.',
+          btnLabel: c ? 'Reopen' : 'Close thread', btnBg: c ? '#FFFFFF' : '#141413', btnColor: c ? '#141413' : '#FAF9F5', btnBorder: c ? '#E4E2DA' : '#141413',
+          toggle: () => this.setState({ closed: { ...S.closed, [t.id]: !c } }),
+          saveNote: () => this.setState({ extra: S.extra.concat([{ text: '“' + t.title + '”', at: t.at, from: 'thread', bg: '#DCE8F7', tilt: '0.8deg' }]) }) };
+      });
+
+    const pins = all.filter(t => t.lesson.endsWith('Diagonalisation')).map(p => ({ at: p.at, title: p.title + ' · ' + p.replies + ' replies', left: (sec(p.at) / LEN * 100).toFixed(1) + '%', seek: seek(p.at) }));
+    const notes = [
+      { text: 'P = eigenvectors as columns', at: '3:40', from: 'lesson', bg: '#FCEFB4', tilt: '-1.4deg' },
+      { text: 'Ask: repeated λ?', at: '6:12', from: 'lesson', bg: '#D9EFE4', tilt: '1.1deg' }
+    ].concat(S.extra).map(n => ({ ...n, fromTag: n.from === 'thread' ? ' · thread' : '', seek: seek(n.at) }));
+    const transcript = [['3:40', 'Put the eigenvectors side by side as the columns of P.'], ['6:12', 'So we want to write A as P D P inverse. Notice that this only works if P has an inverse…'], ['10:05', 'What about a rotation? Its eigenvalues are complex…'], ['15:40', 'This is exactly the trick behind PageRank.']].map(([at, text]) => ({ at, text, seek: seek(at) }));
+    const files = [{ ext: 'PDF', name: 'Lecture slides 4.3', size: '2.4 MB' }, { ext: 'IPYNB', name: 'Diagonalise in NumPy', size: '48 KB' }, { ext: 'PDF', name: 'Worked examples', size: '610 KB' }];
+
+    return { modules, tabs, scopes, statuses, threads, pins, notes, transcript, files,
+      showThreads: S.tab === 'Threads', showMaterials: S.tab === 'Materials', showTranscript: S.tab === 'Transcript',
+      now: fmt(S.t), quote: fmt(S.quote), progress: (S.t / LEN * 100).toFixed(1) + '%', full: !docked, pip: docked,
+      playIcon: S.playing ? '❚❚' : '▶', playLabel: S.playing ? 'Pause' : 'Play', pausedTag: S.playing ? '' : ' · paused',
+      togglePlay: () => this.setState({ playing: !S.playing }), togglePip: () => this.setState({ keep: !docked }),
+      showResume: S.past && !S.playing, resume: () => this.setState({ playing: true }),
+      backUp: () => { const m = document.getElementById('lessonMain'); if (m) m.scrollTo({ top: 0, behavior: 'smooth' }); },
+      onScroll: (e) => { const past = e.target.scrollTop > e.target.clientHeight * 0.42; if (past !== S.past) this.setState({ past }); },
+      addNote: () => this.setState({ extra: S.extra.concat([{ text: 'New note…', at: fmt(S.t), from: 'lesson', bg: '#E8E1F4', tilt: '-0.6deg' }]) }) };
+  }
+}
+</script>
+</body>
+</html>

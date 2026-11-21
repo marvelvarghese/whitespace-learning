@@ -1,0 +1,32 @@
+apiVersion: orun.io/v1
+kind: Epic
+metadata:
+  name: whitespacelearning-access-payments
+  key: AP
+spec:
+  title: "WhiteSpaceLearning — locked, invite-only and paid courses"
+  summary: "Per-course access set by admins in the studio: free, invite only, hidden or paid; locks by date, prerequisite, enrolment window and lesson order; manual grants to people and groups; access requests approved on the dashboard; and payments through the academy's own Razorpay account (UPI, cards, netbanking), with coupons, instalments and refunds. Starts after whitespacelearning-lms WS5."
+  state: backlog
+  milestones:
+    - name: "AP0 — the spec"
+      exitCriteria:
+        - "this doc set is on main and synced; declared in WS-1"
+      tasks: []
+    - name: "AP1 — access modes, locks and grants"
+      exitCriteria:
+        - "an admin sets a course to invite only or hidden; learners request access and an admin approves on the dashboard"
+        - "date, prerequisite, enrolment-window and lesson-order locks hold; an admin grants and removes access"
+      tasks: [AP-1]
+    - name: "AP2 — paid courses with Razorpay"
+      exitCriteria:
+        - "an admin connects Razorpay; a paid course shows its price; a learner pays by UPI in the checkout sheet and is enrolled"
+        - "enrolment comes only from a verified, idempotent provider webhook"
+      tasks: [AP-2]
+    - name: "AP3 — coupons, instalments and refunds"
+      exitCriteria:
+        - "coupons and 3 instalments work at checkout; a refund within the rule revokes access"
+      tasks: [AP-3]
+    - name: "AP4 — international cards"
+      exitCriteria:
+        - "an academy connects Stripe and a learner abroad pays by card"
+      tasks: [AP-4]

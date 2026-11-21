@@ -1,0 +1,15 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Paid courses through the academy's own Razorpay account, enrolled only by a verified webhook."
+  affects:
+    - "apps/cms/src/collections/"
+    - "apps/cms/src/admin/"
+    - "apps/cms/src/app/(learn)/"
+    - "apps/cms/src/app/api/payments/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-access-payments/"
+  doneWhen:
+    - "an admin connects Razorpay test mode; a learner pays ₹999 by UPI and is enrolled"
+    - "a replayed webhook does not double-enrol and an unsigned call is refused"
+  gates: []

@@ -1,0 +1,14 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Private sticky notes that quote their source, taken on the course page and organised on the Notes page."
+  affects:
+    - "apps/cms/src/collections/"
+    - "apps/cms/src/app/(learn)/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-lms/"
+  doneWhen:
+    - "a note at 6:12 is private to its author and shows on the course page and /notes"
+    - "Save to my notes on a thread creates a note quoting it; a quote opens the source"
+    - "/notes filters by course, pinned and tag and groups by course, lesson or source"
+  gates: []
