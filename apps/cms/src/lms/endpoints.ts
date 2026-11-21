@@ -2,6 +2,7 @@ import type { Endpoint, PayloadRequest } from 'payload'
 
 import { asLearner, type LearnerUser } from '../lib/lms-access'
 import { requestAccess } from './access'
+import { searchCatalogue } from './search'
 import { completeLesson, enrol, LmsError, myLearning, submitQuiz, verifyCertificate } from './services'
 import { createThread, hideReply, listThreads, replyTo, setThreadStatus, toggleVote, verifyReply } from './threads'
 
@@ -96,6 +97,18 @@ const threadEndpoints: Endpoint[] = [
 
 export const lmsEndpoints: Endpoint[] = [
   ...threadEndpoints,
+  {
+    // Public: course and lesson titles for the header search.
+    path: '/lms/search',
+    method: 'get',
+    handler: async (req) => {
+      try {
+        return Response.json({ hits: await searchCatalogue(req.payload, new URL(req.url ?? 'http://x').searchParams.get('q')) }, { headers: { 'cache-control': 'public, max-age=30' } })
+      } catch (err) {
+        return failure(req, err)
+      }
+    },
+  },
   {
     path: '/lms/courses/:id/request-access',
     method: 'post',

@@ -58,3 +58,8 @@ the code departed from `design.md`.
 - **The studio.** Its dashboard and course editor stay Payload's own screens with the new brand. Payments and access requests are in the AP epic.
 - **Visual check.** Checked locally: the header (signed in and signed out), the landing page, and a branded sign-in with the academy's accent.
 - **Smoke check fix (WS-8).** After #14, the CMS smoke check still looked for the catalogue at `/`. It now checks the landing page at `/` and the catalogue at `/courses`.
+- **UI polish (WS-9).**
+  - **Header.** The nav is a centred pill; the brand sits on the left, and search, theme and account on the right. On phones the nav takes its own row and the header search hides, because /courses has its own search.
+  - **Search.** The header search suggests published courses and lessons by title through public `/api/lms/search`, which never returns hidden courses. "/" focuses it, arrow keys move through the suggestions, and Enter opens /courses.
+  - **Theme.** Light, Dark or System, saved in a `ws-theme` cookie that the layout reads on the server, so the page never flashes the wrong theme.
+  - **Breadcrumbs.** One `Breadcrumbs` component on the course, lesson, quiz, academy, notes and courses pages.

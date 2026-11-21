@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { Breadcrumbs } from '../../../../../components/learn/Breadcrumbs'
 
 import { courseView } from '../../../../../lms/catalogue'
 import { resumeAt } from '../../../../../lms/navigation'
@@ -34,9 +35,7 @@ export default async function CoursePage({
   const enrolled = Boolean(view.enrolment)
   return (
     <div data-page="course">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <a href="/">Courses</a> / <a href={`/academies/${academy}`}>{view.academy.name}</a> / {view.course.title}
-      </nav>
+      <Breadcrumbs items={[{ label: 'Courses', href: '/courses' }, { label: view.academy.name, href: `/academies/${academy}` }, { label: view.course.title }]} />
       <h1>{view.course.title}</h1>
       {view.course.summary ? <p className="lede">{view.course.summary}</p> : null}
       {error ? (

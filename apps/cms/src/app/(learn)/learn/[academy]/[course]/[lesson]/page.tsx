@@ -1,4 +1,5 @@
 import { RichText } from '@payloadcms/richtext-lexical/react'
+import { Breadcrumbs } from '../../../../../../components/learn/Breadcrumbs'
 import { notFound, redirect } from 'next/navigation'
 
 import { LESSON_FILE_TYPES } from '../../../../../../collections/lms/LessonFiles'
@@ -114,6 +115,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
         ))}
       </nav>
       <div className="stage">
+        <Breadcrumbs items={[{ label: 'Courses', href: '/courses' }, { label: view.course.title, href: coursePage }, { label: `Lesson ${index + 1} · ${lesson.title}` }]} />
         {error ? (
           <p className="notice warn" role="alert">
             {error}
