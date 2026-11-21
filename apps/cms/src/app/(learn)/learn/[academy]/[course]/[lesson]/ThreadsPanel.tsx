@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 
+import { useConfirm } from '../../../../../../components/ui/Dialog'
 import type { ThreadView } from '../../../../../../lms/threads'
 
 // The Threads tab (whitespacelearning-lms WS3): ask the class about the moment
@@ -35,6 +36,7 @@ export function ThreadsPanel({ courseId, lessonId, now, seekable, onSeek, onMark
   const [error, setError] = useState<string | undefined>()
   const [busy, setBusy] = useState(false)
   const [version, setVersion] = useState(0)
+  const confirm = useConfirm()
 
   const load = useCallback(async () => {
     const q = new URLSearchParams()
@@ -178,7 +180,9 @@ export function ThreadsPanel({ courseId, lessonId, now, seekable, onSeek, onMark
                           </button>
                         ) : null}
                         {t.canModerate ? (
-                          <button type="button" className="linkish" onClick={() => act(() => api(`/api/lms/replies/${a.id}/hide`, { method: 'POST', json: { hidden: true } }))}>
+                          <button type="button" className="linkish" onClick={async () => {
+                            if (await confirm({ title: 'Hide this reply?', description: 'Learners will no longer see it. Teachers and TAs still can, and can show it again from the studio.', confirm: 'Hide reply', danger: true })) void act(() => api(`/api/lms/replies/${a.id}/hide`, { method: 'POST', json: { hidden: true } }))
+                          }}>
                             Hide
                           </button>
                         ) : null}
@@ -223,7 +227,9 @@ export function ThreadsPanel({ courseId, lessonId, now, seekable, onSeek, onMark
                       Save to my notes
                     </button>
                     {t.canModerate && t.status !== 'hidden' ? (
-                      <button className="btn secondary" type="button" onClick={() => act(() => api(`/api/lms/threads/${t.id}/status`, { method: 'POST', json: { status: 'hidden' } }))}>
+                      <button className="btn secondary" type="button" onClick={async () => {
+                        if (await confirm({ title: 'Hide this thread?', description: `“${t.title}” and its replies will be hidden from learners. You can show it again from the studio.`, confirm: 'Hide thread', danger: true })) void act(() => api(`/api/lms/threads/${t.id}/status`, { method: 'POST', json: { status: 'hidden' } }))
+                      }}>
                         Hide
                       </button>
                     ) : null}

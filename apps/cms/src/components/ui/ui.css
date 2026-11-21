@@ -1,0 +1,88 @@
+/* WhiteSpaceLearning UI — shared tokens and components (WS-10).
+   One place for how buttons, fields, popovers, menus and dialogs look.
+   Colours come from the theme tokens in learn.css (--bg, --surface, --text,
+   --muted, --line, --accent, --accent-text, --accent-soft), so every
+   component follows Light, Dark and System. See ./README.md. */
+
+:root {
+  --ui-radius-pill: 999px;
+  --ui-radius-lg: 16px;
+  --ui-radius-md: 12px;
+  --ui-radius-sm: 8px;
+  --ui-shadow-pop: 0 1px 2px rgb(20 20 19 / 6%), 0 18px 44px -18px rgb(20 20 19 / 38%);
+  --ui-shadow-dialog: 0 30px 80px -24px rgb(20 20 19 / 50%);
+  --ui-z-header: 10;
+  --ui-z-pop: 40;
+  --ui-z-dialog: 60;
+  --ui-ease: cubic-bezier(.2, .8, .2, 1);
+  --ui-amber: #b8862f;
+  --ui-amber-text: #8a6420;
+  --ui-teal: #2f6f73;
+  --ui-danger: #b42318;
+  --ui-focus: 0 0 0 3px color-mix(in srgb, var(--ui-amber) 45%, transparent);
+  --ui-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ui-font-serif: Lora, Georgia, serif;
+}
+
+/* Buttons: .ui-btn + one of primary (default) | secondary | ghost | danger, optional .sm */
+.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--ui-radius-pill); background: var(--accent); color: var(--accent-text); font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, transform .1s; }
+.ui-btn:active { transform: translateY(1px); }
+.ui-btn:focus-visible, .ui-field:focus-visible, .ui-menu-item:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+.ui-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ui-btn.secondary { background: var(--surface); color: var(--text); border-color: var(--line); }
+.ui-btn.secondary:hover { border-color: var(--text); }
+.ui-btn.ghost { background: transparent; color: var(--text); }
+.ui-btn.ghost:hover { background: var(--accent-soft); }
+.ui-btn.danger { background: var(--ui-danger); color: #fff; }
+.ui-btn.sm { height: 32px; padding: 0 12px; font-size: 13px; }
+
+/* Fields */
+.ui-field { width: 100%; box-sizing: border-box; height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--ui-radius-md); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
+.ui-field:focus { border-color: var(--text); }
+.ui-label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; }
+.ui-hint { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+/* Chips (tags) */
+.ui-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--ui-radius-pill); background: var(--accent-soft); font: 500 11px var(--ui-font-mono); color: var(--text); }
+.ui-chip button { border: 0; background: none; padding: 0; color: var(--muted); cursor: pointer; font-size: 13px; line-height: 1; }
+
+/* Popover: a floating panel anchored to a trigger */
+.ui-pop-anchor { position: relative; display: inline-flex; }
+.ui-pop { position: absolute; top: calc(100% + 8px); z-index: var(--ui-z-pop); min-width: 220px; padding: 6px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--ui-radius-lg); box-shadow: var(--ui-shadow-pop); transform-origin: top right; animation: ui-pop-in .14s var(--ui-ease); }
+.ui-pop.end { right: 0; }
+.ui-pop.start { left: 0; transform-origin: top left; }
+@keyframes ui-pop-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* Menu: items inside a popover */
+.ui-menu { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.ui-menu-head { display: flex; gap: 12px; align-items: center; padding: 10px 10px 12px; }
+.ui-menu-head .ui-avatar { width: 40px; height: 40px; font-size: 15px; }
+.ui-menu-head strong { display: block; font-size: 14px; }
+.ui-menu-head span { display: block; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
+.ui-menu-label { padding: 8px 10px 4px; font: 500 10.5px var(--ui-font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.ui-menu-sep { height: 1px; margin: 6px 4px; background: var(--line); border: 0; }
+.ui-menu-item { display: flex; width: 100%; box-sizing: border-box; align-items: center; gap: 10px; min-height: 38px; padding: 0 10px; border: 0; border-radius: var(--ui-radius-sm); background: transparent; color: var(--text); font: inherit; font-size: 14px; text-align: left; text-decoration: none; cursor: pointer; }
+.ui-menu-item:hover, .ui-menu-item:focus { background: var(--accent-soft); outline: none; }
+.ui-menu-item .ui-menu-icon { width: 18px; display: inline-flex; justify-content: center; color: var(--muted); }
+.ui-menu-item .ui-menu-check { margin-left: auto; color: var(--ui-amber-text); }
+.ui-menu-item.danger { color: var(--ui-danger); }
+.ui-menu-item.danger .ui-menu-icon { color: var(--ui-danger); }
+
+/* Avatar */
+.ui-avatar { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-size: 13px; font-weight: 600; }
+button.ui-avatar { border: 0; cursor: pointer; padding: 0; }
+button.ui-avatar[aria-expanded='true'] { box-shadow: var(--ui-focus); }
+
+/* Dialog: a centred modal over a dimmed page */
+.ui-dialog { width: min(440px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: var(--ui-shadow-dialog); }
+.ui-dialog::backdrop { background: rgb(20 20 19 / 45%); backdrop-filter: blur(2px); }
+.ui-dialog[open] { animation: ui-dialog-in .18s var(--ui-ease); }
+@keyframes ui-dialog-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.ui-dialog-body { display: flex; flex-direction: column; gap: 14px; padding: 24px; }
+.ui-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ui-dialog-title { margin: 0; font: 400 22px/1.25 var(--ui-font-serif); }
+.ui-dialog-desc { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.ui-dialog-close { width: 32px; height: 32px; flex: none; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 16px; cursor: pointer; }
+.ui-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .ui-pop, .ui-dialog[open] { animation: none; } }

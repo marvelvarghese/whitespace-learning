@@ -1,0 +1,16 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "The learner app has one shared design system (tokens, buttons, fields, Popover, Menu, Dialog) and its profile menu, note tags and delete, and thread moderation use it instead of browser prompts."
+  affects:
+    - "apps/cms/src/components/"
+    - "apps/cms/src/app/(learn)/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-lms/"
+    - "work/tasks/"
+  doneWhen:
+    - "the profile menu is a Menu: keyboard reachable, Esc and outside click close it, focus returns to the avatar"
+    - "note tags and delete, and hiding a thread, use Dialog; no window.prompt or window.confirm remains in the learner app"
+    - "components/ui has a README naming every token and component and when to use it"
+  deps: [WS-9]
+  gates: []
