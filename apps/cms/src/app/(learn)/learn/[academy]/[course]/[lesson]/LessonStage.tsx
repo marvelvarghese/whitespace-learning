@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import type { Material, PlayerSource, TranscriptLine } from '../../../../../../lms/lesson-media'
+import { NotesRail } from './NotesRail'
 import { ThreadsPanel } from './ThreadsPanel'
 
 // The middle and right columns of the course page (whitespacelearning-lms WS2).
@@ -244,7 +245,7 @@ export function LessonStage({ courseId, lessonId, title, kicker, source, seekabl
         ) : null}
       </div>
       <aside className="stage-rail" aria-label="Beside the lesson">
-        <div className={docked ? 'rail-dock open' : 'rail-dock'} aria-hidden={!docked} />
+        <NotesRail courseId={courseId} lessonId={lessonId} now={now} seekable={seekable} onSeek={seek} docked={docked} />
       </aside>
     </>
   )

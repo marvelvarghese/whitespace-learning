@@ -80,6 +80,7 @@ export interface Config {
     threads: Thread;
     'thread-replies': ThreadReply;
     'thread-votes': ThreadVote;
+    notes: Note;
     learners: Learner;
     enrolments: Enrolment;
     'lesson-progress': LessonProgress;
@@ -105,6 +106,7 @@ export interface Config {
     threads: ThreadsSelect<false> | ThreadsSelect<true>;
     'thread-replies': ThreadRepliesSelect<false> | ThreadRepliesSelect<true>;
     'thread-votes': ThreadVotesSelect<false> | ThreadVotesSelect<true>;
+    notes: NotesSelect<false> | NotesSelect<true>;
     learners: LearnersSelect<false> | LearnersSelect<true>;
     enrolments: EnrolmentsSelect<false> | EnrolmentsSelect<true>;
     'lesson-progress': LessonProgressSelect<false> | LessonProgressSelect<true>;
@@ -509,6 +511,28 @@ export interface ThreadVote {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notes".
+ */
+export interface Note {
+  id: string;
+  learner?: (string | null) | Learner;
+  tenant?: (string | null) | Tenant;
+  course?: (string | null) | Course;
+  text: string;
+  colour?: ('yellow' | 'mint' | 'sky' | 'lilac' | 'peach') | null;
+  pinned?: boolean | null;
+  tags?: string[] | null;
+  source?: ('video' | 'thread' | 'file' | 'lesson' | 'course' | 'none') | null;
+  lesson?: (string | null) | Lesson;
+  thread?: (string | null) | Thread;
+  file?: (string | null) | LessonFile;
+  at?: number | null;
+  quote?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "learners".
  */
 export interface Learner {
@@ -697,6 +721,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'thread-votes';
         value: string | ThreadVote;
+      } | null)
+    | ({
+        relationTo: 'notes';
+        value: string | Note;
       } | null)
     | ({
         relationTo: 'learners';
@@ -987,6 +1015,27 @@ export interface ThreadVotesSelect<T extends boolean = true> {
   thread?: T;
   reply?: T;
   tenant?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notes_select".
+ */
+export interface NotesSelect<T extends boolean = true> {
+  learner?: T;
+  tenant?: T;
+  course?: T;
+  text?: T;
+  colour?: T;
+  pinned?: T;
+  tags?: T;
+  source?: T;
+  lesson?: T;
+  thread?: T;
+  file?: T;
+  at?: T;
+  quote?: T;
   updatedAt?: T;
   createdAt?: T;
 }
