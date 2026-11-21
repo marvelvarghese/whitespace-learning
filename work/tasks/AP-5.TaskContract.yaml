@@ -1,0 +1,14 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "The AP and LC epics carry the owner decisions of 2026-11-21 (no platform fee; Razorpay keys from workspace secrets; per-academy accounts in AP5) and every LC milestone has a task."
+  affects:
+    - "work/epics/whitespacelearning-access-payments/"
+    - "work/epics/whitespacelearning-live-classes/"
+    - "work/tasks/"
+  doneWhen:
+    - "risks AP-A is resolved and AP-B records where the Razorpay keys come from"
+    - "AP5 is declared with task AP-6"
+    - "LC1 to LC5 each list a task, LC-1 to LC-5, with a contract"
+  deps: [AP-1]
+  gates: []

@@ -12,6 +12,8 @@ Declared by WS-1, together with the WS and LC epics.
 - an admin grants and removes access for a person and a group, and "People with access" shows the source
 
 ## AP2 — paid courses with Razorpay
+Uses one platform merchant account from three workspace secrets (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`; see AP-B). There is no platform fee (AP-A).
+
 Dashboard › Payments (connect Razorpay, currency, GST, payouts and the refund rule shown), course price and strike-through price, the checkout sheet, `orders`, and the signed webhook that creates the grant.
 
 **Done when**
@@ -29,3 +31,11 @@ Dashboard › Payments (connect Razorpay, currency, GST, payouts and the refund 
 
 **Done when**
 - an academy connects Stripe and a test card payment from abroad enrols the learner
+
+## AP5 — each academy's own payment account
+
+Dashboard › Payments lets an academy admin connect its own Razorpay account. The keys are stored encrypted with a key kept in a Worker secret, never returned by any API. Checkout and the webhook pick the course's academy's account, falling back to the platform account from AP2.
+
+**Done when**
+- an academy's sale settles to its own Razorpay account
+- its keys can be replaced but never read back

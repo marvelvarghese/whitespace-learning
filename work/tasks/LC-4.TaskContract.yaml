@@ -1,0 +1,15 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Polls during class, and reminders before it."
+  affects:
+    - "apps/cms/src/"
+    - "apps/cms/payload-migrations/"
+    - "packages/db/src/"
+    - "infra/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-live-classes/"
+  doneWhen:
+    - "a host runs a poll and sees the results; learners receive both reminders"
+  deps: [LC-3]
+  gates: []

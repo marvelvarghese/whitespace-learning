@@ -1,0 +1,16 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Recorded classes become lessons on R2, with attendance and live questions as thread markers."
+  affects:
+    - "apps/cms/src/"
+    - "apps/cms/payload-migrations/"
+    - "packages/db/src/"
+    - "infra/"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-live-classes/"
+  doneWhen:
+    - "after a recorded class ends, its recording plays from R2 in the course"
+    - "the session shows minutes attended per learner; live questions appear as markers on the recording"
+  deps: [LC-2]
+  gates: []

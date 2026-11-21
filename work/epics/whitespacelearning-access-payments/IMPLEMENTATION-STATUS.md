@@ -5,10 +5,11 @@ As-built ≠ intent.
 | Milestone | State | PR |
 |---|---|---|
 | AP0 — the spec | | |
-| AP1 — access modes, locks and grants | ✅ shipped | AP-1 (this PR) |
+| AP1 — access modes, locks and grants | ✅ shipped | [#16](https://github.com/marvelvarghese/whitespace-learning/pull/16) |
 | AP2 — paid courses with Razorpay | | |
 | AP3 — coupons, instalments and refunds | | |
 | AP4 — international cards | | |
+| AP5 — each academy’s own payment account | | |
 
 ## Departures from the design
 
