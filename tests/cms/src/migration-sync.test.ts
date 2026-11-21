@@ -23,6 +23,7 @@ const CONVERTED: Record<string, string> = {
   '20261121_150246_ws2_lesson_files.ts': '350_cms_lesson_files',
   '20261121_151815_ws3_threads.ts': '360_cms_threads',
   '20261121_152957_ws4_notes.ts': '370_cms_notes',
+  '20261121_154918_ws6_academy_branding.ts': '380_cms_academy_branding',
 }
 
 describe('Payload migrations ↔ db-migrate', () => {

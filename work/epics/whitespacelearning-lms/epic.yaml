@@ -6,7 +6,7 @@ metadata:
 spec:
   title: "WhiteSpaceLearning — the LMS on Payload"
   summary: "Turn the Multi-tenant LMS baseline into WhiteSpaceLearning: academies run by admins and teachers from the Payload studio, real video and file uploads to R2, threads anchored to a moment in a video or a part of the course (collaborative learning, no assignments or grades), a learner home, and a public landing and sign-in. Paid, locked and invite-only courses are the later AP epic (whitespacelearning-access-payments); live classes are the later LC epic (whitespacelearning-live-classes)."
-  state: backlog
+  state: completed
   milestones:
     - name: "WS0 — the spec"
       exitCriteria:

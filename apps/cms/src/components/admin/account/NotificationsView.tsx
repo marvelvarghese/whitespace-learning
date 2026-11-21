@@ -6,7 +6,7 @@ import { whitespaceLearningTransport } from '@/lib/whitespace-learning/transport
 
 import { AccountHeading, AccountTemplate, card, LoadError, param, requireStaff, StatusLine } from './AccountPage'
 
-// Notifications (design §4): which kinds of email Whitespace Learning sends this account
+// Notifications (design §4): which kinds of email WhiteSpaceLearning sends this account
 // for an organization. A category is on unless it was turned off.
 export async function NotificationsView(props: AdminViewServerProps) {
   const token = requireStaff(props, '/admin/organization/notifications')
@@ -20,7 +20,7 @@ export async function NotificationsView(props: AdminViewServerProps) {
       <div data-testid="whitespace-learning-notifications">
         <AccountHeading
           title="Notifications"
-          description="Which email Whitespace Learning sends you for this organization. Critical security email may still arrive."
+          description="Which email WhiteSpaceLearning sends you for this organization. Critical security email may still arrive."
         />
         <StatusLine props={props} />
         {orgs.ok === false ? (

@@ -15,6 +15,21 @@ export const Tenants: CollectionConfig = {
     slugField('name'),
     { name: 'description', type: 'textarea' },
     {
+      // Academy branding on its sign-in page (whitespacelearning-lms WS6).
+      name: 'logoUrl',
+      label: 'Logo URL',
+      type: 'text',
+      admin: { description: 'An https image shown on this academy’s sign-in page.' },
+      validate: (v: string | null | undefined) => (!v || /^https:\/\/[^\s"'<>]+$/.test(v) ? true : 'Use an https:// image URL.'),
+    },
+    {
+      name: 'accent',
+      label: 'Accent colour',
+      type: 'text',
+      admin: { description: 'A hex colour such as #2F6F73, for this academy’s sign-in page.' },
+      validate: (v: string | null | undefined) => (!v || /^#[0-9a-fA-F]{6}$/.test(v) ? true : 'Use a 6-digit hex colour like #2F6F73.'),
+    },
+    {
       name: 'enrolment',
       type: 'select',
       required: true,
@@ -26,10 +41,10 @@ export const Tenants: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     {
-      // The operator's Whitespace Learning organization, for billing. Recorded, not enforced.
+      // The operator's WhiteSpaceLearning organization, for billing. Recorded, not enforced.
       name: 'whitespaceLearningOrgId',
       type: 'text',
-      admin: { position: 'sidebar', description: 'Whitespace Learning organization id, for the operator. Optional.' },
+      admin: { position: 'sidebar', description: 'WhiteSpaceLearning organization id, for the operator. Optional.' },
       access: { read: ({ req: { user } }) => Boolean(user && (user as { collection?: string }).collection !== 'learners') },
     },
   ],

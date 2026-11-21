@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 // The root layout for the staff sign-in routes (/auth/whitespace-learning/*), which live
 // outside the academy's (learn) group and Payload's (payload) group.
-export const metadata = { title: 'Sign in — Whitespace Learning' }
+export const metadata = { title: 'Sign in — WhiteSpaceLearning' }
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (

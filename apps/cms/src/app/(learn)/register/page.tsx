@@ -1,17 +1,21 @@
 import { register } from '../actions'
 import { AuthForm } from '../AuthForm'
+import { AuthCard, brandingFor } from '../Branded'
+import { learnerSession } from '../../../lms/session'
 
 export const metadata = { title: 'Create an account' }
 
-const safe = (next?: string) => (next && next.startsWith('/') && !next.startsWith('//') ? next : '/')
+const safe = (next?: string) => (next && next.startsWith('/') && !next.startsWith('//') ? next : '/me')
 
-export default async function Register({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  const { next } = await searchParams
+export default async function Register({ searchParams }: { searchParams: Promise<{ next?: string; academy?: string }> }) {
+  const { next, academy } = await searchParams
+  const { payload } = await learnerSession()
+  const brand = await brandingFor(payload, academy)
   return (
-    <div data-page="register">
-      <h1>Create an account</h1>
-      <p className="lede">
-        Already have one? <a href={`/login?next=${encodeURIComponent(safe(next))}`}>Sign in</a>.
+    <AuthCard brand={brand} tab="learner" next={safe(next)}>
+      <h1 className="auth-title">Create your account</h1>
+      <p className="muted">
+        Already have one? <a href={`/login?next=${encodeURIComponent(safe(next))}${brand ? `&academy=${brand.slug}` : ''}`}>Sign in</a>.
       </p>
       <AuthForm
         action={register}
@@ -23,6 +27,6 @@ export default async function Register({ searchParams }: { searchParams: Promise
           { name: 'password', label: 'Password', type: 'password', autoComplete: 'new-password', hint: 'At least 10 characters.' },
         ]}
       />
-    </div>
+    </AuthCard>
   )
 }

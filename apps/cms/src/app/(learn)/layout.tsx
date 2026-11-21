@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { FONTS_HREF, Wordmark } from '../../components/brand/Wordmark'
 import { learnerSession } from '../../lms/session'
 import { signOut } from './actions'
 import './learn.css'
@@ -7,40 +8,66 @@ import './learn.css'
 // Every page depends on who is signed in: nothing here is prerendered.
 export const dynamic = 'force-dynamic'
 
-export const metadata = { title: { default: 'Courses — Whitespace Learning', template: '%s — Whitespace Learning' } }
+export const metadata = { title: { default: 'WhiteSpaceLearning', template: '%s — WhiteSpaceLearning' } }
 
+// One header everywhere (whitespacelearning-lms WS6): the wordmark, the
+// learner's nav (Desk · Courses · Notes), search, and the account.
 export default async function LearnLayout({ children }: { children: ReactNode }) {
   const { learner } = await learnerSession()
+  const initial = (learner?.name ?? learner?.email ?? '?').trim()[0]?.toUpperCase() ?? '?'
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href={FONTS_HREF} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <header className="top">
-          <div className="top-inner">
-            <a className="brand" href="/">Whitespace Learning · Academy</a>
-            <nav className="nav" aria-label="Main">
-              <a href="/courses">Courses</a>
+        <header className="ws-header">
+          <div className="ws-header-inner">
+            <a className="ws-brand" href={learner ? '/me' : '/'} aria-label="WhiteSpaceLearning home">
+              <Wordmark />
+            </a>
+            <nav className="ws-nav" aria-label="Main">
               {learner ? (
                 <>
                   <a href="/me">Desk</a>
+                  <a href="/courses">Courses</a>
                   <a href="/notes">Notes</a>
-                  <span className="who">{learner.name ?? learner.email}</span>
-                  <form action={signOut}>
-                    <button className="linklike" type="submit">Sign out</button>
-                  </form>
                 </>
               ) : (
-                <>
-                  <a href="/login">Sign in</a>
-                  <a href="/register">Create account</a>
-                </>
+                <a href="/courses">Courses</a>
               )}
             </nav>
+            <form action="/courses" className="ws-search" role="search">
+              <label>
+                <span className="sr">Search courses</span>
+                <input type="search" name="q" placeholder="Search courses" />
+              </label>
+            </form>
+            {learner ? (
+              <details className="ws-account">
+                <summary aria-label={`Account, ${learner.name ?? learner.email}`}>{initial}</summary>
+                <div className="ws-account-menu">
+                  <span className="muted small">{learner.name ?? learner.email}</span>
+                  <a href="/me">Your desk</a>
+                  <form action={signOut}>
+                    <button className="linkish" type="submit">Sign out</button>
+                  </form>
+                </div>
+              </details>
+            ) : (
+              <span className="ws-auth">
+                <a href="/login">Sign in</a>
+                <a className="btn" href="/register">Create account</a>
+              </span>
+            )}
           </div>
         </header>
         <main id="main" className="wrap">{children}</main>
         <footer className="foot">
-          <div className="wrap">Staff sign in at <a href="/admin">/admin</a>.</div>
+          <div className="wrap">© WhiteSpaceLearning · Teachers and admins: <a href="/admin">open the studio</a>.</div>
         </footer>
       </body>
     </html>

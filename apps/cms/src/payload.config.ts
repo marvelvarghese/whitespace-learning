@@ -52,13 +52,13 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' — Whitespace Learning' },
-    // Whitespace Learning sign-in replaces Payload's password views for staff
+    meta: { titleSuffix: ' — WhiteSpaceLearning' },
+    // WhiteSpaceLearning sign-in replaces Payload's password views for staff
     // (whitespace-learning-console design §1–§2): Payload's local strategy is
     // off on `users`. Learners keep their own sign-in in the academy.
     components: {
-      // The Whitespace Learning account pages (whitespace-learning-console LX2): Payload's
-      // account view becomes the Whitespace Learning profile, and the rest are custom views
+      // The WhiteSpaceLearning account pages (whitespace-learning-console LX2): Payload's
+      // account view becomes the WhiteSpaceLearning profile, and the rest are custom views
       // under an Account group in the nav.
       afterNavLinks: ['/components/admin/account/AccountNav#AccountNav'],
       graphics: { Logo: '/components/admin/Brand#Logo', Icon: '/components/admin/Brand#Icon' },

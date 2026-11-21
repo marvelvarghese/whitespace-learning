@@ -87,7 +87,7 @@ The desk (`/me`) shows today's lesson, recent notes, courses to continue and new
 - a learner enrols in a free course from /courses and it appears under Enrolled with Continue
 - the desk shows real enrolments, notes and followed threads for a sample learner
 
-## WS6 — public site and sign-in
+## WS6 — public site and sign-in ✅
 
 One header everywhere: the WhiteSpaceLearning wordmark (Bricolage Grotesque 800), the learner nav (Desk · Courses · Notes), search and the account. The studio uses the same header height and keeps it fixed while the page scrolls.
 

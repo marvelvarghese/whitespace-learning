@@ -39,7 +39,7 @@ export function StatusLine({ props }: { props: AdminViewServerProps }) {
   )
 }
 
-/** A page that could not load its data from Whitespace Learning. */
+/** A page that could not load its data from WhiteSpaceLearning. */
 export function LoadError({ code }: { code: string }) {
   return (
     <div data-testid="load-error">
