@@ -22,10 +22,11 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LessonFileUpload as LessonFileUpload_07467cd09e1a47cfe60e86b921603fe2 } from '../../../components/admin/LessonFileUpload'
+import { StudioNav as StudioNav_f9cf1111a4c91a606e7bd143ed042b8e } from '../../../components/admin/studio/StudioNav'
 import { Icon as Icon_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { Logo as Logo_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
-import { AccountNav as AccountNav_d70fd73be0c9b3a7c754123a7e679b3d } from '../../../components/admin/account/AccountNav'
 import { R2ClientUploadHandler as R2ClientUploadHandler_85cc02ed84006fcc91d3aff39dda669d } from '@payloadcms/storage-r2/client'
+import { StudioDashboard as StudioDashboard_28002fe6c9f4e99f5f825e865dd5f341 } from '../../../components/admin/studio/Dashboard'
 import { WhitespaceLearningLogin as WhitespaceLearningLogin_9125e6aa354649addfabcea31dccf719 } from '../../../components/admin/WhitespaceLearningLogin'
 import { PendingAccess as PendingAccess_44e69ba3ff986b78d5b2450d962466d0 } from '../../../components/admin/PendingAccess'
 import { WhitespaceLearningSignOut as WhitespaceLearningSignOut_7d9cb900d75a35cbcb24aa09eb3e89aa } from '../../../components/admin/WhitespaceLearningSignOut'
@@ -62,10 +63,11 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/admin/LessonFileUpload#LessonFileUpload": LessonFileUpload_07467cd09e1a47cfe60e86b921603fe2,
+  "/components/admin/studio/StudioNav#StudioNav": StudioNav_f9cf1111a4c91a606e7bd143ed042b8e,
   "/components/admin/Brand#Icon": Icon_81fda60f3e3709e861f40982a767707d,
   "/components/admin/Brand#Logo": Logo_81fda60f3e3709e861f40982a767707d,
-  "/components/admin/account/AccountNav#AccountNav": AccountNav_d70fd73be0c9b3a7c754123a7e679b3d,
   "@payloadcms/storage-r2/client#R2ClientUploadHandler": R2ClientUploadHandler_85cc02ed84006fcc91d3aff39dda669d,
+  "/components/admin/studio/Dashboard#StudioDashboard": StudioDashboard_28002fe6c9f4e99f5f825e865dd5f341,
   "/components/admin/WhitespaceLearningLogin#WhitespaceLearningLogin": WhitespaceLearningLogin_9125e6aa354649addfabcea31dccf719,
   "/components/admin/PendingAccess#PendingAccess": PendingAccess_44e69ba3ff986b78d5b2450d962466d0,
   "/components/admin/WhitespaceLearningSignOut#WhitespaceLearningSignOut": WhitespaceLearningSignOut_7d9cb900d75a35cbcb24aa09eb3e89aa,
