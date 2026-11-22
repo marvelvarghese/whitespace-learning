@@ -1,0 +1,13 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "The Payload studio at /admin looks like WhiteSpaceLearning: the warm ivory-to-ink scale, its fonts, pill buttons, amber focus and the shared popup shape, in light and dark."
+  affects:
+    - "apps/cms/src/app/(payload)/custom.scss"
+    - "work/epics/whitespacelearning-lms/"
+    - "work/tasks/"
+  doneWhen:
+    - "the studio uses Hanken Grotesk and Bricolage Grotesque, and its greys are the learner app's warm scale in both themes"
+    - "studio buttons are pills, fields show the amber focus ring, and nav links mark the active one in amber"
+  deps: [WS-10]
+  gates: []

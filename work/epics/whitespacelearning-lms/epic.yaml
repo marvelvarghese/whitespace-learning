@@ -40,4 +40,4 @@ spec:
     - name: "WS6 — public site and sign-in"
       exitCriteria:
         - "one header and the WhiteSpaceLearning wordmark on every page; landing and sign-in match the design on stage and prod"
-      tasks: [WS-7, WS-8, WS-9, WS-10]
+      tasks: [WS-7, WS-8, WS-9, WS-10, WS-11]
