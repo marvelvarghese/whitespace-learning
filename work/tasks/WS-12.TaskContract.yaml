@@ -1,0 +1,17 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "The studio opens on the design's dashboard (academy stats, get-started steps, people, access requests) with the design's grouped nav instead of Payload's collection grid."
+  affects:
+    - "apps/cms/src/components/admin/studio/"
+    - "apps/cms/src/app/(payload)/"
+    - "apps/cms/src/payload.config.ts"
+    - "tests/cms/"
+    - "work/epics/whitespacelearning-lms/"
+    - "work/tasks/"
+  doneWhen:
+    - "/admin shows the academy's real counts, a get-started checklist until it is done, people with a role filter, and pending access requests"
+    - "an admin approves or declines an access request from the dashboard without opening the request"
+    - "the nav groups Learning, People, Access, Site and Academy, shows only what the person may open, and stays open on laptop screens"
+  deps: [WS-11]
+  gates: []

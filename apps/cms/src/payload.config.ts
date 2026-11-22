@@ -61,9 +61,13 @@ export default buildConfig({
       // The WhiteSpaceLearning account pages (whitespace-learning-console LX2): Payload's
       // account view becomes the WhiteSpaceLearning profile, and the rest are custom views
       // under an Account group in the nav.
-      afterNavLinks: ['/components/admin/account/AccountNav#AccountNav'],
+      // The studio nav and home (whitespacelearning-lms WS-12): the design's
+      // grouped nav and a dashboard instead of Payload's collection grid.
+      // The account pages stay reachable from "Your account".
+      Nav: '/components/admin/studio/StudioNav#StudioNav',
       graphics: { Logo: '/components/admin/Brand#Logo', Icon: '/components/admin/Brand#Icon' },
       views: {
+        dashboard: { Component: '/components/admin/studio/Dashboard#StudioDashboard' },
         login: { Component: '/components/admin/WhitespaceLearningLogin#WhitespaceLearningLogin' },
         unauthorized: { Component: '/components/admin/PendingAccess#PendingAccess' },
         logout: { Component: '/components/admin/WhitespaceLearningSignOut#WhitespaceLearningSignOut' },
