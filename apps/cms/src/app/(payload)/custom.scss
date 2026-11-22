@@ -276,3 +276,47 @@ html[data-theme='dark'] .studio-nav__avatar, html[data-theme='dark'] .studio__st
 .studio-nav__scroll > * { flex: none; }
 /* Payload's collapse button sits top-left of the nav: the wordmark starts after it */
 .studio-nav__brand { padding: 4px 6px 4px 40px; min-height: 30px; align-items: center; }
+
+/* ---------- Course editor (WS-13, design Builder artboard) ---------- */
+.studio-choices { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--spacing-field, 24px); }
+.studio-choices__label { font-size: 13px; font-weight: 600; color: var(--text); }
+.studio-choices__desc { font-size: 12px; color: var(--muted); }
+.studio-choices__err { font-size: 12px; color: var(--ui-danger); }
+.studio-choices--cards .studio-choices__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.studio-choices--cards button { display: flex; flex-direction: column; gap: 4px; padding: 12px; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; transition: border-color .15s, background .15s; }
+.studio-choices--cards button:hover { border-color: var(--muted); }
+.studio-choices--cards button.on { border-color: var(--text); background: var(--bg); }
+.studio-choices__title { font-weight: 600; font-size: 13px; }
+.studio-choices__hint { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.studio-choices--pills .studio-choices__list { display: inline-flex; flex-wrap: wrap; align-self: flex-start; padding: 3px; gap: 2px; background: var(--accent-soft); border-radius: 16px; }
+.studio-choices--pills button { height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.studio-choices--pills button.on { background: var(--surface); box-shadow: 0 1px 2px rgb(22 24 29 / 8%); font-weight: 600; }
+.studio-choices button:focus-visible { outline: none; box-shadow: var(--ui-focus); }
+
+.studio-lessons { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.studio-lessons__head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline; margin-top: 8px; }
+.studio-lessons__head h3 { margin: 0; font-family: var(--font-body); font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.studio-lessons__list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.studio-lessons__list li { display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 14px; border-bottom: 1px solid var(--accent-soft); font-size: 13px; }
+.studio-lessons__list li:last-child { border-bottom: 0; }
+.studio-lessons__n { width: 18px; color: var(--muted); font-size: 12px; text-align: right; }
+.studio-lessons__kind { width: 52px; flex: none; font-size: 12px; color: #1f5357; }
+.studio-lessons__kind.quiz { color: #8a6420; }
+.studio-lessons__title { flex: 1; min-width: 0; color: var(--text); text-decoration: none; font-weight: 500; }
+.studio-lessons__title:hover { text-decoration: underline; }
+.studio-lessons__move { display: flex; gap: 4px; }
+.studio-lessons__move button { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
+.studio-lessons__move button:disabled { opacity: .3; cursor: default; }
+.studio-lessons__empty { color: var(--muted); padding: 14px !important; }
+.studio-lessons__add { display: flex; gap: 8px; }
+.studio-lessons__add .ui-field { border-radius: 999px; height: 36px; }
+.studio-lessons__add .ui-btn { height: 36px; white-space: nowrap; }
+.studio-lessons__tip { margin: 0; }
+.studio-lessons__err { margin: 0; color: var(--ui-danger); font-size: 13px; }
+html[data-theme='dark'] .studio-lessons__kind { color: #7fc4c8; }
+html[data-theme='dark'] .studio-lessons__kind.quiz { color: #e0b25e; }
+
+/* Document tabs read like the design's underline tabs */
+.tabs-field__tabs { border-bottom: 1px solid var(--line); gap: 2px; }
+.tabs-field__tab-button { border-radius: 0; padding: 10px 12px; font-size: 13px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs-field__tab-button--active { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
