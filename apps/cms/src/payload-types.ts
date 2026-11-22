@@ -328,12 +328,10 @@ export interface Course {
    */
   slug: string;
   summary?: string | null;
-  level?: ('beginner' | 'intermediate' | 'advanced') | null;
   coverUrl?: string | null;
   /**
-   * Teachers who can edit this course. Only admins change this list.
+   * Learners see this on the Courses page. Give people access under People with access.
    */
-  teachers?: (string | User)[] | null;
   accessMode?: ('open' | 'invite' | 'hidden') | null;
   /**
    * Nobody can enrol before this date.
@@ -355,6 +353,11 @@ export interface Course {
    * Empty: access never ends.
    */
   accessDays?: number | null;
+  /**
+   * Teachers who can edit this course. Only admins change this list.
+   */
+  teachers?: (string | User)[] | null;
+  level?: ('beginner' | 'intermediate' | 'advanced') | null;
   /**
    * Shown to learners as the course’s teacher.
    */
@@ -980,15 +983,15 @@ export interface CoursesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   summary?: T;
-  level?: T;
   coverUrl?: T;
-  teachers?: T;
   accessMode?: T;
   opensAt?: T;
   enrolUntil?: T;
   prerequisite?: T;
   sequential?: T;
   accessDays?: T;
+  teachers?: T;
+  level?: T;
   instructor?: T;
   updatedAt?: T;
   createdAt?: T;

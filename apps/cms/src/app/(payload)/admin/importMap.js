@@ -21,6 +21,9 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { CourseLessons as CourseLessons_2fcb3e7d0f61617da489f18f8d616c48 } from '../../../components/admin/studio/fields/CourseLessons'
+import { ChoiceCards as ChoiceCards_7154893e310b478fb63c6e3d1d9d6d32 } from '../../../components/admin/studio/fields/ChoiceCards'
+import { ChoicePills as ChoicePills_7154893e310b478fb63c6e3d1d9d6d32 } from '../../../components/admin/studio/fields/ChoiceCards'
 import { LessonFileUpload as LessonFileUpload_07467cd09e1a47cfe60e86b921603fe2 } from '../../../components/admin/LessonFileUpload'
 import { StudioNav as StudioNav_f9cf1111a4c91a606e7bd143ed042b8e } from '../../../components/admin/studio/StudioNav'
 import { Icon as Icon_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
@@ -62,6 +65,9 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/components/admin/studio/fields/CourseLessons#CourseLessons": CourseLessons_2fcb3e7d0f61617da489f18f8d616c48,
+  "/components/admin/studio/fields/ChoiceCards#ChoiceCards": ChoiceCards_7154893e310b478fb63c6e3d1d9d6d32,
+  "/components/admin/studio/fields/ChoiceCards#ChoicePills": ChoicePills_7154893e310b478fb63c6e3d1d9d6d32,
   "/components/admin/LessonFileUpload#LessonFileUpload": LessonFileUpload_07467cd09e1a47cfe60e86b921603fe2,
   "/components/admin/studio/StudioNav#StudioNav": StudioNav_f9cf1111a4c91a606e7bd143ed042b8e,
   "/components/admin/Brand#Icon": Icon_81fda60f3e3709e861f40982a767707d,

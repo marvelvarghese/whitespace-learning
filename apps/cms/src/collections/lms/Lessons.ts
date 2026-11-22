@@ -67,7 +67,10 @@ export const Lessons: CollectionConfig = {
         { label: 'Google Drive', value: 'gdrive' },
         { label: 'Link to a video file', value: 'link' },
       ],
-      admin: { description: 'Uploaded videos stay private. A Drive file must be shared as “Anyone with the link”.' },
+      admin: {
+        description: 'Uploaded videos stay private. A Drive file must be shared as “Anyone with the link”.',
+        components: { Field: '/components/admin/studio/fields/ChoiceCards#ChoicePills' },
+      },
     },
     {
       name: 'videoFile',

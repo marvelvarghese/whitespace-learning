@@ -1,0 +1,16 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Editing a course reads like the design's Builder: Content, Overview and Access tabs, the course's lessons and quizzes in one list to reorder and add to, and choices shown as cards and pills."
+  affects:
+    - "apps/cms/src/components/admin/studio/"
+    - "apps/cms/src/collections/lms/"
+    - "apps/cms/src/app/(payload)/"
+    - "apps/cms/src/payload-types.ts"
+    - "work/epics/whitespacelearning-lms/"
+    - "work/tasks/"
+  doneWhen:
+    - "a course's Content tab lists its lessons in order with their video source, moves them up and down, and adds a lesson from a title"
+    - "Who can join is three cards and a lesson's video source is pills; both save the same values as before and Payload reports no schema change"
+  deps: [WS-12]
+  gates: []
