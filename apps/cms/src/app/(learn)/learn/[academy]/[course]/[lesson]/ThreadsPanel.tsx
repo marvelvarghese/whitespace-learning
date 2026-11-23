@@ -1,5 +1,6 @@
 'use client'
 
+import { learnerFetch } from '@/lib/learner-fetch'
 import { useCallback, useEffect, useState } from 'react'
 
 import { useConfirm } from '../../../../../../components/ui/Dialog'
@@ -14,7 +15,7 @@ type Props = { courseId: string; lessonId: string; now: number; seekable: boolea
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 async function api<T>(url: string, init?: { method?: string; json?: unknown }): Promise<T> {
-  const res = await fetch(url, {
+  const res = await learnerFetch(url, {
     method: init?.method ?? 'GET',
     credentials: 'include',
     headers: init?.json ? { 'content-type': 'application/json' } : undefined,
@@ -213,7 +214,7 @@ export function ThreadsPanel({ courseId, lessonId, now, seekable, onSeek, onMark
                       type="button"
                       onClick={() =>
                         act(async () => {
-                          const res = await fetch('/api/notes', {
+                          const res = await learnerFetch('/api/notes', {
                             method: 'POST',
                             credentials: 'include',
                             headers: { 'content-type': 'application/json' },

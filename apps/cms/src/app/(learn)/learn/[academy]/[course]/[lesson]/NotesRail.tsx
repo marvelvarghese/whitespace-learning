@@ -1,5 +1,6 @@
 'use client'
 
+import { learnerFetch } from '@/lib/learner-fetch'
 import { useCallback, useEffect, useState } from 'react'
 
 import { NOTE_BG } from '../../../../../../lms/notes-view'
@@ -24,7 +25,7 @@ export function NotesRail({ courseId, lessonId, now, seekable, onSeek, docked }:
 
   const load = useCallback(async () => {
     const q = new URLSearchParams({ 'where[course][equals]': courseId, sort: '-updatedAt', depth: '0', limit: '100' })
-    const res = await fetch(`/api/notes?${q}`, { credentials: 'include' })
+    const res = await learnerFetch(`/api/notes?${q}`, { credentials: 'include' })
     if (res.ok) setNotes(((await res.json()) as { docs: Note[] }).docs)
   }, [courseId])
 
@@ -44,7 +45,7 @@ export function NotesRail({ courseId, lessonId, now, seekable, onSeek, docked }:
       return
     }
     setError(undefined)
-    const res = await fetch('/api/notes', {
+    const res = await learnerFetch('/api/notes', {
       method: 'POST',
       credentials: 'include',
       headers: { 'content-type': 'application/json' },

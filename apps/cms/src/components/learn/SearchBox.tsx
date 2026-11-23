@@ -1,5 +1,6 @@
 'use client'
 
+import { learnerFetch } from '@/lib/learner-fetch'
 import { useEffect, useRef, useState } from 'react'
 
 // The header search (whitespacelearning-lms WS-9): suggests courses and
@@ -35,7 +36,7 @@ export function SearchBox() {
     }
     const ctl = new AbortController()
     const t = setTimeout(() => {
-      fetch(`/api/lms/search?q=${encodeURIComponent(term)}`, { signal: ctl.signal, credentials: 'include' })
+      learnerFetch(`/api/lms/search?q=${encodeURIComponent(term)}`, { signal: ctl.signal, credentials: 'include' })
         .then(async (r): Promise<{ hits: Hit[] }> => (r.ok ? ((await r.json()) as { hits: Hit[] }) : { hits: [] }))
         .then((b): void => {
           setHits(b.hits)
