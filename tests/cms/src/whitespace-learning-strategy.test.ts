@@ -109,4 +109,10 @@ describe('endSession (sign-out)', () => {
     expect(d.calls).toHaveLength(0)
     expect(result.setCookie).toContain(`${WHITESPACE_LEARNING_SESSION_COOKIE}=;`)
   })
+
+  it('yields to the learner session when the learner app asks (WS-15)', async () => {
+    const d = deps()
+    await expect(d.run({ cookie: `${WHITESPACE_LEARNING_SESSION_COOKIE}=tok`, 'x-whitespace-learning-as': 'learner' })).resolves.toEqual({ user: null })
+    expect(d.calls).toHaveLength(0)
+  })
 })

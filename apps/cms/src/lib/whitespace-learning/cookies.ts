@@ -5,6 +5,23 @@
 
 export const WHITESPACE_LEARNING_SESSION_COOKIE = 'whitespace_learning_session'
 
+/**
+ * Sent by the learner app's own requests (WS-15): "authenticate me as the
+ * learner". A browser signed in to the studio too carries both sessions, and
+ * the studio's would otherwise win, so a learner page saw an admin and sent
+ * them back to sign-in. The header can only drop the studio session, never add one.
+ */
+export const AS_LEARNER_HEADER = 'x-whitespace-learning-as'
+
+/** The same headers without the studio session cookie, so only a learner's session can match. */
+export function withoutStudioSession(headers: Headers): Headers {
+  const out = new Headers(headers)
+  const kept = (headers.get('cookie') ?? '').split(';').filter((part) => part.split('=')[0]?.trim() !== WHITESPACE_LEARNING_SESSION_COOKIE)
+  out.set('cookie', kept.join(';'))
+  out.set(AS_LEARNER_HEADER, 'learner')
+  return out
+}
+
 /** The longest a session cookie lives, whatever the token says (Whitespace Learning's own limit is 30 days). */
 export const MAX_SESSION_SECONDS = 30 * 24 * 60 * 60
 

@@ -3,7 +3,7 @@ import type { AuthStrategy, AuthStrategyFunction, Payload } from 'payload'
 import { presentedSetupToken, setupIsOpen } from '../setup-gate'
 import { accountFor, type AccountStore } from './accounts'
 import type { WhitespaceLearningTransport } from './client'
-import { isCrossSiteNonNavigation, isForeignOrigin, WHITESPACE_LEARNING_SESSION_COOKIE, readCookie } from './cookies'
+import { AS_LEARNER_HEADER, isCrossSiteNonNavigation, isForeignOrigin, WHITESPACE_LEARNING_SESSION_COOKIE, readCookie } from './cookies'
 import { resolveSession } from './session'
 
 // The only way into the admin (design §2): a live Whitespace Learning session in the
@@ -20,6 +20,7 @@ export type StrategyDeps = {
 export function whitespaceLearningAuthenticate(deps: StrategyDeps): AuthStrategyFunction {
   return async ({ headers, payload }) => {
     if (isCrossSiteNonNavigation(headers) || isForeignOrigin(headers)) return { user: null }
+    if (headers.get(AS_LEARNER_HEADER) === 'learner') return { user: null }
     const token = readCookie(headers, WHITESPACE_LEARNING_SESSION_COOKIE)
     if (!token) return { user: null }
     const session = await resolveSession(await deps.transport(), token)

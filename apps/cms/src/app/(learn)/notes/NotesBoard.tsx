@@ -1,5 +1,6 @@
 'use client'
 
+import { learnerFetch } from '@/lib/learner-fetch'
 import { useMemo, useState } from 'react'
 import { Breadcrumbs } from '../../../components/learn/Breadcrumbs'
 
@@ -31,7 +32,7 @@ export function NotesBoard({ initial }: { initial: NoteRow[] }) {
   const groups = useMemo(() => organise(notes, filter, by), [notes, filter, by])
 
   const patch = async (id: string, data: Partial<NoteRow>): Promise<void> => {
-    const res = await fetch(`/api/notes/${id}`, { method: 'PATCH', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+    const res = await learnerFetch(`/api/notes/${id}`, { method: 'PATCH', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
     if (!res.ok) {
       setError('Could not save that change.')
       return
@@ -39,14 +40,14 @@ export function NotesBoard({ initial }: { initial: NoteRow[] }) {
     setNotes((ns) => ns.map((n) => (n.id === id ? { ...n, ...data } : n)))
   }
   const remove = async (id: string) => {
-    const res = await fetch(`/api/notes/${id}`, { method: 'DELETE', credentials: 'include' })
+    const res = await learnerFetch(`/api/notes/${id}`, { method: 'DELETE', credentials: 'include' })
     if (res.ok) setNotes((ns) => ns.filter((n) => n.id !== id))
   }
   const add = async (): Promise<void> => {
     const text = draft.trim()
     if (!text) return
     const tagsFromText = parseTags((text.match(/#[\p{L}\p{N}-]+/gu) ?? []).join(' '))
-    const res = await fetch('/api/notes', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, source: 'none', tags: tagsFromText }) })
+    const res = await learnerFetch('/api/notes', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, source: 'none', tags: tagsFromText }) })
     if (!res.ok) {
       setError('Could not save the note.')
       return
