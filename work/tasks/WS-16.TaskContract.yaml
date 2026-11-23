@@ -1,0 +1,12 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "Long lesson titles in a lesson page's outline wrap onto more lines without overlapping the lesson below."
+  affects:
+    - "apps/cms/src/app/(learn)/"
+    - "work/epics/whitespacelearning-lms/"
+    - "work/tasks/"
+  doneWhen:
+    - "a lesson outline with titles that wrap to two or three lines shows each lesson on its own rows, with no overlap"
+  deps: [WS-6]
+  gates: []
