@@ -1,0 +1,14 @@
+apiVersion: orun.io/v1
+kind: TaskContract
+spec:
+  goal: "A learner who signs in, or creates an account, stays signed in on stage: the session cookie comes from Payload's REST login, not from a server action, and sign-out clears it the same way."
+  affects:
+    - "apps/cms/src/app/(learn)/"
+    - "apps/cms/src/components/learn/"
+    - "work/epics/whitespacelearning-lms/"
+    - "work/tasks/"
+  doneWhen:
+    - "on stage, signing in with a learner's email and password lands on /me signed in, and /api/learners/me returns that learner"
+    - "creating an account signs the new learner in, and Sign out in the account menu leaves no learner session"
+  deps: [WS-6]
+  gates: []

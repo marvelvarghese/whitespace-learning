@@ -7,7 +7,6 @@ import { SearchBox } from '../../components/learn/SearchBox'
 import { ConfirmProvider } from '../../components/ui/Dialog'
 import { ThemeSwitch, type Theme } from '../../components/learn/ThemeSwitch'
 import { learnerSession } from '../../lms/session'
-import { signOut } from './actions'
 import '../../components/ui/ui.css'
 import './learn.css'
 
@@ -55,7 +54,7 @@ export default async function LearnLayout({ children }: { children: ReactNode })
               <SearchBox />
               <ThemeSwitch initial={theme} />
               {learner ? (
-                <AccountMenu name={learner.name ?? undefined} email={learner.email ?? undefined} initial={initial} theme={theme} signOut={signOut} />
+                <AccountMenu name={learner.name ?? undefined} email={learner.email ?? undefined} initial={initial} theme={theme} />
               ) : (
                 <span className="ws-auth">
                   <a href="/login">Sign in</a>
