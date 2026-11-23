@@ -1,11 +1,10 @@
 'use server'
 
-import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 
 import { requestAccess } from '../../lms/access'
 import { completeLesson, enrol, LmsError, submitQuiz } from '../../lms/services'
-import { learnerSession, tokenCookieName } from '../../lms/session'
+import { learnerSession } from '../../lms/session'
 
 // The learner app's writes. Each calls the same transactional service as
 // /api/lms/*; Next checks a server action's Origin against its host, so a
@@ -16,34 +15,13 @@ const safeNext = (value: FormDataEntryValue | null, fallback = '/me') => {
   return next.startsWith('/') && !next.startsWith('//') ? next : fallback
 }
 
-async function setSession(token: string, exp: number | undefined) {
-  const { payload } = await learnerSession()
-  const origin = (await headers()).get('origin') ?? ''
-  ;(await cookies()).set(tokenCookieName(payload), token, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: origin.startsWith('https://'),
-    path: '/',
-    ...(exp ? { expires: new Date(exp * 1000) } : {}),
-  })
-}
-
-export type FormState = { error?: string }
+export type FormState = { error?: string; ok?: boolean }
 
 export async function signIn(_prev: FormState, form: FormData): Promise<FormState> {
   const email = String(form.get('email') ?? '').trim()
   const password = String(form.get('password') ?? '')
   if (!email || !password) return { error: 'Enter your email and password.' }
-  const { payload } = await learnerSession()
-  let result
-  try {
-    result = await payload.login({ collection: 'learners', data: { email, password } })
-  } catch {
-    return { error: 'That email and password do not match an account.' }
-  }
-  if (!result.token) return { error: 'That email and password do not match an account.' }
-  await setSession(result.token, result.exp)
-  redirect(safeNext(form.get('next')))
+  return { ok: true }
 }
 
 export async function register(_prev: FormState, form: FormData): Promise<FormState> {
@@ -59,15 +37,7 @@ export async function register(_prev: FormState, form: FormData): Promise<FormSt
   } catch {
     return { error: 'An account with that email already exists. Sign in instead.' }
   }
-  const result = await payload.login({ collection: 'learners', data: { email, password } })
-  if (result.token) await setSession(result.token, result.exp)
-  redirect(safeNext(form.get('next'), '/'))
-}
-
-export async function signOut() {
-  const { payload } = await learnerSession()
-  ;(await cookies()).delete(tokenCookieName(payload))
-  redirect('/')
+  return { ok: true }
 }
 
 /** Back to the page with the service's message, for refusals a learner can act on. */

@@ -13,7 +13,14 @@ const I = {
   out: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="M10 16l-4-4 4-4M6 12h10" /></svg>,
 }
 
-export function AccountMenu({ name, email, initial, theme: initialTheme, signOut }: { name?: string; email?: string; initial: string; theme: Theme; signOut: () => Promise<void> }) {
+// Sign out through Payload's REST logout, which clears the session cookie on
+// every runtime (a server action's cookie change is lost on Workers: WS-14).
+async function signOut() {
+  await fetch('/api/learners/logout', { method: 'POST', credentials: 'include' }).catch((): undefined => undefined)
+  window.location.assign('/')
+}
+
+export function AccountMenu({ name, email, initial, theme: initialTheme }: { name?: string; email?: string; initial: string; theme: Theme }) {
   const [theme, setTheme] = useTheme(initialTheme)
   const avatar = <span className="ui-avatar" aria-hidden="true">{initial}</span>
   return (
@@ -46,11 +53,9 @@ export function AccountMenu({ name, email, initial, theme: initialTheme, signOut
             </MenuRadio>
           ))}
           <MenuSeparator />
-          <form action={signOut}>
-            <MenuButton type="submit" icon={I.out} danger>
-              Sign out
-            </MenuButton>
-          </form>
+          <MenuButton icon={I.out} danger onSelect={() => void signOut()}>
+            Sign out
+          </MenuButton>
         </div>
       )}
     </Popover>
