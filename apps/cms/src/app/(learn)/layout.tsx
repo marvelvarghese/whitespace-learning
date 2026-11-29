@@ -9,6 +9,7 @@ import { ThemeSwitch, type Theme } from '../../components/learn/ThemeSwitch'
 import { learnerSession } from '../../lms/session'
 import '../../components/ui/ui.css'
 import './learn.css'
+import './marketplace.css'
 
 // Every page depends on who is signed in: nothing here is prerendered.
 export const dynamic = 'force-dynamic'

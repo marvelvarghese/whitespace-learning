@@ -36,8 +36,13 @@ export default async function CoursePage({
   return (
     <div data-page="course">
       <Breadcrumbs items={[{ label: 'Courses', href: '/courses' }, { label: view.academy.name, href: `/academies/${academy}` }, { label: view.course.title }]} />
-      <h1>{view.course.title}</h1>
-      {view.course.summary ? <p className="lede">{view.course.summary}</p> : null}
+      <section className="course-hero">
+        <h1>{view.course.title}</h1>
+        {view.course.summary ? <p className="lede">{view.course.summary}</p> : null}
+        <p className="course-hero-meta">
+          {view.academy.name} · {total} lessons{minutes ? ` · ${minutes} min total` : ''}
+        </p>
+      </section>
       {error ? (
         <p className="notice warn" role="alert">
           {error}
